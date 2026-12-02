@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0C0C0E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fit 80">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/svg+xml" href="icons/fit80-icon.svg">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}.ich-hero{margin-top:6px!important;padding-top:22px!important;border-radius:32px!important}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Fitness 2027</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1142,6 +1142,25 @@ button.htile:active{transform:scale(.97)}
 .kb-ph{position:absolute;top:-3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#12C2B0;box-shadow:0 0 0 3px #fff}
 .kb-cap{margin-top:-12px;font-size:.78rem;font-weight:750;color:var(--muted)}
 .tm-fig{width:min(78vw,300px);aspect-ratio:132/98;margin-bottom:4px}
+
+/* Seitenköpfe (v58, Variante C): farbiger Kopf bis an den oberen Rand. Heute Ultramarin, Kraft Türkis, Ich und Unterseiten Schwarz */
+body{--hc:#0C0C0E}
+body::before,body:has(.fit)::before{background:var(--hc)!important}
+.fhead,.kx-head,.zp-top{position:relative;z-index:0;background:var(--hc);color:#fff;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));border-radius:0 0 28px 28px}
+.fhead::before,.kx-head::before,.zp-top::before{content:"";position:absolute;left:0;right:0;bottom:50%;height:100vh;background:var(--hc);z-index:-1}
+.fhead{padding-top:6px;padding-bottom:20px;margin-bottom:14px}
+.fit:has(>.fhead),.fit.zp{padding-top:0}
+.fhead h1,.zp-top h1,.kx-head h1{color:#fff}
+.fh-d{color:rgba(255,255,255,.72)!important}
+.fh-s{background:#fff!important;-webkit-background-clip:text!important;background-clip:text!important}
+.fhead .fh-btn,.zp-top .zp-back{background:rgba(255,255,255,.18);color:#fff}
+.zp-top .zp-back svg{stroke:#fff}
+.fh-today{background:#fff!important;color:#18181B!important}
+.zp-top{padding-top:10px;padding-bottom:18px;margin-bottom:16px}
+.kx-head{padding-top:4px;padding-bottom:20px;margin-bottom:6px}
+.kx-head .kx-s{color:rgba(255,255,255,.75)}
+body[data-v="kraft"] .top{background:var(--hc)!important;box-shadow:0 0 0 100vmax var(--hc)!important;clip-path:inset(0 -100vmax)!important;color:#fff;margin-bottom:0}
+body[data-v="kraft"] .datenav button{background:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -1353,7 +1372,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "57";
+const APP_V = "58";
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
 const goalW = () => (S && S.meta && typeof S.meta.goal==="number") ? S.meta.goal : 80;
 const kpw = () => { const v=metaNum("kpw"); return v==null ? 2 : Math.max(0,Math.min(3,v)); };
@@ -1548,8 +1567,9 @@ function renderNow(){
   const I=info(sel);
   document.getElementById("dlabel").textContent=(diff(sel,today())===0?"Heute, ":WD[sel.getDay()]+", ")+fmtD(sel);
   dockSync();
-  document.querySelector(".top").hidden = view==="uebersicht"||view==="verlauf"||view==="heute"||view==="ich"||view==="plan";
+  document.querySelector(".top").hidden = view==="uebersicht"||view==="verlauf"||view==="heute"||view==="ich"||view==="plan"||view==="essen";
   document.body.classList.toggle("coach", false);
+  document.body.dataset.v=view;document.body.style.setProperty("--hc",({uebersicht:"#2F43F5",heute:"#2F43F5",kraft:"#0B8E82"})[view]||"#0C0C0E");
   const v=document.getElementById("view");
   v.innerHTML = ({uebersicht:vUebersicht,verlauf:vVerlauf,heute:vTag,kraft:vKraft,essen:vEssen,plan:vPlan,ich:vIch}[view]||vUebersicht)(I);
   document.querySelector(".datenav").hidden = view!=="kraft";
