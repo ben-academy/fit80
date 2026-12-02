@@ -2988,6 +2988,11 @@ connect();
 
 <script>
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+/* Statusleiste: theme-color folgt der Farbe oben am Bildschirm (schwarz auf Ich, weiß sonst) */
+(function(){const m=document.querySelector('meta[name="theme-color"]');if(!m)return;let last="",q=false;
+ function bgAt(){let el=document.elementFromPoint(innerWidth/2,2);while(el&&el!==document.documentElement){const c=getComputedStyle(el).backgroundColor,a=c.match(/rgba?\(([^)]+)\)/);if(a){const v=a[1].split(",").map(Number);if(v.length<4||v[3]>=.9)return "#"+v.slice(0,3).map(x=>x.toString(16).padStart(2,"0")).join("")}el=el.parentElement}return "#ffffff"}
+ function upd(){q=false;const c=bgAt();if(c!==last){last=c;m.setAttribute("content",c);document.documentElement.style.backgroundColor=c}}
+ const go=()=>{if(!q){q=true;requestAnimationFrame(upd)}};addEventListener("scroll",go,{passive:true});addEventListener("hashchange",()=>setTimeout(go,60));addEventListener("load",()=>setTimeout(go,300));setInterval(go,800)})();
 /* Erster Start: eigene Werte eintragen lassen */
 window.addEventListener("load",()=>setTimeout(()=>{try{if(localStorage.getItem("fit.firstRun"))return;localStorage.setItem("fit.firstRun","1");
  if(typeof S!=="undefined"&&S.meta&&typeof S.meta.startW==="number")return;location.hash="#plan";
