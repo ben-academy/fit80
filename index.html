@@ -1175,6 +1175,15 @@ body::before,body:has(.fit)::before{background:var(--hc)!important}
 .ph-sheet :is(.fcard,.fdone,.kx-done,.kx-focus,.kx-xc,.fcoach,.htile,.hrow,.kx-man>summary,.card,.ich-empty,.ich-list,.ich-c,.zp-focus,.zp-grp,.ev-rc,.ev-wk,.ev-tile,.cstats,.labcard,.kx-prog,.wstage,.herocard,.tipcard,.hcard){border-radius:28px!important}
 .ph-sheet :is(.half,.zp-more,.ev-meal.on,.wday,.seg,.ist,.hhint,.mtile,.ilinks a,.fxb,.bigbtn,.cta:not(.htile .cta),.zp-warn,.note,.donebanner,.nodrink,.ev-chip,.ev-note,.kx-art,.inp){border-radius:16px!important}
 .ph-sheet .seg button{border-radius:12px!important}
+/* v62: Ich hell (Variante A "Graphit"): Ring und Etappen direkt auf dem Blatt, keine dunkle Karte */
+.ph-sheet .ich-hero{background:transparent!important;color:#0C0C0E!important;padding:4px 0 0!important;border-radius:0!important}
+.ph-sheet .ich-stage{padding-top:0}
+.ph-sheet .ich-leg{background:transparent;border-radius:0;padding:0 2px;margin-top:16px}
+.ph-sheet .ich-gl+.ich-gl{border-top:1px solid #EDEDF0}
+.ph-sheet .ich-gl span{color:#3F3F46}.ph-sheet .ich-gl span b,.ph-sheet .ich-gl em{color:#0C0C0E}
+.ph-sheet .ich-gl small{color:#6B6B73}
+.ph-sheet .ich-gl.gd span b,.ph-sheet .ich-gl.gd em{color:#A8740F}
+.ph-sheet .ich-pace{color:#8E8E96}
 </style>
 </head>
 <body>
@@ -1386,7 +1395,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "61";
+const APP_V = "62";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){return `<header class="ph-hd"><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2663,24 +2672,24 @@ function ichState(){const sw=startW(),t=today();let avg=null,at=null;
  let pace=RATE,real=false;if(avg!=null&&days>=14){const p=(sw-avg)/days*7;if(p>=0.1){pace=Math.min(1.2,p);real=true}}
  return {sw,avg,lost,pace,real,days:Math.max(0,diff(t,PLAN_START)),t}}
 function ichGoals(){const sw=startW(),g=goalW();let e1=sw-5,e2=midW();if(!(e2<e1-1&&e2>g+1))e2=Math.round((e1+g)/2*2)/2;if(!(e1>e2))e1=sw-(sw-g)/3;
- return [{kg:e1,l:"Erste Etappe"},{kg:e2,l:"Zwischenziel"},{kg:g,l:"Wohlfühlgewicht"}]}
+ return [{kg:e1,l:"Erstes Ziel"},{kg:e2,l:"Zwischengewicht"},{kg:g,l:"Zielgewicht"}]}
 function ichEta(st,kg){const left=(st.avg!=null?st.avg:st.sw)-kg;if(left<=0)return null;const d=add(st.t,Math.round(left/st.pace*7));return d}
 function ichHit(kg){const ks=Object.keys(S.days).filter(k=>typeof S.days[k].w==="number").sort();for(const k of ks){const a=avg7(parseKey(k));if(a&&a.n>=3&&a.v<=kg)return parseKey(k)}return null}
 
-function ichRing(st,anim){const GO=ichGoals(),R=[76,106,136],base=["#BDBDC4","#8E8E96","#6B6B73"];let rings="",leg="",nd=0;
+function ichRing(st,anim){const GO=ichGoals(),R=[76,106,136],base=[["#2A2A30","#0C0C0E"],["#5A5A62","#2E2E34"],["#9A9AA3","#5F5F68"]];let rings="",leg="",nd=0;
  GO.forEach((g,i)=>{const tot=st.sw-g.kg,f=tot>0?Math.min(1,st.lost/tot):0,done=f>=1,C=2*Math.PI*R[i];if(done)nd++;
-  rings+=`<circle cx="160" cy="160" r="${R[i]}" fill="none" stroke="#1F1F23" stroke-width="24"/>`;
-  if(f>0)rings+=`<circle cx="160" cy="160" r="${R[i]}" fill="none" stroke="url(#${done?"ichGold":"ichW"+i})" stroke-width="24" stroke-linecap="round" class="${anim?"ich-arc":""}" style="--c:${C.toFixed(1)};--o:${(C*(1-f)).toFixed(1)};stroke-dashoffset:${(C*(1-f)).toFixed(1)}" stroke-dasharray="${C.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 160 160)" filter="url(#${done?"ichGG":"ichGl"})"/>`;
+  rings+=`<circle cx="160" cy="160" r="${R[i]}" fill="none" stroke="#F1F1F4" stroke-width="24"/>`;
+  if(f>0)rings+=`<circle cx="160" cy="160" r="${R[i]}" fill="none" stroke="url(#${done?"ichGold":"ichW"+i})" stroke-width="24" stroke-linecap="round" class="${anim?"ich-arc":""}" style="--c:${C.toFixed(1)};--o:${(C*(1-f)).toFixed(1)};stroke-dashoffset:${(C*(1-f)).toFixed(1)}" stroke-dasharray="${C.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 160 160)" ${done?`filter="url(#ichGG)"`:""}/>`;
   if(done)rings+=`<path d="M155 ${160-R[i]} l3.5 3.5 6.5-7" fill="none" stroke="#5A3B00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
   const left=(st.avg!=null?st.avg:st.sw)-g.kg,eta=ichEta(st,g.kg),hit=done?ichHit(g.kg):null;
-  leg=`<div class="ich-gl${done?" gd":""}"><i style="background:${done?"linear-gradient(135deg,#FFE7A3,#F2BF4A,#B07A12)":["#fff","#D4D4D8","#A1A1AA"][i]}"></i><span><b>${fmtN(g.kg)} kg</b> ${g.l}<small>${done?"geschafft"+(hit?" am "+dLong(hit):""):"noch "+fmtN(left)+" kg · "+Math.round(f*100)+" %"}</small></span><em>${done?"✓":eta?dLong(eta):""}</em></div>`+leg});
- const wd=base.map((c,i)=>`<linearGradient id="ichW${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${c}"/></linearGradient>`).join("");
- const defs=`<defs>${wd}<linearGradient id="ichGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset=".5" stop-color="#F2BF4A"/><stop offset="1" stop-color="#B07A12"/></linearGradient><radialGradient id="ichHalo" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="ichGl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .5 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="ichGG" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 .1 0 .8 0 0 0 0 0 .2 0 0 0 0 0 .9 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  leg+=`<div class="ich-gl${done?" gd":""}"><i style="background:${done?"linear-gradient(135deg,#FFE7A3,#F2BF4A,#B07A12)":["#0C0C0E","#3F3F46","#8E8E96"][i]}"></i><span><b>${fmtN(g.kg)} kg</b> ${g.l}<small>${done?"geschafft"+(hit?" am "+dLong(hit):""):"noch "+fmtN(left)+" kg · "+Math.round(f*100)+" %"}</small></span><em>${done?"✓":eta?dLong(eta):""}</em></div>`});
+ const wd=base.map((c,i)=>`<linearGradient id="ichW${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`).join("");
+ const defs=`<defs>${wd}<linearGradient id="ichGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset=".5" stop-color="#F2BF4A"/><stop offset="1" stop-color="#B07A12"/></linearGradient><radialGradient id="ichHalo" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="ichGl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .5 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="ichGG" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="6"/><feOffset dy="2" result="b"/><feFlood flood-color="#E2A52C" flood-opacity=".45"/><feComposite operator="in" in2="b"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="ichGT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9A22F"/><stop offset="1" stop-color="#93640B"/></linearGradient></defs>`;
  const pace=st.real?`Dein Tempo: ${fmtN(st.pace,2)} kg pro Woche`:`Termine nach Plan, ${fmtN(RATE,2)} kg pro Woche. Ab zwei Wochen Wiegen rechnet die App mit deinem Tempo.`;
- return `<svg class="ich-ring" viewBox="0 0 320 320" role="img" aria-label="${fmtN(st.lost)} kg geschafft, ${nd} von 3 Etappen">${defs}<circle cx="160" cy="160" r="158" fill="url(#ichHalo)"/>${rings}
-  <text x="160" y="146" font-size="10.5" font-weight="700" fill="#A1A1AA" text-anchor="middle" letter-spacing="1">GESCHAFFT</text>
-  <text x="160" y="180" font-size="36" font-weight="800" fill="${nd?"#F7CF6A":"#fff"}" text-anchor="middle" letter-spacing="-1.5"><tspan ${anim&&st.lost>=0.05?`data-cu="${st.lost}"`:""}>${st.lost>=0.05?"−":""}${fmtN(st.lost)}</tspan></text>
-  <text x="160" y="198" font-size="11" font-weight="700" fill="#A1A1AA" text-anchor="middle">kg</text></svg>
+ return `<svg class="ich-ring" viewBox="0 0 320 320" role="img" aria-label="${fmtN(st.lost)} kg geschafft, ${nd} von 3 Etappen">${defs}${rings}
+  <text x="160" y="146" font-size="10.5" font-weight="700" fill="#8E8E96" text-anchor="middle" letter-spacing="1">GESCHAFFT</text>
+  <text x="160" y="180" font-size="36" font-weight="800" fill="${nd?"url(#ichGT)":"#0C0C0E"}" text-anchor="middle" letter-spacing="-1.5"><tspan ${anim&&st.lost>=0.05?`data-cu="${st.lost}"`:""}>${st.lost>=0.05?"−":""}${fmtN(st.lost)}</tspan></text>
+  <text x="160" y="198" font-size="11" font-weight="700" fill="#8E8E96" text-anchor="middle">kg</text></svg>
   <div class="ich-leg">${leg}</div><div class="ich-pace">${pace}</div>`}
 
 // Vorher und jetzt: echte Werte, Kurve und ein Vergleich aus dem Alltag
