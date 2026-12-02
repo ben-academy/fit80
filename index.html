@@ -2990,7 +2990,7 @@ connect();
 </script>
 
 <script>
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{})})}
 /* Erster Start: eigene Werte eintragen lassen */
 window.addEventListener("load",()=>setTimeout(()=>{try{if(localStorage.getItem("fit.firstRun"))return;localStorage.setItem("fit.firstRun","1");
  if(typeof S!=="undefined"&&S.meta&&typeof S.meta.startW==="number")return;location.hash="#plan";
