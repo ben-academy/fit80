@@ -1185,7 +1185,7 @@ body::before,body:has(.fit)::before{background:var(--hc)!important}
 .ph-sheet .ich-gl.gd span b,.ph-sheet .ich-gl.gd em{color:#A8740F}
 .ph-sheet .ich-pace{color:#8E8E96}
 /* v63: Wischen bewegt nur die Karte, nie die Seite; kein farbiger Überhang beim Überscrollen */
-html,body{overflow-x:hidden;overscroll-behavior:none}
+html,body{overflow-x:clip;overscroll-behavior:none}
 .ph-sheet{overflow-x:clip}
 .fcard,.hday .ph-hd,.hday .hgrid{touch-action:pan-y}
 /* v64: #view bekommt beim sanften Neuzeichnen die Klasse "calm", die alte Regel .calm{padding:22px} hat dadurch die ganze Seite eingerückt */
@@ -1462,7 +1462,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "68";
+const APP_V = "69";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){return `<header class="ph-hd"><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2426,7 +2426,9 @@ document.addEventListener("click",e=>{
     case "dp": setDay(k,d=>{d.dinnerP = d.dinnerP===b.dataset.v?undefined:b.dataset.v;if(!d.dinnerP)delete d.dinnerP});break;
     case "unit": setDay(k,d=>{d.kraft=d.kraft||{};d.kraft.unit=b.dataset.v});break;
     case "ktrain": startTraining();break;
-    case "kman": kOpen=true;render();requestAnimationFrame(()=>{const m=document.querySelector(".kx-man");m&&m.scrollIntoView({behavior:"smooth",block:"start"})});break;
+    case "kman": {const isT=diff(sel,today())===0,x0=S.days[k]||{};
+      if(isT&&!(x0.kraft&&x0.kraft.unit)&&!info(sel).unit){const n=kxNextUnit(sel);setDay(k,d=>{d.kraft=d.kraft||{};d.kraft.unit=(n&&n.u)||"G"});startTraining();break}
+      kOpen=true;render();requestAnimationFrame(()=>{const m=document.querySelector(".kx-man");if(m)window.scrollTo({top:Math.max(0,m.getBoundingClientRect().top+scrollY-90),behavior:"instant"})});break}
     case "kday": sel=parseKey(b.dataset.k);render();break;
     case "setup": setMeta(m=>{m.setup[b.dataset.k]=b.checked});break;
     case "shop": setMeta(m=>{m.shop[b.dataset.k]=b.checked});break;
