@@ -1188,6 +1188,8 @@ body::before,body:has(.fit)::before{background:var(--hc)!important}
 html,body{overflow-x:hidden;overscroll-behavior:none}
 .ph-sheet{overflow-x:clip}
 .fcard,.hday .ph-hd,.hday .hgrid{touch-action:pan-y}
+/* v64: #view bekommt beim sanften Neuzeichnen die Klasse "calm", die alte Regel .calm{padding:22px} hat dadurch die ganze Seite eingerückt */
+#view.calm{padding:0}
 </style>
 </head>
 <body>
@@ -1399,7 +1401,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "63";
+const APP_V = "64";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){return `<header class="ph-hd"><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
