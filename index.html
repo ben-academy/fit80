@@ -1436,7 +1436,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "65";
+const APP_V = "66";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){return `<header class="ph-hd"><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2835,7 +2835,7 @@ const HI={
  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>'};
 const HCOL={wt:"#18181B",walk:"#2F43F5",prot:"#C2500A",kraft:"#0B8E82",eve:"#18181B",alc:"#8B8B93"};
 const HGRAD={wt:["#FFFFFF","#18181B"],walk:["#2F43F5","#FFFFFF"],prot:["#EF6414","#FFFFFF"],kraft:["#12C2B0","#18181B"],eve:["#FFFFFF","#18181B"]};
-let hSkip={},hTop=null,hPop=null;
+let hRot={},hEnter=null,hTop=null,hPop=null;
 const hIsT=d=>diff(d,today())===0;
 function hStations(d){const I=info(d),x=S.days[key(d)]||{},m=x.meals||{},g=I.kmGoal||10,km=kmOf(x),mon=isMon(d),kd=x.kraft||{},bk=blockKm();
   const L=[
@@ -2852,7 +2852,7 @@ function hStations(d){const I=info(d),x=S.days[key(d)]||{},m=x.meals||{},g=I.kmG
 function hQueue(d){const L=hStations(d),open=L.filter(s=>!s.done);if(!open.length)return [];
   const nowH=hIsT(d)?hourNow():24,due=open.filter(s=>s.h<=nowH+0.5);
   const fresh=due.filter(s=>s.h>=nowH-4),pick=fresh.length?fresh[0]:due[due.length-1];const st=due.length?open.indexOf(pick):0;let q=open.slice(st).concat(open.slice(0,st));
-  const sk=hSkip[key(d)]||[];return q.filter(s=>!sk.includes(s.id)).concat(q.filter(s=>sk.includes(s.id)))}
+  const r=(((hRot[key(d)]||0)%q.length)+q.length)%q.length;return q.slice(r).concat(q.slice(0,r))}
 function hBig(s,d){const x=S.days[key(d)]||{},I=info(d),ms=mealSum(x),g=I.kmGoal||10;
   if(s.c==="walk")return `${fmtN(kmOf(x),kmOf(x)%1?1:0)}<small>/${fmtN(g,0)} km ${hIsT(d)?"heute":""}</small>`;
   if(s.id==="w"){const p=lastWeightBefore(d);return `${fmtN(p)}<small>kg zuletzt</small>`}
@@ -2939,15 +2939,16 @@ function bcVal(s,d){const x=S.days[key(d)]||{},g=info(d).kmGoal||10;
  if(s.id==="w"){const p=lastWeightBefore(d),sw=startW(),gw=goalW();return{f:sw>gw?(sw-p)/(sw-gw):0,v:p,dec:1,u:`kg zuletzt · Ziel ${fmtN(gw,gw%1?1:0)}`}}
  if(s.id==="k"){const k=kraftOf(d);return{f:k.tot?k.done/k.tot:0,v:k.done,dec:0,u:`von ${k.tot} Sätzen`}}
  const ms=mealSum(x);return{f:ms.p/protG(),v:ms.p,dec:0,u:`von ${protG()} g Protein`}}
-function bcCard(s,d,dep,hide){const v=bcVal(s,d),f=Math.max(0,Math.min(1,v.f||0)),P=bcPal(s.c,dep===0),ic=s.id==="k"?HI.play:s.sheet?"":HI.check;
- return `<div class="bc ${dep===0?"front":"behind"}" data-card="${s.id}" data-c="${s.c}" data-d="${dep}" style="${bcStyle(s.c,dep,hide)}"><div class="bc-paint"></div><div class="bc-lift"><div class="bc-head"><span class="bc-chip">${s.ic}</span><b>${esc(s.t)}</b><span>${hIsT(d)?s.tm:"Nachtragen"}</span></div><div class="bc-rest"><div class="bc-sub">${esc(s.tx)}</div><div class="bc-mid"><svg class="bc-ring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="bcg-${s.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.r[0]}"/><stop offset="1" stop-color="${P.r[1]}"/></linearGradient></defs><circle class="tr" cx="50" cy="50" r="44"/><circle class="ar" cx="50" cy="50" r="44" stroke="url(#bcg-${s.id})" stroke-dasharray="${BC_C.toFixed(1)}" stroke-dashoffset="${(BC_C*(1-f)).toFixed(1)}"/></svg><div class="bc-val"><span class="bc-num" data-v="${v.v==null?"":v.v}">${fmtN(v.v,v.dec)}</span><span class="bc-unit">${v.u}</span></div></div><button class="bc-go" data-hd="${s.id}" data-from="card"${dep===0?"":' tabindex="-1"'}>${ic}${esc(s.l)}</button></div></div></div>`}
+function bcCard(s,d,dep,hide,extra){const v=bcVal(s,d),f=Math.max(0,Math.min(1,v.f||0)),P=bcPal(s.c,dep===0),ic=s.id==="k"?HI.play:s.sheet?"":HI.check;
+ return `<div class="bc ${dep===0?"front":"behind"}" data-card="${s.id}" data-c="${s.c}" data-d="${dep}" style="${bcStyle(s.c,dep,hide)}${extra||""}"><div class="bc-paint"></div><div class="bc-lift"><div class="bc-head"><span class="bc-chip">${s.ic}</span><b>${esc(s.t)}</b><span>${hIsT(d)?s.tm:"Nachtragen"}</span></div><div class="bc-rest"><div class="bc-sub">${esc(s.tx)}</div><div class="bc-mid"><svg class="bc-ring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="bcg-${s.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.r[0]}"/><stop offset="1" stop-color="${P.r[1]}"/></linearGradient></defs><circle class="tr" cx="50" cy="50" r="44"/><circle class="ar" cx="50" cy="50" r="44" stroke="url(#bcg-${s.id})" stroke-dasharray="${BC_C.toFixed(1)}" stroke-dashoffset="${(BC_C*(1-f)).toFixed(1)}"/></svg><div class="bc-val"><span class="bc-num" data-v="${v.v==null?"":v.v}">${fmtN(v.v,v.dec)}</span><span class="bc-unit">${v.u}</span></div></div><button class="bc-go" data-hd="${s.id}" data-from="card"${dep===0?"":' tabindex="-1"'}>${ic}${esc(s.l)}</button></div></div></div>`}
 function bcStackHTML(Q,d,k,isT){const ids=Q.map(s=>s.id),prev=hPrevQ&&hPrevQ.k===k&&Date.now()-hPrevQ.t<60000?hPrevQ.ids:null;hPrevQ={k,ids,t:Date.now()};
  let gh=hGhost&&hGhost.k===k?hGhost:null;hGhost=null;if(gh&&gh.mode==="up"&&ids[0]===gh.id)gh=null;
  const moved=!!prev&&prev[0]!==ids[0];
  if(!gh&&moved&&hGhostPend&&hGhostPend.k===k&&hGhostPend.id===prev[0]&&!ids.includes(prev[0])){gh=Object.assign({mode:"up"},hGhostPend)}
  if(moved)hGhostPend=null;
  const start=s=>{if(!moved)return null;if(gh&&s.id===gh.id)return "hide";const i=prev.indexOf(s.id);return i<0?3:i};
- let html="";Q.slice(0,4).forEach((s,dep)=>{const f0=start(s);html+=bcCard(s,d,f0==null||f0==="hide"?dep:f0,f0==="hide")});
+ const ent=hEnter&&hEnter.k===k&&moved;hEnter=null;
+ let html="";Q.slice(0,4).forEach((s,dep)=>{if(ent&&dep===0){html+=bcCard(s,d,0,true,";transform:translateX(-110%) rotate(-9deg)");return}const f0=start(s);html+=bcCard(s,d,f0==null||f0==="hide"?dep:f0,f0==="hide")});
  if(moved||gh)requestAnimationFrame(()=>{const st=document.getElementById("bstack");if(!st)return;
   if(gh){const w=document.createElement("div");w.innerHTML=gh.html;const ge=w.firstElementChild;ge.classList.remove("drag","nudge");ge.classList.add("ghost");if(gh.mode!=="up")ge.classList.add("side");ge.style.transform=gh.t||"none";ge.style.zIndex=60;ge.style.opacity=1;st.appendChild(ge);void ge.offsetWidth;
    ge.style.transform=gh.mode==="up"?"translateY(-44px) scale(.92)":`translateX(${gh.mode==="left"?-420:420}px) rotate(${gh.mode==="left"?-9:9}deg)`;ge.style.opacity=0;setTimeout(()=>ge.remove(),700)}
@@ -2955,7 +2956,7 @@ function bcStackHTML(Q,d,k,isT){const ids=Q.map(s=>s.id),prev=hPrevQ&&hPrevQ.k==
  const n=Math.min(Q.length,3),h=n>=3?BC_H+12+(BC_S+10)+BC_S+6:n===2?BC_H+12+BC_S+4:BC_H;
  let learned=false;try{learned=!!localStorage.getItem("fit.stackOk")}catch(e){}
  if(isT&&Q.length>0){let seen=false;try{seen=!!localStorage.getItem("fit.swipeTip2")}catch(e){}if(!seen&&Q.length>1){try{localStorage.setItem("fit.swipeTip2","1")}catch(e){}setTimeout(()=>{const f=document.querySelector("#bstack .bc.front");if(f&&!bcBusy){f.classList.add("nudge");setTimeout(()=>f.classList.remove("nudge"),1400)}},1100)}}
- return `<div class="bstack" id="bstack" style="height:${h}px">${html}</div>${learned||Q.length<2?`<div style="height:26px"></div>`:`<div class="bc-how">Knopf: erledigt · zur Seite wischen: später</div>`}`}
+ return `<div class="bstack" id="bstack" style="height:${h}px">${html}</div>${learned||Q.length<2?`<div style="height:26px"></div>`:`<div class="bc-how">Knopf: erledigt · nach links wischen: weiter · nach rechts: zurück</div>`}`}
 function bcDone(id,el,direct){const c=el.closest(".bc");if(!c||bcBusy||!["am","pm","fr","mi","sn","jo"].includes(id))return false;
  bcBusy=true;const d=sel,x=S.days[key(d)]||{},g=info(d).kmGoal||10;let to,tf;
  if(id==="am"||id==="pm"){to=kmOf(x)+blockKm();tf=to/g}else{const z=Object.assign({},x,{meals:Object.assign({},x.meals||{},{[id]:true})});to=mealSum(z).p;tf=to/protG()}
@@ -2972,11 +2973,14 @@ function bcDone(id,el,direct){const c=el.closest(".bc");if(!c||bcBusy||!["am","p
     if(e.target.closest(".hday .ph-hd,.hday .hgrid")){mode="day";x0=e.clientX;y0=e.clientY;dx=0}});
   document.addEventListener("pointermove",e=>{if(!mode)return;dx=e.clientX-x0;const dy=e.clientY-y0;
     if(mode==="card"){if(!lock){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;lock=Math.abs(dx)>Math.abs(dy)?"x":"y";if(lock==="y"){mode=null;c=null;nx=null;return}c.classList.add("drag");if(nx)nx.classList.add("drag");try{c.setPointerCapture(pid)}catch(_){}}
-      c.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`;if(nx){const p=Math.min(1,Math.abs(dx)/170);nx.style.transform=`translateY(${BC_H+12-10*p}px) rotate(${-.8*(1-p)}deg) scale(${.97+.02*p})`}}});
+      if(!nx){const r=dx*.25;c.style.transform=`translateX(${r}px) rotate(${r/40}deg)`;return}
+      c.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`;if(nx&&dx<0){const p=Math.min(1,Math.abs(dx)/170);nx.style.transform=`translateY(${BC_H+12-10*p}px) rotate(${-.8*(1-p)}deg) scale(${.97+.02*p})`}}});
   const up=e=>{if(!mode)return;const m=mode;mode=null;const dy=e.clientY-y0;
     if(m==="card"){const vx=dx/Math.max(1,performance.now()-t0),k=key(sel);
+      const one=!nx;if(one){back();c=null;return}
+      if((Math.abs(dx)>110||Math.abs(vx)>.6)&&dx>0){hRot[k]=(hRot[k]||0)-1;hEnter={k};c.classList.remove("drag");try{localStorage.setItem("fit.stackOk","1")}catch(_){}c=null;nx=null;animateNext="soft";render();return}
       if(Math.abs(dx)>110||Math.abs(vx)>.6){const id=c.dataset.card;c.classList.remove("drag");hGhost={k,id,html:c.outerHTML,mode:dx<0?"left":"right",t:c.style.transform};
-        (hSkip[k]=hSkip[k]||[]).push(id);hSkip[k]=hSkip[k].filter((v,i,a)=>a.lastIndexOf(v)===i);try{localStorage.setItem("fit.stackOk","1")}catch(_){}c=null;nx=null;animateNext="soft";render()}
+        hRot[k]=(hRot[k]||0)+1;try{localStorage.setItem("fit.stackOk","1")}catch(_){}c=null;nx=null;animateNext="soft";render()}
       else{back();c=null;nx=null}return}
     if(m==="day"&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const n=add(sel,dx<0?1:-1);if(n>today())return;sel=n;animateNext="soft";render()}};
   document.addEventListener("pointerup",up);document.addEventListener("pointercancel",()=>{if(mode==="card")back();mode=null;c=null;nx=null})})();
