@@ -1753,6 +1753,35 @@ body.capon::before{height:env(safe-area-inset-top,0px)!important;border-radius:0
 .jn-res span{display:block;margin-top:8px;font-size:.92rem;line-height:1.4;color:#3F3F46}
 .jn-nx{margin-top:18px;font-size:.88rem;color:#71717A}.jn-nx b{color:#0C0C0E}
 .jn-ok{margin-top:16px;width:100%;height:52px;border:0;border-radius:26px;background:#0C0C0E;color:#fff;font:700 1rem -apple-system,system-ui;cursor:pointer}
+
+/* v85: Hosen mit Foto */
+.jn-i img,.jn-th img,.ip-ph img,.jn-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.jn-i{overflow:hidden}
+.jn-pk{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:18px -20px 0;padding:2px 20px}
+.jn-pk::-webkit-scrollbar{display:none}
+.jn-pk button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:64px;flex:none;font-family:inherit;cursor:pointer}
+.jn-th{width:56px;height:56px;border-radius:16px;background:#F4F4F5;overflow:hidden;display:grid;place-items:center;box-shadow:0 0 0 2px transparent;transition:box-shadow .2s}
+.jn-th svg{width:100%;height:100%}
+.jn-th.add{font-size:1.6rem;font-weight:300;color:#71717A}
+.jn-pk button.on .jn-th{box-shadow:0 0 0 2.5px #fff,0 0 0 5px #0C0C0E}
+.jn-pk small{font-size:.7rem;color:#52525B;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jn-pk button.on small{color:#0C0C0E;font-weight:700}
+.jn-ed{border:0;background:none;padding:8px 0 0;font:600 .8rem -apple-system,system-ui;color:#71717A;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.jn-photo{display:block;width:100%;aspect-ratio:4/3;border-radius:22px;background:#F4F4F5;overflow:hidden;margin:16px 0 14px;cursor:pointer}
+.jn-photo span{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.jn-photo span svg{width:90px;height:90px;opacity:.5}
+.jn-photo b{font-size:.9rem;color:#52525B}
+.jn-del{width:100%;margin-top:8px;height:46px;border:0;background:none;color:#DC2626;font:700 .95rem -apple-system,system-ui;cursor:pointer}
+.ip-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ip{display:flex;align-items:center;gap:14px;border:0;background:#F4F4F5;border-radius:22px;padding:10px 14px 10px 10px;font-family:inherit;text-align:left;cursor:pointer;color:#0C0C0E}
+.ip-ph{width:64px;height:64px;border-radius:16px;overflow:hidden;background:#fff;flex:none;display:block}
+.ip-ph svg{width:100%;height:100%}
+.ip-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ip-t b{font-size:1rem}.ip-t small{font-size:.8rem;color:#71717A}
+.ip-d{display:flex;gap:4px;margin-top:3px}
+.ip-d i{width:10px;height:10px;border-radius:5px;background:#D4D4D8}.ip-d i.fast{background:#F2BF4A}.ip-d i.ja{background:#0C0C0E}
+.ip .chev{width:18px;height:18px;color:#A1A1AA;flex:none}
+.ip-go{width:100%;margin-top:10px;height:52px;border:0;border-radius:26px;background:#0C0C0E;color:#fff;font:700 1rem -apple-system,system-ui;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1966,7 +1995,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "84";
+const APP_V = "85";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2767,9 +2796,9 @@ function zStep(k,d){const f=ZF[k];if(!f)return;let v=Math.round((f.get()+d*f.ste
   const W=zWarn();if(W.key&&W.key!==w0)zHint(W);else if(!W.key)zHintOff()}
 /* Sicherung (v53): alle Tage und Einstellungen als Datei */
 function bkExport(){try{const j=JSON.stringify(bkData());const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([j],{type:"application/json"}));a.download=`fit80-sicherung-${key(today())}.json`;document.body.appendChild(a);a.click();a.remove();appHint("Sicherung erstellt",`${Object.keys(S.days).length} Tage`,"ok",3000)}catch(e){appHint("Export ging nicht","Bitte noch einmal versuchen.","warn",4000)}}
-function bkData(){return {app:"fit80",v:1,at:new Date().toISOString(),days:S.days,meta:S.meta}}
+function bkData(){return {app:"fit80",v:1,at:new Date().toISOString(),days:S.days,meta:S.meta,photos:phAll()}}
 function bkApply(j){if(!j||j.app!=="fit80"||!j.days||!j.meta)throw 0;
-  Object.entries(j.days).forEach(([k,d])=>{S.days[k]=d;save("days/"+k)});S.meta=Object.assign({setup:{},shop:{},weekNotes:{}},j.meta);save("meta/main");render();return Object.keys(j.days).length}
+  Object.entries(j.days).forEach(([k,d])=>{S.days[k]=d;save("days/"+k)});S.meta=Object.assign({setup:{},shop:{},weekNotes:{}},j.meta);if(j.photos&&typeof j.photos==="object")Object.entries(j.photos).forEach(([k,v])=>{if(typeof v==="string"&&v.startsWith("data:image/"))phPut(k,v)});save("meta/main");render();return Object.keys(j.days).length}
 document.addEventListener("change",e=>{if(e.target.id!=="bkin")return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const n=bkApply(JSON.parse(r.result));appHint("Sicherung geladen",`${n} Tage`,"ok",3000)}catch(err){appHint("Datei passt nicht","Das ist keine Fit-80-Sicherung.","warn",4000)}};r.readAsText(f);e.target.value=""});
 /* GitHub-Sicherung (v54): Einträge automatisch als Datei in ein privates Repository.
    Token nur in diesem Browser (localStorage fit.gh), nie in den Daten selbst. */
@@ -3108,7 +3137,7 @@ function sealDefs(){const l=lostNow(),sw=startW(),gw=goalW(),mw=midW(),lost=l?l.
  const fw=firstWaist(),lw=lastWaist(today()),wd=fw&&lw?fw.v-lw.v:0,wNow=lw?lw.v:null,wStart=fw?fw.v:null;
  const km=totalKm(),kd=kraftDone(),pu=bestFloorPush(),wr=walkRuns(),wk=weekRuns(),rec=kraftRecords();
  const pf=allDays().filter(k=>isPerfect(parseKey(k))).length,hm=heightC()/100,bmi30=30*hm*hm;
- const jeansOk=Object.entries(S.meta.jeans||{}).filter(([k,v])=>v==="ja").map(([k])=>k).sort();
+ const jeansOk=pChecks().filter(z=>z.v==="ja").map(z=>z.k);
  const L=[],A=o=>{o.p=Math.max(0,Math.min(1,o.p||0));if(o.dates){o.c=o.dates.length;o.ok=o.c>=1;o.rep=1}L.push(o)};
  const nkg=v=>Number.isInteger(v)?String(v):fmtN(v),kgLeft=x=>`Noch ${fmtN(Math.max(.1,x))} kg im Schnitt`,kmLeft=g=>`Noch ${Math.max(1,Math.ceil(g-km))} km`;
  const waistSeal=(cm,t,d)=>A({id:"s_w"+cm,g:"g",cat:"g",n:String(cm-1),u:"cm",t,d,ok:wNow!=null&&wNow<cm,p:wStart&&wStart>cm?(wStart-(wNow??wStart))/(wStart-cm+0.5):0,r:wNow!=null?`Noch ${fmtN(Math.max(.5,wNow-cm+0.5))} cm am Bauch`:"Miss montags deinen Bauch"});
@@ -3140,7 +3169,7 @@ function sealDefs(){const l=lostNow(),sw=startW(),gw=goalW(),mw=midW(),lost=l?l.
  A({id:"s_month",g:"e",cat:"a",n:"4",sub:"Wochen",t:"Ein Monat im Rahmen",d:"Vier Wochen am Stück höchstens zwei Abende mit Alkohol.",dates:wk.month,p:(wk.mNow%4)/4,r:`${wk.mNow%4} von 4 Wochen im Rahmen`});
  [[1,"Erster perfekter Tag","Alle drei Ringe an einem Tag geschlossen."],[7,"7 perfekte Tage","Sieben Tage mit allen drei Ringen."],[30,"30 perfekte Tage","Dreißig Tage mit allen drei Ringen."]].forEach(([n,t,d])=>
   A({id:"s_pf"+n,g:"x",cat:"x",n:String(n),t,d,ok:pf>=n,p:pf/n,r:`Noch ${Math.max(1,n-pf)} an Krafttagen`}));
- A({id:"s_jeans",g:"x",cat:"j",n:"jeans",t:"Jeans passt",d:"Die Lieblingsjeans sitzt wieder. Genau dafür machst du das.",ok:jeansOk.length>0,p:Object.values(S.meta.jeans||{}).includes("fast")?0.8:lost/(sw-gw),r:"Einmal im Monat kommt der Hosen-Check"});
+ A({id:"s_jeans",g:"x",cat:"j",n:"jeans",t:"Jeans passt",d:"Die Lieblingsjeans sitzt wieder. Genau dafür machst du das.",ok:jeansOk.length>0,p:pChecks().some(z=>z.v==="fast")?0.8:lost/(sw-gw),r:"Einmal im Monat kommt der Hosen-Check"});
  return L}
 
 /* ---------- Siegel: Moment ---------- */
@@ -3351,7 +3380,6 @@ function sheetDrinks(dd,pick){let t=dd||today();
   openSheet(`<div id="dkbody"></div>`,b=>draw(b.querySelector("#dkbody")))}
 
 /* ---------- Coach: genau ein nächster Schritt ---------- */
-function jeansDue(){const I=info(today());if(!I.week||I.idx<28)return false;const js=Object.keys(S.meta.jeans||{}).sort();if(!js.length)return true;return diff(today(),parseKey(js[js.length-1]))>=28&&S.meta.jeans[js[js.length-1]]!=="ja"}
 function coachAction(){const t=today(),I=info(t),x=S.days[key(t)]||{},h=hourNow(),cd=diff(PLAN_START,t);
   if(cd>0){const open=SETUP.filter((_,i)=>!S.meta.setup[i]);return open.length?{t:"Vorbereitung",x:open[0][0],l:"Checkliste",a:"link",h:"#ich"}:{t:"Alles vorbereitet",x:"Am 09.12. geht es los. Bis dahin zählt jeder Spaziergang."}}
   const goal=I.kmGoal||10,km=kmOf(x),bk=blockKm(),kd=x.kraft||{};
@@ -3474,28 +3502,57 @@ function openReview(w,manual){const SDF=sealDefs();const ds=weekDays(w),st=weekS
   el.onclick=e=>{const sg=e.target.closest("[data-sg]");if(sg){e.stopPropagation();sheetSeal(sg.dataset.sg);return}
    if(e.target.closest("[data-rv='close']")){el.classList.remove("open");document.body.classList.remove("noscroll");setTimeout(()=>{el.hidden=true},350);if(!manual)setMeta(m=>{m.reviews=m.reviews||{};m.reviews[w]=key(today())})}}}
 
-/* Hosen-Check (v84): drei klare Antworten, Verlauf, ehrliche Einordnung */
+/* Hosen-Check (v85): mehrere Hosen mit Foto, Check je Hose. Fotos nur auf dem Gerät (fit.photos) und in deiner Sicherung. */
 const JEANS_OPT=[["nein","Noch zu eng","Knopf geht nicht oder kaum zu"],["fast","Fast","Geht zu, aber spannt"],["ja","Passt","Sitzt wie früher"]];
 const JEANS_SVG=`<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M69 54h62l5 94h-27l-9-56-9 56H64z" fill="#0C0C0E"/><path d="M69 66h62M100 66v22" stroke="#fff" stroke-width="3" fill="none"/><circle cx="100" cy="60" r="2.6" fill="#fff"/></svg>`;
-function jeansTL(extra){const js=Object.entries(S.meta.jeans||{}).sort().slice(-5);const L=js.map(([k,v])=>({k,v,l:fmtD(parseKey(k))}));
- if(extra)L.push(extra);if(!L.length)return "";
+const PH_LS="fit.photos";
+function phAll(){try{return JSON.parse(localStorage.getItem(PH_LS)||"{}")||{}}catch(e){return {}}}
+function phPut(id,url){const o=phAll();if(url)o[id]=url;else delete o[id];try{localStorage.setItem(PH_LS,JSON.stringify(o));return true}catch(e){appHint("Foto ging nicht","Der Speicher auf dem Gerät ist voll","warn",4000);return false}}
+function pants(){const m=S.meta;if(!Array.isArray(m.pants)||!m.pants.length){m.pants=[{id:"p1",n:"Lieblingsjeans"}];m.pchk=Object.assign({p1:Object.assign({},m.jeans||{})},m.pchk||{})}m.pchk=m.pchk||{};return m.pants}
+function pChk(pid){pants();return Object.entries(S.meta.pchk[pid]||{}).sort()}
+function pLast(pid){const c=pChk(pid);return c.length?c[c.length-1]:null}
+function pChecks(){pants();const L=[];Object.entries(S.meta.pchk).forEach(([pid,o])=>Object.entries(o||{}).forEach(([k,v])=>L.push({pid,k,v})));return L.sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0)}
+function pantPic(p,cls){const ph=phAll()[p.id];return `<span class="${cls||"jn-i"}">${ph?`<img src="${ph}" alt="">`:JEANS_SVG}</span>`}
+const jWord=v=>v==="ja"?"passt":v==="fast"?"fast":v==="nein"?"noch eng":"";
+function jeansDue(){const I=info(today());if(!I.week||I.idx<28)return false;if(!pants().some(p=>{const l=pLast(p.id);return !l||l[1]!=="ja"}))return false;const L=pChecks();if(!L.length)return true;return diff(today(),parseKey(L[L.length-1].k))>=28}
+function jeansTL(pid,now){const L=pChk(pid).slice(-5).map(([k,v])=>({v,l:fmtD(parseKey(k))}));if(now)L.push({now:1});if(!L.length)return "";
  return `<div class="jn-tl">${L.map(z=>`<span class="${z.now?"now":""}"><i class="${z.v||""}"></i><small>${z.now?"heute":z.l}</small></span>`).join("")}</div>`}
-function sheetJeans(){const l=lostNow(),fw=firstWaist(),lw=lastWaist(today()),wd=fw&&lw?fw.v-lw.v:null;
+function sheetJeans(pid){const P=pants();if(!pid||!P.find(p=>p.id===pid)){const o=P.find(p=>{const l=pLast(p.id);return !l||l[1]!=="ja"});pid=(o||P[0]).id}
+ const p=P.find(z=>z.id===pid),l=lostNow(),fw=firstWaist(),lw=lastWaist(today()),wd=fw&&lw?fw.v-lw.v:null;
  const ctx=(l&&l.lost>0.2)||(wd!=null&&wd>0.2)?`<p class="jn-ctx">Seit dem Start: ${l&&l.lost>0.2?`<b>−${fmtN(l.lost)} kg</b> im Schnitt`:""}${l&&l.lost>0.2&&wd>0.2?" und ":""}${wd>0.2?`<b>−${fmtN(wd)} cm</b> am Bauch`:""}.</p>`:"";
- const hasHist=Object.keys(S.meta.jeans||{}).length>0;
- openSheet(`<div class="jn"><div class="jn-h"><span class="jn-i">${JEANS_SVG}</span><div><h2>Hosen-Check</h2><p>Zieh deine Lieblingsjeans an. Wie sitzt sie?</p></div></div>
+ const hist=pChk(pid).length>0;
+ openSheet(`<div class="jn"><div class="jn-h">${pantPic(p)}<div><h2>Hosen-Check</h2><p>Zieh ${p.n==="Lieblingsjeans"?"deine Lieblingsjeans":"„"+esc(p.n)+"“"} an. Wie sitzt sie?</p></div></div>
+  <div class="jn-pk">${P.map(z=>`<button data-pid="${z.id}" class="${z.id===pid?"on":""}">${pantPic(z,"jn-th")}<small>${esc(z.n)}</small></button>`).join("")}<button data-padd><span class="jn-th add">+</span><small>Neue Hose</small></button></div>
+  <button class="jn-ed" data-ped="${pid}">${esc(p.n)} bearbeiten</button>
   <div class="jn-opts">${JEANS_OPT.map(([v,t,s])=>`<button data-j="${v}" class="${v==="ja"?"g":""}"><b>${t}</b><span>${s}</span></button>`).join("")}</div>
-  ${hasHist?`<div class="jn-sec">Bisher</div>${jeansTL({now:1})}`:""}${ctx}</div>`,b=>{
+  ${hist?`<div class="jn-sec">Bisher</div>${jeansTL(pid,true)}`:""}${ctx}</div>`,b=>{
+  b.querySelector(".jn-pk").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;if(t.hasAttribute("data-padd")){sheetPant(null);return}sheetJeans(t.dataset.pid)});
+  b.querySelector(".jn-ed").onclick=()=>sheetPant(pid);
   b.querySelector(".jn-opts").addEventListener("click",e=>{const bt=e.target.closest("button");if(!bt)return;const v=bt.dataset.j;
-   const js=Object.entries(S.meta.jeans||{}).sort(),prev=js.length?js[js.length-1][1]:null;
-   S.meta.jeans=S.meta.jeans||{};S.meta.jeans[key(today())]=v;save("meta/main");
+   const prev=pLast(pid);S.meta.pchk[pid]=S.meta.pchk[pid]||{};S.meta.pchk[pid][key(today())]=v;save("meta/main");
    if(v==="ja"){closeSheet();render();setTimeout(sealCheck,450);return}
-   const nxt=add(today(),28);
-   const txt=v==="fast"?(prev==="nein"?"Vor einem Monat war sie noch zu eng. Es tut sich sichtbar was.":"Fast ist schon richtig nah dran. Ein, zwei Kilo machen hier viel aus."):(prev==="nein"?"Noch nicht. Am Bauch geht es oft zuletzt weg, das ist normal.":"Das ist am Anfang normal. Dafür hast du ja den Plan.");
-   b.innerHTML=`<div class="jn"><div class="jn-h"><span class="jn-i">${JEANS_SVG}</span><div><h2>Hosen-Check</h2><p>Notiert für ${MONL[today().getMonth()]}.</p></div></div>
-    <div class="jn-res ${v}"><b>${v==="fast"?"Fast.":"Noch zu eng."}</b><span>${txt}</span></div>${jeansTL()}
+   const nxt=add(today(),28),pv=prev&&prev[0]!==key(today())?prev[1]:null;
+   const txt=v==="fast"?(pv==="nein"?"Beim letzten Mal war sie noch zu eng. Es tut sich sichtbar was.":"Fast ist schon richtig nah dran. Ein, zwei Kilo machen hier viel aus."):(pv==="nein"?"Noch nicht. Am Bauch geht es oft zuletzt weg, das ist normal.":"Das ist am Anfang normal. Dafür hast du ja den Plan.");
+   b.innerHTML=`<div class="jn"><div class="jn-h">${pantPic(p)}<div><h2>${esc(p.n)}</h2><p>Notiert für ${MONL[today().getMonth()]}.</p></div></div>
+    <div class="jn-res ${v}"><b>${v==="fast"?"Fast.":"Noch zu eng."}</b><span>${txt}</span></div>${jeansTL(pid)}
     <div class="jn-nx">Nächster Check: <b>${WDL[nxt.getDay()]}, ${dLong(nxt)}</b></div><button class="jn-ok">Fertig</button></div>`;
    b.querySelector(".jn-ok").onclick=()=>{closeSheet();render()}})})}
+function shrinkPhoto(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const M=520,s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72))};im.src=r.result};r.readAsDataURL(file)})}
+function sheetPant(pid){const P=pants(),p=pid?P.find(z=>z.id===pid):null;let photo=p?phAll()[p.id]||null:null;
+ openSheet(`<div class="jn"><div class="sh-h"><h2>${p?"Hose bearbeiten":"Neue Hose"}</h2><p>Mit Foto weißt du in ein paar Monaten genau, welche gemeint war.</p></div>
+  <label class="jn-photo">${photo?`<img src="${photo}" alt="">`:`<span>${JEANS_SVG}<b>Foto aufnehmen oder wählen</b></span>`}<input type="file" accept="image/*" hidden></label>
+  <label class="field"><span class="label">Name</span><input class="inp" id="pname" maxlength="40" placeholder="z. B. Blaue Levi's 501" value="${p?esc(p.n):""}"></label>
+  <button class="jn-ok" data-psave>Speichern</button>${p&&P.length>1?`<button class="jn-del" data-pdel>Hose löschen</button>`:""}</div>`,b=>{
+  const lab=b.querySelector(".jn-photo"),inp=lab.querySelector("input");
+  inp.addEventListener("change",async()=>{const f=inp.files&&inp.files[0];if(!f)return;try{photo=await shrinkPhoto(f);lab.innerHTML=`<img src="${photo}" alt="">`;lab.appendChild(inp)}catch(e){appHint("Foto ging nicht","Bitte ein anderes Bild wählen","warn",4000)}});
+  b.querySelector("[data-psave]").onclick=()=>{const n=(b.querySelector("#pname").value||"").trim()||"Hose "+(P.length+(p?0:1));
+   let id=p?p.id:"p"+Date.now().toString(36);if(photo!==(p?phAll()[p.id]||null:null)&&!phPut(id,photo))return;
+   if(p)p.n=n;else P.push({id,n});save("meta/main");sheetJeans(id)};
+  const del=b.querySelector("[data-pdel]");if(del)del.onclick=()=>{if(!confirm(`${p.n} und ihre Checks löschen?`))return;S.meta.pants=P.filter(z=>z.id!==p.id);delete S.meta.pchk[p.id];phPut(p.id,null);save("meta/main");sheetJeans()}})}
+function ichPants(){const P=pants();
+ return `<div class="lt-sec ich-h">Hosen-Check</div><div class="ip-list">${P.map(p=>{const l=pLast(p.id);return `<button class="ip" data-jopen="${p.id}">${pantPic(p,"ip-ph")}<span class="ip-t"><b>${esc(p.n)}</b><small>${l?`${jWord(l[1])} · ${fmtD(parseKey(l[0]))}`:"noch nicht geprüft"}</small>${pChk(p.id).length?`<span class="ip-d">${pChk(p.id).slice(-8).map(([k,v])=>`<i class="${v}"></i>`).join("")}</span>`:""}</span>${ICH_IC.chev}</button>`}).join("")}</div>
+  <button class="ip-go" data-jopen="">Hosen-Check starten</button>`}
+
 
 /* ---------- Ich (v44): Dreifachring, Vorher und jetzt, Dein Weg ---------- */
 let ichWas=false;
@@ -3608,14 +3665,13 @@ function ichWeg(st){const sw=startW(),g=goalW(),GO=ichGoals(),w=360,h=250,pl=8,p
 function vIch(I){const anim=!ichWas,st=ichState(),wk=info(today()).week;
  const sub=wk?`Woche ${wk} · seit ${dLong(PLAN_START)}`:diff(PLAN_START,today())>0?`Start am ${dLong(PLAN_START)}`:"Dein Fortschritt";
  const curW=wk||0;const rv=[];for(let w=curW-1;w>=1&&rv.length<6;w--)rv.push(w);
- const js=Object.entries(S.meta.jeans||{}).sort();
  const row=(attr,ic,t,s)=>`<a ${attr}>${ic}<span>${t}${s?`<small>${s}</small>`:""}</span>${ICH_IC.chev}</a>`;
  return `<div class="fit ich2">${PH({eb:wk?`Woche ${wk}`:"",title:"Ich",sub:esc(sub.replace(/^Woche \d+ · /,"")),right:`<a class="ph-btn" href="#plan" aria-label="Ziele und Plan">${ICH_IC.gear}</a>`})}<div class="ich-hero">
   <div class="ich-stage">${ichRing(st,anim)}</div></div>
   <h2 class="ich-big">Vorher und jetzt</h2>${ichCardsHTML()}
   <h2 class="ich-big">Dein Weg</h2>${ichWeg(st)}
   ${ichAwards()}
-  ${js.length?`<div class="lt-sec ich-h">Hosen-Check</div><div class="jl">${js.map(([d,v])=>`<span class="jc ${v}">${fmtD(parseKey(d))} · ${v==="ja"?"passt":v==="fast"?"fast":"noch eng"}</span>`).join("")}</div>`:""}
+  ${ichPants()}
   ${rv.length?`<div class="lt-sec ich-h">Wochenrückblicke</div><div class="rvl">${rv.map(w=>`<button data-rvopen="${w}">Woche ${w}</button>`).join("")}</div>`:""}
   <div class="lt-sec ich-h">Mehr</div><div class="ich-list">
    ${row('href="#plan"',ICH_IC.book,"Ziele & Plan","Gewicht, Gehen, Protein, Kraft")}
@@ -3628,7 +3684,7 @@ function ichAfter(){if(!document.querySelector(".ich2"))return;if(matchMedia("(p
  document.querySelectorAll(".ich2 [data-cu]").forEach(el=>{const to=+el.dataset.cu,t0=performance.now();const stp=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent="−"+fmtN(to*e);if(k<1)requestAnimationFrame(stp)};requestAnimationFrame(stp)})}
 
 document.addEventListener("click",e=>{const a=e.target.closest("[data-sg]");if(a){sheetSeal(a.dataset.sg);return}
-  const r=e.target.closest("[data-rvopen]");if(r)openReview(+r.dataset.rvopen,true)});
+  const r=e.target.closest("[data-rvopen]");if(r)openReview(+r.dataset.rvopen,true);const jo=e.target.closest("[data-jopen]");if(jo)sheetJeans(jo.dataset.jopen||undefined)});
 
 /* ---------- Seite "Heute" (v21): oben genau ein nächster Schritt als Karte, darunter Kacheln ---------- */
 const HI={
@@ -4027,7 +4083,7 @@ function demoData(){const D=add(PLAN_START,33),days={};const n=diff(D,PLAN_START
     days[k]=x}
   return {D,days}}
 function startDemo(){if(DEMO)return;document.body.classList.add("demo");const {D,days}=demoData();REAL=S;
-  const meta=JSON.parse(JSON.stringify(REAL.meta||{}));meta.awards={};meta.awn={};meta.awDay=null;meta.reviews={};meta.jeans={};meta.setup={};
+  const meta=JSON.parse(JSON.stringify(REAL.meta||{}));meta.awards={};meta.awn={};meta.awDay=null;meta.reviews={};meta.jeans={};meta.pants=null;meta.pchk={};meta.setup={};
   S={days,meta};DEMO=true;DEMO_DAY=D;DEMO_H=8;
   const a=avg7(add(D,-1));S.meta.startW=a.v+0.96;
   sealDefs().forEach(x=>{if(x.ok){S.meta.awards[x.id]="2027-01-01";if(x.rep){S.meta.awn=S.meta.awn||{};S.meta.awn[x.id]=x.c}}});
