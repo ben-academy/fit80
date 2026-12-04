@@ -1491,7 +1491,10 @@ html,body{overflow-x:clip;overscroll-behavior:none}
 .tc-avg span{font-size:.78rem;color:#6A7684;font-weight:600;line-height:1.3}
 .tc-fig{position:relative;height:118px;padding:0}
 .tc-fig svg{position:absolute;inset:0 0 22px;width:100%;height:calc(100% - 22px)}
-.tc-days{position:absolute;left:0;right:0;bottom:6px;display:grid;grid-template-columns:repeat(7,1fr);padding:0 2px}
+.tc-days{position:absolute;left:0;right:0;bottom:6px;display:grid;grid-template-columns:repeat(7,1fr);padding:0}
+.tc-fig>i{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #18181B}
+.tc-fig>i.tw-n{width:12px;height:12px;margin:-6px 0 0 -6px;background:#18181B;box-shadow:0 0 0 2.5px #fff}
+.tc-fig>i.tw-o{width:10px;height:10px;margin:-5px 0 0 -5px;box-shadow:inset 0 0 0 1.5px #D4D4D8}
 .tc-days span{text-align:center;font-size:.66rem;font-weight:600;color:#8A93A0}
 .tc-days span.on{color:#18181B;font-weight:800}
 .tc-foot{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:#6A7684;margin-top:10px}
@@ -1569,12 +1572,9 @@ html,body{overflow-x:clip;overscroll-behavior:none}
 /* Drinks-Blatt: Kein Alkohol */
 .dk-no{margin-top:12px;width:100%;height:48px;border:0;border-radius:24px;background:#F4F4F5;color:#0C0C0E;font:700 .95rem -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;cursor:pointer}
 .dk-no[aria-pressed="true"]{background:#E0F6F3;color:#0B8E82}
-/* v77: Die Seite scrollt im body statt im Dokument. So hat iOS 26 oben nichts, was es weich überblenden könnte. Die Statusleiste bleibt eine saubere Farbkante, darunter beginnt das weiße Blatt mit runden Ecken. */
-html{height:100%;overflow:hidden}
-body{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:none}
-body.noscroll{overflow:hidden}
+/* v78: Wieder normales Scrollen im Dokument. Das Scrollen im body (v77) ließ unten einen Streifen frei und half oben nicht. */
 /* v77: Kopf-Kapsel. Spiegelt die Menüleiste unten, schwebt beim Scrollen oben ein. Titel tippen springt nach oben. */
-#phcap{position:fixed;z-index:9;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);width:min(520px,calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));height:58px;border-radius:29px;background:var(--hc);color:#fff;display:flex;align-items:center;gap:8px;padding:0 8px 0 8px;box-shadow:0 10px 30px -8px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.12);transform:translate(-50%,-150%) scale(.96);opacity:0;transition:transform .38s cubic-bezier(.2,.9,.25,1.12),opacity .22s;pointer-events:none}
+#phcap{position:fixed;z-index:9;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);width:min(520px,calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));height:58px;border-radius:29px;background:var(--hc);color:#fff;display:flex;align-items:center;gap:8px;padding:0 8px 0 8px;box-shadow:0 10px 30px -8px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.12);transform:translate(-50%,-150%) scale(.96);opacity:0;transition:transform .38s cubic-bezier(.2,.9,.25,1.12),opacity .22s;pointer-events:none}
 #phcap.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 #phcap .pc-tt{flex:1;min-width:0;border:0;background:none;color:#fff;text-align:left;padding:0 0 0 10px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;font:inherit}
 #phcap .ph-btn+.pc-tt{padding-left:2px}
@@ -1802,7 +1802,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "77";
+const APP_V = "78";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -3386,23 +3386,25 @@ function tcWalk(d,P){const x=S.days[key(d)]||{},I=info(d),g=I.kmGoal||10,km=kmOf
    <div class="tc-wtop">${hRing(km/g,96)}<div><div class="tc-big" style="color:${HCOL.walk}">${cnum(km,km%1?1:0)}<small>km</small></div><div class="tc-sub">${km>=g?"<b>Ring zu.</b> Alles darüber zählt extra.":`noch <b>${fmtN(g-km,(g-km)%1?1:0)} km</b>`}</div></div></div>
    <div class="tc-box tc-blocks">${B.length?B.map(b=>`<div class="tc-bl"><span class="t">${esc(b.t||"·")}</span><span class="k">${fmtN(b.km,1)} km</span><span class="bar"><i style="width:${Math.min(100,b.km/g*100).toFixed(1)}%"></i></span><button data-hwdel="${b.lg||b.i}" aria-label="Block löschen">${TC_X}</button></div>`).join(""):`<div class="tc-empty">Noch kein Block ${hIsT(d)?"heute":"an diesem Tag"}</div>`}</div>
    <button class="tc-go" style="background:${HCOL.walk}" data-hd="walk" data-from="tile">${TC_PLUS}Gehen eintragen</button></div>`}
-function tcWeightChart(d){const W=300,H=110,pl=16,pr=16,pt=12,pb=24,ds=[...Array(7)].map((_,i)=>add(d,i-6)),vals=ds.map(weightOn),av=ds.map(z=>{const a=avg7(z);return a?a.v:null}),
-  hi=ds.map(z=>sollAt(z,RATE_SLOW)),lo=ds.map(z=>sollAt(z,RATE_FAST)),all0=[...vals,...av].filter(v=>v!=null),all=all0.length?all0:[...hi,...lo],c0=(Math.min(...all)+Math.max(...all))/2,sp=Math.max(1.4,Math.max(...all)-Math.min(...all)+.6),mn=c0-sp/2,mx=c0+sp/2,
-  X=i=>pl+i*(W-pl-pr)/6,Y=v=>pt+(mx-v)/(mx-mn||1)*(H-pt-pb);
-  const band=`M${X(0)},${Y(hi[0])}`+hi.map((v,i)=>`L${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("")+lo.slice().reverse().map((v,j)=>`L${X(6-j).toFixed(1)},${Y(v).toFixed(1)}`).join("")+"Z";
-  const line=av.map((v,i)=>v==null?"":`${i&&av[i-1]!=null?"L":"M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
-  const last=[...av].reverse().find(v=>v!=null);
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Gewicht der letzten 7 Tage" style="overflow:hidden"><path d="${band}" fill="#E0F6F3"/>${line?`<path d="${line}" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`:""}
-   ${vals.map((v,i)=>v==null?(i===6&&hIsT(d)?`<circle cx="${X(i)}" cy="${Y(last!=null?last:(mn+mx)/2).toFixed(1)}" r="4" fill="#fff" stroke="#D4D4D8" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`:""):`<circle cx="${X(i)}" cy="${Y(v).toFixed(1)}" r="${i===6?5:3.5}" fill="${i===6?"#18181B":"#fff"}" stroke="#18181B" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`).join("")}</svg>
-   <div class="tc-days">${ds.map((z,i)=>`<span class="${i===6?"on":""}">${i===6?(hIsT(d)?"Heute":WD[z.getDay()]):WD[z.getDay()]}</span>`).join("")}</div>`}
-function tcWeight(d,P){const x=S.days[key(d)]||{},w=typeof x.w==="number"?x.w:null,pw=lastWeightBefore(d),a=avg7(d),pa=avg7(add(d,-7)),sHi=sollAt(d,RATE_SLOW),sLo=sollAt(d,RATE_FAST),mon=isMon(d);
-  const st=!a?null:a.v<=sHi+0.2?"ok":"hi",dw=w!=null?Math.round((w-pw)*10)/10:null,da=a&&pa?Math.round((a.v-pa.v)*10)/10:null;
+function tcWeightChart(d){let line0=0;const W=300,H=96,pt=14,pb=12,d7=[...Array(7)].map((_,i)=>add(d,i-6)),f=d7.findIndex(z=>weightOn(z)!=null),k=f<0?4:Math.min(f,4),ds=d7.slice(k),n=ds.length,
+  vals=ds.map(weightOn),av=ds.map(z=>{const a=avg7(z);return a?a.v:null}),pre=d<PLAN_START,hi=ds.map(z=>sollAt(z,RATE_SLOW)),lo=ds.map(z=>sollAt(z,RATE_FAST)),
+  all0=[...vals,...av].filter(v=>v!=null),all=all0.length?all0:[...hi,...lo],c0=(Math.min(...all)+Math.max(...all))/2,sp=Math.max(1.4,Math.max(...all)-Math.min(...all)+.6),mn=c0-sp/2,mx=c0+sp/2,
+  xp=i=>(i+.5)/n*100,X=i=>xp(i)/100*W,yp=v=>(pt+(mx-v)/(mx-mn||1)*(H-pt-pb))/H*100,Y=v=>yp(v)/100*H;
+  const band=pre?"":`M0,${Y(hi[0]).toFixed(1)}`+hi.map((v,i)=>`L${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("")+`L${W},${Y(hi[n-1]).toFixed(1)}L${W},${Y(lo[n-1]).toFixed(1)}`+lo.slice().reverse().map((v,j)=>`L${X(n-1-j).toFixed(1)},${Y(v).toFixed(1)}`).join("")+`L0,${Y(lo[0]).toFixed(1)}Z`;
+  const line=vals.map((v,i)=>v==null?"":`${line0++?"L":"M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+  const last=[...vals].reverse().find(v=>v!=null);
+  const dot=(i,v,c)=>`<i class="${c}" style="left:${xp(i).toFixed(2)}%;top:${(yp(v)*(H/(H+22))).toFixed(2)}%"></i>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Gewicht der letzten Tage">${band?`<path d="${band}" fill="#E0F6F3"/>`:""}${line?`<path d="${line}" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`:""}</svg>
+   ${vals.map((v,i)=>v==null?(i===n-1&&hIsT(d)?dot(i,last!=null?last:(mn+mx)/2,"tw-o"):""):dot(i,v,i===n-1?"tw-n":"tw-d")).join("")}
+   <div class="tc-days" style="grid-template-columns:repeat(${n},1fr)">${ds.map((z,i)=>`<span class="${i===n-1?"on":""}">${i===n-1?(hIsT(d)?"Heute":WD[z.getDay()]):WD[z.getDay()]}</span>`).join("")}</div>`}
+function tcWeight(d,P){const x=S.days[key(d)]||{},w=typeof x.w==="number"?x.w:null,pw=lastWeightBefore(d),a=avg7(d),pa=avg7(add(d,-7)),sHi=sollAt(d,RATE_SLOW),sLo=sollAt(d,RATE_FAST),mon=isMon(d),pre=d<PLAN_START;
+  const st=pre||!a?null:a.v<=sHi+0.05?"ok":a.v<=sHi+0.3?"near":"hi",dw=w!=null?Math.round((w-pw)*10)/10:null,da=a&&pa?Math.round((a.v-pa.v)*10)/10:null;
   const sg=v=>v===0?"±0":(v<0?"−":"+")+fmtN(Math.abs(v));
-  return `<div class="tc ${P==="w"?"pop":""}" style="--c:${HCOL.wt}">${tcHead(ICON.scale,"Gewicht",st?`<span class="tc-chip ${st}">${st==="ok"?"im Korridor":"darüber"}</span>`:`<span class="tc-chip">noch kein Schnitt</span>`,HCOL.wt)}
+  return `<div class="tc ${P==="w"?"pop":""}" style="--c:${HCOL.wt}">${tcHead(ICON.scale,"Gewicht",st?`<span class="tc-chip ${st}">${st==="ok"?"im Korridor":st==="near"?"knapp darüber":"darüber"}</span>`:`<span class="tc-chip">${pre?"Plan ab 9.12.":"noch kein Schnitt"}</span>`,HCOL.wt)}
    <div class="tc-wmid"><div>${w==null?`<div class="tc-big" style="color:#A1A1AA">–<small>kg</small></div><div class="tc-sub">${hIsT(d)?"heute noch nicht gewogen":"nicht gewogen"}</div>`:`<div class="tc-big">${cnum(w,1)}<small>kg</small></div><div class="tc-sub"><b>${sg(dw)}</b> zu zuletzt${typeof x.waist==="number"?` · Bauch ${fmtN(x.waist)} cm`:""}</div>`}</div>
     ${a?`<div class="tc-avg"><b>${fmtN(a.v)} kg</b><span>Schnitt${da!=null?`<br>${sg(da)} zur Vorwoche`:""}</span></div>`:""}</div>
    <div class="tc-box tc-fig">${tcWeightChart(d)}</div>
-   <div class="tc-foot"><span>Korridor <b>${fmtN(sLo)} bis ${fmtN(sHi)}</b></span><span>Ziel ${fmtN(goalW(),goalW()%1?1:0)} kg</span></div>
+   <div class="tc-foot"><span>${pre?"Korridor ab <b>Mi, 9.12.</b>":`Korridor <b>${fmtN(sLo)} bis ${fmtN(sHi)}</b>`}</span><span>Ziel ${fmtN(goalW(),goalW()%1?1:0)} kg</span></div>
    ${w==null&&!(d>today())?`<button class="tc-go" style="background:${HCOL.wt}" data-hd="w" data-from="tile">${mon?"Wiegen und messen":"Wiegen"}</button>`:""}</div>`}
 const TC_MEALS=[["fr","Frühstück"],["mi","Mittag"],["sn","Snack"],["ab","Abend"]],TC_SH=["#EF6414","#F2834A","#F5A170","#F8BE97"];
 function tcMeal(x,m){const fd=((x.food)||[]).filter(f=>f.m===m),ml=(x.meals)||{};
@@ -3465,7 +3467,7 @@ function setNoDrink(d){const k=key(d),snap=daySnap(k);setDay(k,z=>{z.drinks={}})
 function delWalkBlock(d,id){const k=key(d),snap=daySnap(k),x=S.days[k]||{};let v=0;
   setDay(k,z=>{if(id==="am"||id==="pm"||id==="extra"){v=z[id]||0;delete z[id]}else{const i=+id;z.wb=(z.wb||[]).slice();v=(z.wb[i]||{}).km||0;z.wb.splice(i,1)}});
   hPop="walk";undoHint(`${fmtN(v,1)} km gelöscht`,`${hIsT(d)?"heute":"an diesem Tag"} ${fmtN(kmOf(S.days[k]),1)} km`,k,snap)}
-const SCR=()=>document.body;
+const SCR=()=>document.scrollingElement||document.documentElement;
 const PC_L='<svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg>',PC_R='<svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg>';
 let phcapKey="";
 function phbarSync(){const cap=document.getElementById("phcap");if(!cap)return;const h=document.querySelector("#view .ph-hd"),tp=h&&h.querySelector(":scope>.ph-cap");
@@ -3474,7 +3476,7 @@ function phbarSync(){const cap=document.getElementById("phcap");if(!cap)return;c
 document.addEventListener("click",e=>{if(e.target.closest("#phcap [data-captop]")){SCR().scrollTo({top:0,behavior:"smooth"});return}
   if(e.target.closest("#phcap [data-capk]")){startTraining();return}
   const d=e.target.closest("#phcap [data-capday]");if(d){sel=parseKey(d.dataset.capday);animateNext="soft";render()}});
-document.body.addEventListener("scroll",()=>{phbarSync()},{passive:true});
+window.addEventListener("scroll",()=>{phbarSync()},{passive:true});
 function vTag(I){const d=sel,k=key(d),x=S.days[k]||{},t=today(),isT=hIsT(d),fut=d>t,m=x.meals||{},ms=mealSum(x),g=I.kmGoal||10,km=kmOf(x),P=hPop;hPop=null;
   const L=hStations(d),dn=L.filter(s=>s.done).length,cd=diff(PLAN_START,d);
   const title=isT?"Tag":diff(d,t)===-1?"Gestern":WDL[d.getDay()];
