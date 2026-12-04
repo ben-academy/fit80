@@ -1307,6 +1307,31 @@ html,body{overflow-x:clip;overscroll-behavior:none}
 .train .tm-cmp{color:#12C2B0}
 .train .tm-end .tm-main{margin-top:22px}
 @media(max-height:740px){.train .tm-t{font-size:1.4rem}.train .tm-fig{min-height:64px}.train .tm-f{display:none}.train .tm-rep{margin-top:4px}.train .tm-rep b{font-size:2.8rem}.train .tm-rep button{width:46px;height:46px}.tm-er{width:32px;height:32px}.tm-rings{margin-top:8px}.train .tm-ring{width:180px;height:180px}.tm-main{height:52px}}
+
+/* v73: Ergebnis pro Übung statt Wiederholungssumme */
+.kr-list{display:flex;flex-direction:column;width:100%;text-align:left;margin-top:12px}
+.kr-ex{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #E6E6EA}
+.kr-ex:first-child{border-top:0}
+.kr-n{flex:1;min-width:0}
+.kr-n b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kr-n small{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
+.kr-n small i{font-style:normal;font-size:.76rem;font-weight:700;background:#fff;border-radius:8px;padding:2px 7px;font-variant-numeric:tabular-nums;color:#3A4654}
+.kr-n small i.up{background:#E0F6F3;color:#0B8E82}
+.kr-dl{font:800 .95rem -apple-system,"SF Pro Display",system-ui,sans-serif;min-width:44px;text-align:right;font-variant-numeric:tabular-nums;color:#6A7684}
+.kr-dl.up{color:#0B8E82}.kr-dl.skip,.kr-dl.new{font-weight:600;font-size:.8rem}
+.train .kr-ex{border-top-color:#1F1F23}
+.train .kr-n b{color:#fff}
+.train .kr-n small i{background:#1F1F23;color:#D4D4D8}
+.train .kr-n small i.up{background:#0B3B36;color:#2EE6CF}
+.train .kr-dl{color:#8E8E96}.train .kr-dl.up{color:#12C2B0}.train .kr-dl.skip{color:#6E6E76}
+.train .tm-end{justify-content:flex-start;padding-top:22px;overflow-y:auto}
+.train .tm-end h2{margin:0}
+.tm-sub{color:#8E8E96;margin:2px 0 0;font-size:.92rem}
+.train .tm-stats{margin-top:16px}
+.train .tm-stats b{color:#fff;font-size:1.6rem}
+.train .tm-stats b.t{color:#12C2B0}
+.train .tm-end .tm-main{margin-top:auto;position:sticky;bottom:0}
+.kx-done .kr-list{margin-top:14px}
 /* v71: Abendcheck A */
 #sheet{--ec-wt:#18181B;--ec-wt-s:#F4F4F5;--ec-walk:#2F43F5;--ec-walk-s:#ECEEFF;--ec-prot:#EF6414;--ec-prot-s:#FFEEE3;--ec-lift:#0B8E82;--ec-lift-s:#E0F6F3}
 .ec-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:4px}
@@ -1623,7 +1648,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "72";
+const APP_V = "73";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){return `<header class="ph-hd"><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -1832,7 +1857,7 @@ function renderNow(){
   dockSync();
   document.querySelector(".top").hidden = true;
   document.body.classList.toggle("coach", false);
-  {const hc=({uebersicht:"#2F43F5",heute:"#2F43F5",kraft:"#0B8E82"})[view]||"#0C0C0E";document.body.dataset.v=view;document.documentElement.style.setProperty("--hc",hc);const tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.setAttribute("content",hc)}
+  {const trO=document.getElementById("train"),hc=trO&&!trO.hidden?"#0C0C0E":({uebersicht:"#2F43F5",heute:"#2F43F5",kraft:"#0B8E82"})[view]||"#0C0C0E";document.body.dataset.v=view;document.documentElement.style.setProperty("--hc",hc);const tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.setAttribute("content",hc)}
   const v=document.getElementById("view");
   v.innerHTML = ({uebersicht:vUebersicht,verlauf:vVerlauf,heute:vTag,kraft:vKraft,essen:vEssen,plan:vPlan,ich:vIch}[view]||vUebersicht)(I);
   document.querySelector(".datenav").hidden = view!=="kraft";
@@ -1944,6 +1969,14 @@ function nextUnitText(){for(let i=1;i<10;i++){const d=add(sel,i),I=info(d);if(I.
 function setsFor(e,I){if(!I.ph)return 3;if(I.ph.n===1)return I.week<=2?2:3;if(I.week>=W4&&e.star)return 4;return 3}
 function topOf(r){const m=String(r).match(/(\d+)\D*$/)||String(r).match(/(\d+)/);const ns=String(r).match(/\d+/g);return ns?Math.max(...ns.map(Number)):null}
 function lastSession(u,before){for(let i=1;i<70;i++){const d=add(before,-i),x=S.days[key(d)];if(x&&x.kraft&&x.kraft.unit===u&&countFilled(x.kraft,u)>0)return {d,k:x.kraft}}return null}
+function kxResult(kd,u,d){const prev=lastSession(u,d);
+  const ex=UNITS[u].map((e,i)=>{const v=kxVals(kd,u,i),pv=prev?kxVals(prev.k,u,i):[];const b=v.length?Math.max(...v):null,pb=pv.length?Math.max(...pv):null;
+    const st=!v.length?"skip":pb==null?"new":b>pb?"up":b===pb?"eq":"down";return {t:e.t,sec:!!e.sec,v,b,pb,st,dl:b!=null&&pb!=null?b-pb:null}});
+  return {ex,done:ex.filter(x=>x.v.length).length,n:ex.length,up:ex.filter(x=>x.st==="up").length,first:!prev}}
+function kxResultHTML(r){return `<div class="kr-list">${r.ex.map(x=>{let hi=x.st==="up";const ch=x.v.length?x.v.map(v=>{const c=hi&&v===x.b;if(c)hi=false;return `<i class="${c?"up":""}">${v}${x.sec?" s":""}</i>`}).join(""):"";
+  const dl=x.st==="up"?`+${x.dl}${x.sec?" s":""}`:x.st==="eq"?"gleich":x.st==="down"?`−${-x.dl}${x.sec?" s":""}`:x.st==="new"?"neu":"ausgelassen";
+  return `<div class="kr-ex"><div class="kr-n"><b>${esc(x.t)}</b>${ch?`<small>${ch}</small>`:""}</div><span class="kr-dl ${x.st}">${dl}</span></div>`}).join("")}</div>`}
+function kxResultLine(r){return `${r.done}/${r.n} Übungen${r.first?"":` · ${r.up} gesteigert`}`}
 function countFilled(kd,u){let n=0;const s=kd.sets||{};UNITS[u].forEach((e,i)=>{(s[u+i]||[]).forEach(v=>{if(v!==""&&v!=null)n++})});return n}
 
 function unitName(u){return u==="G"?"Ganzkörper":"Einheit "+u}
@@ -1963,8 +1996,8 @@ function vKraft(I){
   const upN=exs.filter((e,i)=>{const pa=prev?kxVals(prev.k,showU,i):[];const top=topOf(e.r);return pa.length&&top&&pa.every(v=>v>=top)}).length;
   const head=PH({eb:I.week?`Woche ${I.week}`:esc(sel.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})),title:"Kraft",sub:u?(kd.done?unitName(u)+" erledigt":unitName(u)+(isT?" heute":"")):(isT?"Heute Ruhetag":"Ruhetag"),right:`<button class="ph-btn" data-cal="sel" aria-label="Kalender">${PH_CAL}</button>`});
   let focus;
-  if(u&&kd.done){const reps=UNITS[u].reduce((a,e,i)=>a+kxVals(kd,u,i).reduce((b,v)=>b+v,0),0);
-    focus=`<section class="kx-done"><div class="kx-ok">${'<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>'}</div><h4>Einheit geschafft</h4><p>${filled} Sätze · ${reps} Wiederholungen${prev?"":""}</p></section>`}
+  if(u&&kd.done){const R=kxResult(kd,u,sel);
+    focus=`<section class="kx-done"><div class="kx-ok">${'<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>'}</div><h4>Einheit geschafft</h4><p>${kxResultLine(R)}</p>${kxResultHTML(R)}</section>`}
   else if(u){const f0=UNITS[u].find(e=>e.k);
     const btn=isT?`<button class="kx-go" data-act="ktrain">${KX_PLAY}${filled?"Training fortsetzen":"Training starten"}</button>`:past?`<button class="kx-go" data-act="kman">Sätze eintragen</button>`:"";
     focus=`<section class="kx-focus">${f0?`<div class="kx-ffig" data-fig="${f0.k}" data-theme="dark"></div>`:""}<div class="kx-k">${isT?"Heute dran":past?"Nachtragen":WD[sel.getDay()]+", "+fmtD(sel)}</div><h4>${unitName(u)}</h4><p>${UNITS[u].length} Übungen · ${total} Sätze<br>ca. ${u==="G"?25:35} Min.</p><div class="kx-chips">${filled?`<span class="kx-chip t">${filled}/${total} Sätze</span>`:upN?`<span class="kx-chip t">${upN} ${upN===1?"Übung":"Übungen"} zum Steigern</span>`:""}<span class="kx-chip">${(I.ph||PHASES[0]).pause} Sek. Pause</span></div>${btn}</section>`}
@@ -1976,7 +2009,7 @@ function vKraft(I){
   // Karten
   const cards=exs.map((e,i)=>{const n=setsFor(e,I),today_=u===showU?kxVals(kd,showU,i):[],pa=prev?kxVals(prev.k,showU,i):[];
     const vals=today_.length?today_:pa;const top=topOf(e.r);const up=!today_.length&&pa.length&&top&&pa.every(v=>v>=top);
-    const dots=[...Array(n)].map((_,j)=>`<span class="${vals[j]!=null?"l":""}">${vals[j]!=null?vals[j]:"–"}</span>`).join("");
+    const dots=[...Array(n)].map((_,j)=>`<span class="${vals[j]!=null?"l":""}">${vals[j]!=null?vals[j]+(e.sec?" s":""):"–"}</span>`).join("");
     const art=e.k?`<div class="kx-fig" data-fig="${e.k}"></div><div class="kx-tmp" data-ftmp="${e.k}"></div>`:`<div class="kx-nofig">${ICON.lift}<span>Figur folgt</span></div>`;
     return gsCard("kraft",String(i+1),esc(e.t),`${i+1} von ${exs.length}`,`<div class="kx-art">${art}</div><div class="kx-m">${n} × ${esc(e.r)}${e.sec||String(e.r).includes("/")?"":" Wdh."} · ${esc(e.g)}</div><div class="kx-dots">${dots}</div><div class="kx-lm">${today_.length?"HEUTE":pa.length?"LETZTES MAL":"NOCH KEINE WERTE"}${up?` · <span style="color:var(--lift)">STEIGERN</span>`:""}</div><div class="kx-lvl" data-i="${i}" data-u="${showU}"><button data-lv="f" aria-pressed="true">So geht's</button><button data-lv="ez" aria-pressed="false">Leichter</button><button data-lv="hd" aria-pressed="false">Schwerer</button></div><div class="kx-tip">${esc(e.f)}</div>`)});
   const car=`<h3 class="kx-sec">${u?"Übungen":"Nächste Einheit"}</h3>${gsHTML("kx-"+showU,cards)}`;
@@ -2120,7 +2153,7 @@ const FTXT={"#EF6414":"#C2500A","#12C2B0":"#0B8E82"};const ftx=c=>FTXT[c]||c;
 let ovSel=null;
 function kraftOf(d){
   const I=info(d),x=S.days[key(d)]||{},kd=x.kraft||{},u=kd.unit||I.unit;
-  if(u&&(I.unit||countFilled(kd,u)>0||kd.done)){const tot=UNITS[u].reduce((a,e)=>a+setsFor(e,I),0),f=countFilled(kd,u);return {day:true,u,done:kd.done?tot:f,tot,p:kd.done?1:tot?f/tot:0}}
+  if(u&&(I.unit||countFilled(kd,u)>0||kd.done)){const tot=UNITS[u].reduce((a,e)=>a+setsFor(e,I),0),f=countFilled(kd,u);return {day:true,u,k:kd,done:kd.done?tot:f,tot,p:kd.done?1:tot?f/tot:0}}
   const w=I.week; if(!w)return {day:false,done:0,tot:0,p:0};
   const ds=weekDays(w).filter(z=>z>=PLAN_START),planned=ds.filter(z=>info(z).unit).length,ws=weekStats(w);
   return {day:false,done:ws.kr.length,tot:planned,p:planned?Math.min(1,ws.kr.length/planned):0};
@@ -2925,13 +2958,11 @@ function tmRings(){const kd=(S.days[key(today())]||{}).kraft||{},sets=kd.sets||{
     const st=[...Array(n)].map((_,j)=>{const v=arr[j];if(v!==""&&v!=null)return "d";if(cur&&cur[0]===i&&cur[1]===j)return "c";const idx=TM.list.findIndex(p=>p[0]===i&&p[1]===j);return idx>=0&&idx<TM.pos?"x":""});
     return tmSetRing(n,st,i+1,cur&&cur[0]===i)}).join("")}</div>`}
 function drawTM(phase){const el=document.getElementById("train");const L=TM.list.length,EXN=UNITS[TM.u].length,cur=TM.list[Math.min(TM.pos,L-1)];
-  const head=`<div class="tm-top"><button class="tm-x" data-tm="close" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span>${unitName(TM.u)}</span><span class="tm-n">${TM.pos>=L?"Fertig":`Übung ${cur[0]+1} von ${EXN}`}</span></div>${tmRings()}`;
-  if(TM.pos>=L){const kd=(S.days[key(today())]||{}).kraft||{};const tot=Object.values(kd.sets||{}).flat().filter(v=>v!==""&&v!=null).reduce((a,v)=>a+(+v),0);
-    const done=Object.values(kd.sets||{}).flat().filter(v=>v!==""&&v!=null).length;
-    const ptot=TM.prev?Object.values(TM.prev.k.sets||{}).flat().filter(v=>v!==""&&v!=null).reduce((a,v)=>a+(+v),0):null;
-    el.innerHTML=`${head}<div class="tm-body tm-end"><div class="tm-medal">${medal("lift","",true,120)}</div><h2>Einheit geschafft</h2>
-      <div class="tm-stats"><div><b>${done}</b><span>Sätze</span></div><div><b>${tot}</b><span>Wdh. gesamt</span></div><div><b>${TM.records}</b><span>Rekorde</span></div></div>
-      ${ptot!=null?`<p class="tm-cmp">${tot>ptot?`+${tot-ptot} Wiederholungen mehr als beim letzten Mal.`:tot===ptot?"Genau wie beim letzten Mal. Nächstes Mal eine mehr.":"Etwas weniger als letztes Mal. Kein Problem, sauber zählt."}</p>`:`<p class="tm-cmp">Erste Einheit dieser Art. Ab jetzt hast du einen Vergleich.</p>`}
+  const head=`<div class="tm-top"><button class="tm-x" data-tm="close" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span>${unitName(TM.u)}</span><span class="tm-n">${TM.pos>=L?"":`Übung ${cur[0]+1} von ${EXN}`}</span></div>${tmRings()}`;
+  if(TM.pos>=L){const kd=(S.days[key(today())]||{}).kraft||{},R=kxResult(kd,TM.u,today());const mins=kd.t0?Math.max(1,Math.min(180,Math.round(((kd.t1||Date.now())-kd.t0)/60000))):null;
+    el.innerHTML=`${head}<div class="tm-body tm-end"><h2>Einheit geschafft</h2><p class="tm-sub">${esc(WDL[today().getDay()])}${mins?` · ${mins} ${mins===1?"Minute":"Minuten"}`:""}</p>
+      <div class="tm-stats"><div><b>${R.done}/${R.n}</b><span>Übungen</span></div><div><b class="t">${R.first?"neu":R.up}</b><span>${R.first?"erste Einheit":"gesteigert"}</span></div><div><b>${mins||countFilled(kd,TM.u)}</b><span>${mins?(mins===1?"Minute":"Minuten"):"Sätze"}</span></div></div>
+      ${kxResultHTML(R)}
       <button class="tm-main" data-tm="finish">Fertig</button></div>`;return}
   const [i,j]=TM.list[TM.pos],e=UNITS[TM.u][i],key2=i+"-"+j;if(TM.reps[key2]==null)TM.reps[key2]=tmDefault(i,j);
   const nSets=setsFor(e,TM.I),pv=tmPrevVal(i,j);
@@ -2956,7 +2987,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-tm]");if(!
   if(a==="close")closeTM();
   else if(a==="m"||a==="p"){TM.reps[k2]=Math.max(1,TM.reps[k2]+(a==="p"?1:-1)*(e2.sec?5:1));const r=document.getElementById("tmrep");r.textContent=TM.reps[k2];r.classList.remove("bump");void r.offsetWidth;r.classList.add("bump")}
   else if(a==="done"){const [i,j]=cur,val=TM.reps[k2],pv=tmPrevVal(i,j);const I=TM.I;
-    setDay(key(today()),d=>{d.kraft=d.kraft||{};d.kraft.unit=d.kraft.unit||TM.u;d.kraft.sets=d.kraft.sets||{};const arr=(d.kraft.sets[TM.u+i]||[]).slice();arr[j]=String(val);d.kraft.sets[TM.u+i]=arr});
+    setDay(key(today()),d=>{d.kraft=d.kraft||{};d.kraft.unit=d.kraft.unit||TM.u;if(!d.kraft.t0)d.kraft.t0=Date.now();if(TM.pos+1>=TM.list.length)d.kraft.t1=Date.now();d.kraft.sets=d.kraft.sets||{};const arr=(d.kraft.sets[TM.u+i]||[]).slice();arr[j]=String(val);d.kraft.sets[TM.u+i]=arr});
     const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2,["#18181B","#2F43F5"]);
     if(pv!=null&&val>pv){TM.records++;dockSay(`Neuer Rekord: ${val} statt ${pv}`)}
     const nk=TM.list[TM.pos+1];if(nk)TM.reps[nk[0]+"-"+nk[1]]=nk[0]===i?val:undefined;
@@ -2964,7 +2995,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-tm]");if(!
   else if(a==="plus15"){TM.extra=(TM.extra||0)+15}
   else if(a==="skip"){clearInterval(tmTimer);drawTM()}
   else if(a==="skipex"){const i=cur[0];while(TM.pos<TM.list.length&&TM.list[TM.pos][0]===i)TM.pos++;drawTM()}
-  else if(a==="finish"){setDay(key(today()),d=>{d.kraft=d.kraft||{};d.kraft.unit=d.kraft.unit||TM.u;d.kraft.done=true});closeTM()}});
+  else if(a==="finish"){setDay(key(today()),d=>{d.kraft=d.kraft||{};d.kraft.unit=d.kraft.unit||TM.u;d.kraft.done=true;if(!d.kraft.t1)d.kraft.t1=Date.now()});closeTM()}});
 
 /* ---------- Wochenrückblick ---------- */
 function reviewDue(){const t=today(),h=hourNow();let w=null;const I=info(t);
@@ -3189,7 +3220,7 @@ function vTag(I){const d=sel,k=key(d),x=S.days[k]||{},t=today(),isT=hIsT(d),fut=
   const dots=[["fr","F","Frühstück"],["mi","M","Mittag"],["sn","S","Snack"]];if(m.jo||x.dinnerP==="low")dots.push(["jo","J","Protein-Joker"]);
   tiles+=`<div class="htile ${["fr","mi","sn","jo"].includes(P)?"pop":""}" style="--c:${HCOL.prot};animation-delay:100ms"><div class="cat">${HI.shake}Protein</div><div class="big">${cnum(ms.p,0)}<small>/${protG()} G</small></div><div class="sub">${ms.p>=protG()?"Ziel erreicht":"noch "+fmtN(protG()-ms.p,0)+" g"}</div><div class="mdots">${dots.map(([f,l,n])=>`<button class="mdot ${mealDone(x,f)?"on":""}" data-hd="${f}" data-from="tile" aria-label="${n}" aria-pressed="${mealDone(x,f)}">${mealDone(x,f)?HI.check:l}</button>`).join("")}<button class="mdot more" data-hd="food" data-from="tile" aria-label="Essen eintragen">${HI.plus}</button></div></div>`;
   const kr=kraftOf(d);
-  tiles+=kr.day?`<button class="htile ${P==="k"?"pop":""}" style="--c:${HCOL.kraft};animation-delay:150ms" data-hd="k" data-from="tile"><div class="cat">${ICON.lift}Kraft</div><div class="big">${cnum(kr.done,0)}<small>/${kr.tot} SÄTZE</small></div><div class="sub">${kr.u==="G"?"Ganzkörper · 25 Min.":"Einheit "+kr.u+" · 35 Min."}</div>${kr.p>=1?`<span class="ghost">Erledigt</span>`:`<span class="cta">${kr.done?"Weiter":isT?"Starten":"Eintragen"}</span>`}</button>`
+  tiles+=kr.day?`<button class="htile ${P==="k"?"pop":""}" style="--c:${HCOL.kraft};animation-delay:150ms" data-hd="k" data-from="tile"><div class="cat">${ICON.lift}Kraft</div><div class="big">${cnum(kr.done,0)}<small>/${kr.tot} SÄTZE</small></div><div class="sub">${kr.p>=1&&kr.k&&kr.k.done?kxResultLine(kxResult(kr.k,kr.u,d)):kr.u==="G"?"Ganzkörper · 25 Min.":"Einheit "+kr.u+" · 35 Min."}</div>${kr.p>=1?`<span class="ghost">Erledigt</span>`:`<span class="cta">${kr.done?"Weiter":isT?"Starten":"Eintragen"}</span>`}</button>`
     :`<a class="htile" href="#kraft" style="--c:${HCOL.kraft};animation-delay:150ms;text-decoration:none"><div class="cat">${ICON.lift}Kraft</div><div class="big">Frei</div><div class="sub">Nächste: ${esc(nextUnitText())}</div><span class="ghost">Plan ansehen</span></a>`;
   tiles+=`<button class="htile ${P==="eve"?"pop":""}" style="--c:${HCOL.eve};animation-delay:200ms" data-hd="eve" data-from="tile"><div class="cat">${HI.moon}Abend</div><div class="big">${x.evening?"Zu":"Offen"}</div><div class="sub">${x.evening?(x.mood?"Tag: "+(MOODS.find(z=>z[0]===x.mood)||["",""])[1]:"abgeschlossen"):"Drinks und wie der Tag war"}</div>${x.evening?"":`<span class="ghost">Abschließen</span>`}</button>`;
   const ws=I.week?weekStats(I.week):null,nd=Object.values(x.drinks||{}).reduce((a,b)=>a+(b||0),0);
