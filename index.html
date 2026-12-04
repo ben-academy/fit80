@@ -1332,6 +1332,13 @@ html,body{overflow-x:clip;overscroll-behavior:none}
 .train .tm-stats b.t{color:#12C2B0}
 .train .tm-end .tm-main{margin-top:auto;position:sticky;bottom:0}
 .kx-done .kr-list{margin-top:14px}
+
+/* v74: Kraft-Ergebnisse in Verlauf, Rückblick und Ich */
+.ev-ks{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.ev-ks button{display:flex;align-items:center;gap:8px;border:0;background:var(--sunk);border-radius:14px;padding:10px 12px;font:600 .82rem -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;color:#18181B;cursor:pointer;text-align:left}
+.ev-ks b{width:24px}
+.ev-ks span{margin-left:auto;color:#0B8E82;font-weight:700}
+.kr-sheet .kr-n small i{background:#F4F4F5}
 /* v71: Abendcheck A */
 #sheet{--ec-wt:#18181B;--ec-wt-s:#F4F4F5;--ec-walk:#2F43F5;--ec-walk-s:#ECEEFF;--ec-prot:#EF6414;--ec-prot-s:#FFEEE3;--ec-lift:#0B8E82;--ec-lift-s:#E0F6F3}
 .ec-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:4px}
@@ -1648,7 +1655,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "73";
+const APP_V = "74";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){return `<header class="ph-hd"><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -1977,6 +1984,11 @@ function kxResultHTML(r){return `<div class="kr-list">${r.ex.map(x=>{let hi=x.st
   const dl=x.st==="up"?`+${x.dl}${x.sec?" s":""}`:x.st==="eq"?"gleich":x.st==="down"?`−${-x.dl}${x.sec?" s":""}`:x.st==="new"?"neu":"ausgelassen";
   return `<div class="kr-ex"><div class="kr-n"><b>${esc(x.t)}</b>${ch?`<small>${ch}</small>`:""}</div><span class="kr-dl ${x.st}">${dl}</span></div>`}).join("")}</div>`}
 function kxResultLine(r){return `${r.done}/${r.n} Übungen${r.first?"":` · ${r.up} gesteigert`}`}
+function kxWeek(ds){const ses=[];ds.forEach(d=>{const x=S.days[key(d)];if(!x||!x.kraft||!x.kraft.unit||!UNITS[x.kraft.unit])return;if(!(x.kraft.done||countFilled(x.kraft,x.kraft.unit)>0))return;ses.push({d,u:x.kraft.unit,R:kxResult(x.kraft,x.kraft.unit,d)})});
+  let best=null;ses.forEach(z=>z.R.ex.forEach(e=>{if(e.st==="up"&&(!best||(best.sec&&!e.sec)||(best.sec===e.sec&&e.dl>best.dl)))best=e}));return {ses,up:ses.reduce((a,z)=>a+z.R.up,0),best}}
+const KX_SHORT={"Einarmiges Rudern abgestützt":"Rudern","Rumänisches Kreuzheben (RDL)":"Kreuzheben","Floor Press (Boden-Bankdrücken)":"Floor Press","Vorgebeugtes Rudern":"Rudern vorgebeugt","Unterarmstütz (Plank)":"Unterarmstütz"};
+function sheetKraftResult(dk){const d=parseKey(dk),x=S.days[dk]||{},kd=x.kraft||{},u=kd.unit;if(!u||!UNITS[u])return;const R=kxResult(kd,u,d);
+  openSheet(`<div class="sh-h"><h2>${esc(unitName(u))}</h2><p>${esc(WDL[d.getDay()])}, ${fmtD(d)} · ${kxResultLine(R)}</p></div><div class="kr-sheet">${kxResultHTML(R)}</div>`)}
 function countFilled(kd,u){let n=0;const s=kd.sets||{};UNITS[u].forEach((e,i)=>{(s[u+i]||[]).forEach(v=>{if(v!==""&&v!=null)n++})});return n}
 
 function unitName(u){return u==="G"?"Ganzkörper":"Einheit "+u}
@@ -2364,7 +2376,7 @@ function ovSwitch(){animateNext="soft";render()}
 /* Verlauf (v56, Variante A): Fokus-Karte mit Kurve, Wochen-Kacheln, Wochenkarten zum Wischen */
 function evWeek(n){const ds=weekDays(n),st=weekStats(n);let kmG=0,kP=0,kD=0;
   ds.forEach(d=>{if(d<PLAN_START)return;const i=info(d);kmG+=i.kmGoal||0;if(i.unit){kP++;const x=S.days[key(d)];if(x&&x.kraft&&x.kraft.done)kD++}});
-  const hi=sollAt(ds[6],RATE_SLOW),ok=st.avg!=null?st.avg<=hi+0.2:null;return {n,ds,st,kmG,kP,kD,hi,ok,soll:sollWeek(n)}}
+  const hi=sollAt(ds[6],RATE_SLOW),ok=st.avg!=null?st.avg<=hi+0.2:null,KW=kxWeek(ds);return {n,ds,st,kmG,kP,kD,hi,ok,soll:sollWeek(n),kUp:KW.up,kSes:KW.ses}}
 function evDots(p,d){return `<span class="ev-dots">${[...Array(Math.max(p,d))].map((_,i)=>`<i class="${i<d?"on":""}"></i>`).join("")||"–"}</span>`}
 function vVerlauf(I){
   const t=today(),g=goalW(),s0=startW();
@@ -2380,6 +2392,7 @@ function vVerlauf(I){
      <div class="ev-mini"><span>Gehen</span><span class="tr"><i style="width:${pct.toFixed(0)}%"></i></span><span class="tnum">${fmtN(w.st.km,0)} km</span>
       <span>Kraft</span>${evDots(w.kP,w.kD)}<span class="tnum">${w.kD}×</span>
       <span>Drinks</span><span class="ev-dr">${w.st.drinks?`${w.st.drinks} an ${w.st.drinkDays} ${w.st.drinkDays===1?"Abend":"Abenden"}`:"keine"}</span><span></span></div>
+     ${w.kSes.length?`<div class="ev-ks">${w.kSes.map(z=>`<button data-act="kres" data-k="${key(z.d)}"><b>${WD[z.d.getDay()].slice(0,2)}</b>${esc(unitName(z.u))}<span>${z.R.first?"neu":z.R.up?`${z.R.up} gesteigert`:"gehalten"}</span></button>`).join("")}</div>`:""}
      ${S.meta.weekNotes[n]?`<div class="nt">${esc(S.meta.weekNotes[n])}</div>`:""}</div>`)}
   return `<div class="fit zp ev">
   ${PH({back:"#ich",title:"Verlauf",sub:`Woche ${cur}`})}
@@ -2390,7 +2403,7 @@ function vVerlauf(I){
   <div class="ev-tiles">
    ${tile("Bauch",lw?fmtN(lw.v):"–","cm",fw&&lw&&lw.d>fw.d?`${lw.v<fw.v?"−":"+"}${fmtN(Math.abs(lw.v-fw.v))} seit Start`:"montags messen")}
    ${tile("Gehen",fmtN(W.st.km,0),"km",`Woche ${cur} · Ziel ${fmtN(W.kmG,0)}`,"#2F43F5")}
-   ${tile("Kraft",String(W.kD),"von "+W.kP,`Woche ${cur}`,"#0B8E82")}
+   ${tile("Kraft",String(W.kD),"von "+W.kP,W.kUp?`${W.kUp} Übungen gesteigert`:`Woche ${cur}`,"#0B8E82")}
    ${tile("Drinks",String(W.st.drinks),W.st.drinkDays===1?"an 1 Abend":`an ${W.st.drinkDays} Abenden`,"max. 2 Abende",W.st.drinkDays>2?"#DC2626":"")}</div>
   <div class="zp-sec">Wochen<span>${cur>1?"wischen":""}</span></div>
   <div class="ev-cards">${cards.join("")}</div>
@@ -2621,6 +2634,7 @@ document.addEventListener("click",e=>{
     case "dp": setDay(k,d=>{d.dinnerP = d.dinnerP===b.dataset.v?undefined:b.dataset.v;if(!d.dinnerP)delete d.dinnerP});break;
     case "unit": setDay(k,d=>{d.kraft=d.kraft||{};d.kraft.unit=b.dataset.v});break;
     case "ktrain": startTraining();break;
+    case "kres": sheetKraftResult(b.dataset.k);break;
     case "kman": {const isT=diff(sel,today())===0,x0=S.days[k]||{};
       if(isT&&!(x0.kraft&&x0.kraft.unit)&&!info(sel).unit){const n=kxNextUnit(sel);setDay(k,d=>{d.kraft=d.kraft||{};d.kraft.unit=(n&&n.u)||"G"});startTraining();break}
       kOpen=true;render();requestAnimationFrame(()=>{const m=document.querySelector(".kx-man");if(m)window.scrollTo({top:Math.max(0,m.getBoundingClientRect().top+scrollY-90),behavior:"instant"})});break}
@@ -3013,7 +3027,7 @@ function openReview(w,manual){const ds=weekDays(w),st=weekStats(w),pv=w>1?weekSt
    <div class="rv-track" id="rvtrack">
     ${card("Gewicht im Schnitt",st.avg!=null?{v:+st.avg.toFixed(1),d:1,s:fmtN(st.avg)}:{v:0,d:0,s:"–"},"kg",dA!=null?`${dA<=0?"−":"+"}${fmtN(Math.abs(dA))} kg zur Vorwoche`:"Noch kein Vergleich","#18181B")}
     ${card("Gegangen",{v:+st.km.toFixed(1),d:st.km%1?1:0,s:fmtN(st.km,st.km%1?1:0)},"km",`An ${goodDays} von 7 Tagen den Ring geschlossen`,"#2F43F5")}
-    ${card("Krafttraining",{v:st.kr.length,d:0,s:String(st.kr.length)},`von ${plannedK}`,st.kr.length>=plannedK&&plannedK?"Alle Einheiten geschafft":"Einheiten abgeschlossen","#12C2B0")}
+    ${(()=>{const KW=kxWeek(ds);return card("Krafttraining",{v:st.kr.length,d:0,s:String(st.kr.length)},`von ${plannedK}`,(st.kr.length>=plannedK&&plannedK?"Alle Einheiten geschafft.":"Einheiten abgeschlossen.")+(KW.up?` ${KW.up} ${KW.up===1?"Übung":"Übungen"} gesteigert${KW.best?`, am meisten ${esc(KX_SHORT[KW.best.t]||KW.best.t)} +${KW.best.dl}${KW.best.sec?" s":""}`:""}.`:""),"#12C2B0")})()}
     ${card("Alkohol",{v:st.drinkDays,d:0,s:String(st.drinkDays)},st.drinkDays===1?"Abend":"Abende",`${st.drinks} Drinks · Ziel höchstens 2 Abende`,"#5B6B7F")}
     <section class="rv-c rv-end"><div class="rv-k">Bilanz</div><h2>${esc(line)}</h2>${aw.length?`<p class="rv-aw">Neu diese Woche: ${aw.map(esc).join(", ")}</p>`:""}<p class="rv-goal">${esc(goalNext)}</p><button class="tm-go" data-rv="close">Neue Woche starten</button></section>
    </div><div class="rv-dots">${[0,1,2,3,4].map(i=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`;
@@ -3089,6 +3103,11 @@ function ichCards(){const C=[],wk=ichWeeks(),st=ichState();
  if(pu.length>=2){const a=pu[0].m,best=Math.max(...pu.slice(-6).map(p=>p.m)),d=best-a,fl=pu[pu.length-1].floor&&!pu[0].floor;
   C.push({t:"Liegestütze",big:(d>=0?"+":"−")+Math.abs(d),u:"am Stück",c:"#0B8E82",f:`vorher ${a} · jetzt <b>${best}</b> im besten Satz`,sp:pu.map(p=>p.m),
    say:fl?"Und inzwischen vom Boden statt erhöht.":best>=a*2?"Mehr als doppelt so viele wie am Anfang.":d>0?"Jede Woche ein bisschen stärker.":"Technik vor Zahl. Die Wiederholungen kommen."})}
+ // Kraft: bester Satz je Grundübung, Start gegen heute
+ {const rows=["Goblet Squat","Einarmiges Rudern abgestützt","Rumänisches Kreuzheben (RDL)"].map(t=>{const h=kxHist(t);return h.length>=2?{t,a:h[0],b:Math.max(...h.slice(-3)),h}:null}).filter(Boolean);
+  if(rows.length){const upN=rows.filter(r=>r.b>r.a).length,top=rows.slice().sort((x,y)=>(y.b-y.a)-(x.b-x.a))[0];
+   C.push({t:"Kraft",big:`${upN}/${rows.length}`,u:"Übungen stärker",c:"#0B8E82",f:rows.map(r=>`${esc(KX_SHORT[r.t]||r.t)} ${r.a} → <b>${r.b}</b>`).join(" · "),sp:top.h,
+    say:upN===rows.length?"Jede Grundübung stärker als am Anfang.":upN?"Es geht voran. Die anderen folgen.":"Technik vor Zahl. Die Steigerung kommt."})}}
  // Gehen pro Tag: erste Planwoche gegen die letzten 7 Tage
  const kmAvg=(from,n)=>{let s=0,c=0;for(let i=0;i<n;i++){const d=add(from,i);if(d>today())break;const x=S.days[key(d)];if(x){s+=kmOf(x);c++}}return c?s/c:null};
  const k0=kmAvg(PLAN_START,7),k1=kmAvg(add(today(),-6),7);
@@ -3102,7 +3121,7 @@ function ichCards(){const C=[],wk=ichWeeks(),st=ichState();
  return C}
 function ichCardsHTML(){const C=ichCards();
  if(!C.length)return `<div class="ich-empty">Nach den ersten Wochen steht hier, was sich verändert hat: Gewicht, Bauch, Liegestütze, Gehen und Drinks. Jeweils vorher, jetzt und was das im Alltag heißt.</div>`;
- const pk={"#18181B":"wt","#0B8E82":"kraft","#2F43F5":"walk","#C2500A":"prot"},ik={Gewicht:ICON.scale,Bauch:ICON.scale,Liegestütze:ICON.lift,"Gehen pro Tag":ICON.walk,"Drinks pro Woche":ICON.glass};
+ const pk={"#18181B":"wt","#0B8E82":"kraft","#2F43F5":"walk","#C2500A":"prot"},ik={Gewicht:ICON.scale,Bauch:ICON.scale,Liegestütze:ICON.lift,Kraft:ICON.lift,"Gehen pro Tag":ICON.walk,"Drinks pro Woche":ICON.glass};
  return gsHTML("ich-vj",C.map(c=>gsCard(pk[c.c]||"wt",ik[c.t]||"",c.t,`${c.big}${c.u?" "+c.u:""}`,`<div class="gi-d">${c.big}${c.u?`<small>${c.u}</small>`:""}</div><div class="gi-f">${c.f}</div><div class="gi-s">${ichSpark(c.sp.filter(v=>v!=null),"currentColor")}</div><div class="gi-w">${c.say}</div>`)))}
 
 // Dein Weg: Gewicht fällt nach rechts, schwarz bisher, schraffiert was noch kommt
