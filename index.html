@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0C0C0E">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fit 80">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/svg+xml" href="icons/fit80-icon.svg">
@@ -1593,6 +1593,37 @@ body.capon #phcap{box-shadow:none;background:color-mix(in srgb,var(--hc) 88%,#ff
 #phcap .pc-ring{width:42px;height:42px;display:grid;place-items:center;flex:none}
 #phcap .pc-ring svg{width:36px;height:36px;transform:rotate(-90deg)}
 .ph-cap{display:none}
+
+/* v80: Rahmen C "Daumen". Oben weißes Papier mit großem Titel, der einfach mitscrollt. Alles zum Tippen sitzt unten in einer schwarzen Leiste: Seiten, Plus und beim Scrollen eine zweite Zeile mit Titel und Schnellzugriffen. */
+html,body,body:has(.fit){background:#fff!important}
+body::before,body:has(.fit)::before{background:#fff!important}
+body.capon::before{height:env(safe-area-inset-top,0px)!important;border-radius:0!important}
+.ph-hd{color:#0C0C0E;padding:20px 0 10px}
+.ph-eb{color:#8A93A0}
+.ph-t{color:#0C0C0E!important}
+.ph-s{color:#6A7684}
+.ph-s b{color:#0C0C0E}
+.ph-hd .ph-btn{background:#F4F4F5;color:#0C0C0E}
+.ph-hd .ph-btn svg{stroke:#0C0C0E}
+.ph-hd .ph-pill{background:#0C0C0E;color:#fff}
+.ph-sheet{border-radius:0!important;padding-top:6px!important;min-height:0!important}
+.dock{flex-wrap:wrap;gap:0 4px;padding:4px;border-radius:33px;background:#0C0C0E;box-shadow:0 14px 34px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.12)}
+.dock>.dbar,.dock>.dplus{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+.dbar{height:58px}
+.dbar .ico{stroke:rgba(255,255,255,.58)}
+.dbar .slot.on .ico{stroke:#fff}
+.dbar .ico .f{display:none}
+.dlens{background:rgba(255,255,255,.14)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.dock>.dplus{background:#fff!important;width:52px;height:52px;margin:3px}
+.dcap{bottom:calc(100% + 10px)}
+.dmenu{bottom:calc(100% + 12px)}
+#phcap{position:static;order:-1;flex:0 0 100%;width:auto;height:0;transform:none;opacity:0;box-shadow:none!important;background:transparent!important;border-radius:0;padding:0 4px 0 6px;overflow:hidden;transition:height .32s cubic-bezier(.2,.9,.25,1),opacity .2s;pointer-events:none}
+#phcap.on{height:54px;opacity:1;transform:none;pointer-events:auto;border-bottom:.5px solid rgba(255,255,255,.12)}
+#phcap .pc-tt{padding-left:12px}
+#phcap .pc-go{color:#0C0C0E}
+#phcap .ph-btn{width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.12)}
+#phcap .ph-pill{height:40px;background:#fff;color:#0C0C0E}
+.ph-sheet{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))!important}
 </style>
 </head>
 <body>
@@ -1613,6 +1644,7 @@ body.capon #phcap{box-shadow:none;background:color-mix(in srgb,var(--hc) 88%,#ff
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="GRD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18181B"/><stop offset="1" stop-color="#18181B"/></linearGradient></defs></svg>
 <div class="dock" id="dock">
+  <div id="phcap" role="navigation" aria-label="Seitenkopf"></div>
   <span class="dcap dglass" id="dcap" aria-hidden="true"></span>
   <div class="dmenu" id="dmenu">
     <button class="dglass" data-q="walk"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Gehen</button>
@@ -1628,7 +1660,6 @@ body.capon #phcap{box-shadow:none;background:color-mix(in srgb,var(--hc) 88%,#ff
 <div class="dtoast dglass" id="dtoast" aria-live="polite"></div>
 <div class="sheet" id="sheet" hidden><div class="sh-bg"></div><div class="sh-panel" role="dialog" aria-modal="true"><div class="sh-grip" aria-hidden="true"></div><div class="sh-body"></div></div></div>
 <div class="train" id="train" hidden role="dialog" aria-modal="true" aria-label="Training"></div>
-<div id="phcap" role="navigation" aria-label="Seitenkopf"></div>
 <div class="review" id="review" hidden role="dialog" aria-modal="true" aria-label="Wochenrückblick"></div>
 <div class="celeb" id="celeb" hidden role="dialog" aria-modal="true"></div>
 <div class="demobar" id="demobar" hidden></div>
@@ -1806,7 +1837,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "79";
+const APP_V = "80";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2015,7 +2046,7 @@ function renderNow(){
   dockSync();
   document.querySelector(".top").hidden = true;
   document.body.classList.toggle("coach", false);
-  {const trO=document.getElementById("train"),hc=trO&&!trO.hidden?"#0C0C0E":({uebersicht:"#2F43F5",heute:"#2F43F5",kraft:"#0B8E82"})[view]||"#0C0C0E";document.body.dataset.v=view;document.documentElement.style.setProperty("--hc",hc);const tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.setAttribute("content",hc)}
+  {const trO=document.getElementById("train"),hc=trO&&!trO.hidden?"#0C0C0E":"#FFFFFF";document.body.dataset.v=view;document.documentElement.style.setProperty("--hc",hc);const tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.setAttribute("content",hc)}
   const v=document.getElementById("view");
   v.innerHTML = ({uebersicht:vUebersicht,verlauf:vVerlauf,heute:vTag,kraft:vKraft,essen:vEssen,plan:vPlan,ich:vIch}[view]||vUebersicht)(I);
   document.querySelector(".datenav").hidden = view!=="kraft";
@@ -3474,7 +3505,7 @@ const PC_L='<svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg>',PC_R='<
 let phcapKey="";
 function phbarSync(){const cap=document.getElementById("phcap");if(!cap)return;const h=document.querySelector("#view .ph-hd"),tp=h&&h.querySelector(":scope>.ph-cap");
   const html=tp?tp.innerHTML:"";if(html!==phcapKey){phcapKey=html;cap.innerHTML=html}
-  const t=h&&h.querySelector(".ph-t"),lim=cap.offsetTop-6+4;const on=!!t&&t.getBoundingClientRect().bottom<lim;cap.classList.toggle("on",on);document.body.classList.toggle("capon",on)}
+  const t=h&&h.querySelector(".ph-t"),lim=4;const on=!!t&&t.getBoundingClientRect().bottom<lim;cap.classList.toggle("on",on);document.getElementById("dock").classList.toggle("cx",on)}
 document.addEventListener("click",e=>{if(e.target.closest("#phcap [data-captop]")){SCR().scrollTo({top:0,behavior:"smooth"});return}
   if(e.target.closest("#phcap [data-capk]")){startTraining();return}
   const d=e.target.closest("#phcap [data-capday]");if(d){sel=parseKey(d.dataset.capday);animateNext="soft";render()}});
