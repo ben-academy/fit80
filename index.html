@@ -1249,6 +1249,47 @@ html,body{overflow-x:clip;overscroll-behavior:none}
 .gc .gi-f b{opacity:1}
 .gc .gi-s{margin-top:12px;min-height:38px}
 .gc .gi-w{font-size:15px;font-weight:650;margin-top:10px;line-height:1.4}
+
+/* v71: Abendcheck A */
+#sheet{--ec-wt:#18181B;--ec-wt-s:#F4F4F5;--ec-walk:#2F43F5;--ec-walk-s:#ECEEFF;--ec-prot:#EF6414;--ec-prot-s:#FFEEE3;--ec-lift:#0B8E82;--ec-lift-s:#E0F6F3}
+.ec-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:4px}
+.ec-hd h2{font:800 1.5rem/1.1 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.025em;margin:0}
+.ec-hd p{margin:4px 0 0;color:#6A7684;font-size:.92rem}
+.ec-ring{width:56px;height:56px;flex:none;position:relative}
+.ec-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ec-ring circle{fill:none;stroke-width:6}
+.ec-ring .tr{stroke:#F4F4F5}.ec-ring .pg{stroke:#0C0C0E;stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.3,1.2,.5,1)}
+.ec-ring.full .pg{stroke:#12C2B0}
+.ec-ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 .95rem -apple-system,"SF Pro Display",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ec-it{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;padding:14px 0;border-top:1px solid #ECECEF;overflow:hidden;max-height:240px;transition:opacity .3s,max-height .4s ease,padding .4s ease}
+.ec-it:first-of-type{border-top:0}
+.ec-it.gone{opacity:0;max-height:0;padding-block:0}
+.ec-it .ec-ic,.ec-tl .ec-ic{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;transition:background .25s,color .25s}
+.ec-it .ec-ic svg{width:21px;height:21px}
+.ec-it.ans .ec-ic{background:#12C2B0!important;color:#fff!important}
+.ec-tp{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ec-tp b{display:block;font-size:1rem;margin-top:1px}
+.ec-tp small{display:block;color:#6A7684;font-size:.84rem;margin-top:1px}
+.ec-x{border:0;background:none;color:#6A7684;font:600 .85rem -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;height:28px;padding:0 0 0 8px;cursor:pointer;white-space:nowrap}
+.ec-ch{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ec-c{height:36px;padding:0 13px;border-radius:18px;border:0;font:700 .85rem -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;cursor:pointer;white-space:nowrap;color:#fff;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.ec-c:active{transform:scale(.95)}
+.ec-c.s{background:#F4F4F5;color:#0C0C0E}
+.ec-sub{display:flex;justify-content:space-between;align-items:center}
+.ec-nod{height:32px;padding:0 12px;border-radius:16px;border:0;background:#F4F4F5;color:#0C0C0E;font:700 .8rem -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.ec-nod[aria-pressed=true]{background:#5B6B7F;color:#fff}
+.ec-done{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ec-tl{background:#F4F4F5;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:10px;animation:ecpop .45s cubic-bezier(.3,1.4,.5,1) both}
+.ec-tl .ec-ic{width:30px;height:30px;border-radius:15px;flex:none}
+.ec-tl .ec-ic svg{width:16px;height:16px}
+.ec-ic svg{opacity:1;stroke:currentColor}
+.ec-tl small{display:block;font-size:.76rem;color:#6A7684}
+.ec-tl b{display:block;font-size:.92rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ec-tl.no b{color:#6A7684;font-weight:600}
+.ec-tl.no .ec-ic{background:#E4E4E7!important;color:#71717A!important}
+@keyframes ecpop{from{opacity:0;transform:scale(.9)}}
+.sh-go.ec-w{background:#F4F4F5;color:#0C0C0E;box-shadow:none}
+.ec-hint{text-align:center;color:#6A7684;font-size:.8rem;margin-top:8px}
 /* v70: weißes Blatt bis ganz unten, kein farbiger Streifen unter der Leiste */
 :root{padding-bottom:0!important}
 .zp:has(>.ph-sheet){padding-bottom:0}
@@ -1525,7 +1566,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "70";
+const APP_V = "71";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){return `<header class="ph-hd"><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2642,7 +2683,7 @@ function evalRewards(){const b=pendBefore;pendBefore=null;
 /* ---------- Fenster von unten ---------- */
 function openSheet(html,mount){const sh=document.getElementById("sheet"),body=sh.querySelector(".sh-body");sh.querySelector(".sh-panel").classList.remove("tall");body.innerHTML=html;sh.hidden=false;
   requestAnimationFrame(()=>{sh.classList.add("open");if(mount)mount(body)});document.body.classList.add("noscroll")}
-function closeSheet(){const sh=document.getElementById("sheet");sh.classList.remove("open");const p=sh.querySelector(".sh-panel");p.style.transform="";document.body.classList.remove("noscroll");setTimeout(()=>{if(!sh.classList.contains("open"))sh.hidden=true},380)}
+function closeSheet(){if(typeof SHEET_RET==="function"){const f=SHEET_RET;SHEET_RET=null;setTimeout(f,430)}const sh=document.getElementById("sheet");sh.classList.remove("open");const p=sh.querySelector(".sh-panel");p.style.transform="";document.body.classList.remove("noscroll");setTimeout(()=>{if(!sh.classList.contains("open"))sh.hidden=true},380)}
 (()=>{const sh=document.getElementById("sheet"),p=sh.querySelector(".sh-panel");sh.querySelector(".sh-bg").onclick=closeSheet;
   let y0=null,dy=0;const g=sh.querySelector(".sh-grip");
   g.addEventListener("pointerdown",e=>{y0=e.clientY;dy=0;p.style.transition="none";g.setPointerCapture(e.pointerId)});
@@ -2670,16 +2711,57 @@ function sheetWeigh(dd){const t=dd||today(),isT=diff(t,today())===0,x=S.days[key
     b.querySelector("#wsave").onclick=()=>{const v=+b.querySelector("#wdial").dataset.v;const wa=mon?+b.querySelector("#wadial").dataset.v:null;
       const snap=daySnap(key(t));setDay(key(t),d=>{d.w=v;if(mon)d.waist=wa});closeSheet();const a=avg7(t);undoHint(`${fmtN(v)} kg gespeichert`,a&&a.n>=3?"Schnitt "+fmtN(a.v)+" kg":"Schnitt ab 3 Wiegungen, noch "+(3-(a?a.n:0)),key(t),snap);if(view==="uebersicht"){animateNext="soft";render()}}})}
 
-function sheetEvening(dd){const t=dd||today(),x=S.days[key(t)]||{};let mood=x.mood||null;const dr=Object.assign({bier:0,wein:0,schnaps:0},x.drinks||{});
-  const drinksHTML=()=>`<div class="drow"><button class="nodrink" aria-pressed="${!Object.values(dr).some(v=>v>0)}">Kein Alkohol</button>${Object.keys(DRINKS).map(k=>`<div class="dct"><span>${DRINKS[k].t}</span><div><button data-dk="${k}" data-dd="-1" aria-label="${DRINKS[k].t} weniger">−</button><b>${dr[k]}</b><button data-dk="${k}" data-dd="1" aria-label="${DRINKS[k].t} mehr">+</button></div></div>`).join("")}</div>`;
-  openSheet(`<div class="sh-h"><h2>Abendcheck</h2><p>Zwei Fragen, dann ist der Tag zu.</p></div>
-   <div class="sh-sub">Alkohol</div><div id="drs">${drinksHTML()}</div>
-   <div class="sh-sub">Wie war der Tag?</div><div class="sseg" data-g="mood">${MOODS.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===mood}">${l}</button>`).join("")}</div>
-   <button class="sh-go" id="esave">Tag abschließen</button>`,b=>{
-    b.querySelector('[data-g="mood"]').addEventListener("click",e=>{const bt=e.target.closest("button");if(!bt)return;mood=bt.dataset.v;bt.parentElement.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===bt))});
-    b.querySelector("#drs").addEventListener("click",e=>{const bt=e.target.closest("button");if(!bt)return;if(bt.classList.contains("nodrink")){Object.keys(dr).forEach(k=>dr[k]=0)}else{dr[bt.dataset.dk]=Math.max(0,dr[bt.dataset.dk]+ +bt.dataset.dd)}b.querySelector("#drs").innerHTML=drinksHTML()});
-    b.querySelector("#esave").onclick=()=>{const snap=daySnap(key(t));setDay(key(t),d=>{d.drinks=Object.assign({},dr);d.evening=true;if(mood)d.mood=mood});closeSheet();
-      const n=Object.values(dr).reduce((a,c)=>a+c,0);undoHint("Tag abgeschlossen",n?`${n} ${n===1?"Drink":"Drinks"}`:`Serie ${streak()} ${streak()===1?"Tag":"Tage"}`,key(t),snap)}})}
+/* v71: Abendcheck als echter Tagescheck (Variante A) */
+let SHEET_RET=null;
+function mealP(x,m){const fd=((x&&x.food)||[]).filter(f=>f.m===m);if(fd.length)return fd.reduce((a,f)=>a+(f.p||0),0);const M=MEALS.find(z=>z.k===m);return ((x&&x.meals)||{})[m]&&M?M.p:0}
+function mealSkipped(x,m){const fd=((x&&x.food)||[]).filter(f=>f.m===m);return fd.length>0&&fd.every(f=>f.t==="Ausgelassen")}
+function eveItems(t){const k=key(t),x=S.days[k]||{},I=info(t),sk=x.skip||{},mon=isMon(t),g=I.kmGoal||kmPlan(),km=kmOf(x),kd=x.kraft||{},L=[];
+  const ws=typeof x.w==="number";
+  L.push({id:"w",t:"Gewicht",c:"wt",ic:ICON.scale,done:ws||!!sk.w,no:!ws,val:ws?fmtN(x.w)+" kg":"nicht gewogen",open:"Zählt nur morgens, nüchtern.",a:[],x:"Heute nicht"});
+  if(mon){const wa=typeof x.waist==="number";L.push({id:"wa",t:"Bauchumfang",c:"wt",ic:ICON.tape,done:wa||!!sk.wa,no:!wa,val:wa?fmtN(x.waist)+" cm":"nicht gemessen",open:"Montags messen",a:[["Messen","s","wa"]],x:"Heute nicht"})}
+  const rest=Math.round((g-km)*10)/10,gd=rest<=0;
+  L.push({id:"g",t:"Gehen",c:"walk",ic:ICON.walk,done:gd||!!sk.g,no:!gd&&!!sk.g,val:fmtN(km,1)+" km",open:`${fmtN(km,1)} von ${fmtN(g,1)} km`,a:[[`+${fmtN(rest,1)} km`,"p","grest"],["Andere Menge","s","gother"]],x:"Passt so"});
+  [["fr","Frühstück"],["mi","Mittag"]].forEach(([m,tt])=>{const d=mealDone(x,m),s=mealSkipped(x,m);
+    L.push({id:m,t:tt,c:"prot",ic:ICON.food,done:d||!!sk[m],no:s||(!d&&!!sk[m]),val:s||!d?"ausgelassen":fmtN(mealP(x,m),0)+" g",open:"Noch nichts eingetragen",a:[[`${FOODV[m].std[0]} · ${FOODV[m].std[1]} g`,"p","std"],["Andere","s","other"]],x:"Ausgelassen"})});
+  {const d=mealDone(x,"ab"),s=mealSkipped(x,"ab");
+    L.push({id:"ab",t:"Abendessen",c:"prot",ic:ICON.food,done:d||!!sk.ab,no:s||(!d&&!!sk.ab),val:s||!d?"ausgelassen":fmtN(mealP(x,"ab")||(x.dinnerP||0),0)+" g",open:"30 · 50 · 65 g Protein",a:[["Wenig","p","v0"],["Normal","p","v1"],["Viel","p","v2"],["Andere","s","other"]],x:"Ausgelassen"})}
+  const u=kd.unit||I.unit;
+  if(u){L.push({id:"k",t:`Kraft · ${unitName(u)}`,c:"lift",ic:ICON.lift,done:!!kd.done||!!sk.k,no:!kd.done,val:kd.done?"gemacht":"ausgefallen",open:"Heute ist Krafttag",a:[["Sätze eintragen","p","kman"]],x:"Heute nicht"})}
+  return L}
+function eveOpen(t){const x=S.days[key(t)]||{};return eveItems(t).filter(i=>!i.done).length+(x.drinks?0:1)}
+function sheetEvening(dd){const t=dd||today(),k=key(t);
+  const sub=(fn)=>{SHEET_RET=()=>sheetEvening(t);fn()};
+  const draw=b=>{const x=S.days[k]||{},L=eveItems(t),op=L.filter(i=>!i.done),dn=L.filter(i=>i.done),dr=x.drinks||null,dsum=dr?Object.values(dr).reduce((a,c)=>a+(c||0),0):0;
+   const tot=L.length+1,ans=tot-op.length-(dr?0:1),left=tot-ans,R=25,C=2*Math.PI*R;
+   b.innerHTML=`<div class="ec-hd"><div><h2>Abendcheck</h2><p>${left?`Noch ${left} ${left===1?"Frage":"Fragen"}, dann ist der Tag zu.`:"Alles beantwortet."}</p></div>
+     <div class="ec-ring ${left?"":"full"}"><svg viewBox="0 0 56 56"><circle class="tr" cx="28" cy="28" r="${R}"/><circle class="pg" cx="28" cy="28" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-ans/tot)}"/></svg><b>${left?ans+"/"+tot:"✓"}</b></div></div>
+    ${op.length?`<div class="sh-sub">Fehlt noch</div>`+op.map(i=>`<div class="ec-it" data-row="${i.id}"><span class="ec-ic" style="background:var(--ec-${i.c}-s);color:var(--ec-${i.c})">${i.ic}</span><div class="ec-tp"><div><b>${esc(i.t)}</b><small>${esc(i.open)}</small></div>${i.a.length?`<button class="ec-x" data-eskip="${i.id}">${i.x}</button>`:""}</div>
+      <div class="ec-ch">${i.a.map(a=>`<button class="ec-c ${a[1]}" ${a[1]==="p"?`style="background:var(--ec-${i.c})"`:""} data-eid="${i.id}" data-ea="${a[2]}">${esc(a[0])}</button>`).join("")}${i.a.length?"":`<button class="ec-c s" data-eskip="${i.id}">${i.x}</button>`}</div></div>`).join(""):""}
+    <div class="sh-sub ec-sub"><span>Drinks heute</span><button class="ec-nod" data-enone aria-pressed="${!!dr&&dsum===0}">Kein Alkohol</button></div>
+    <div class="dk-list">${Object.entries(DRINKS).map(([z,D])=>`<div class="dk-ct"><div><b>${D.t}</b><small>${D.u} · ${D.kcal} kcal</small></div><div class="dk-st"><button data-edz="${z}" data-dd="-1" aria-label="${D.t} weniger">−</button><span>${(dr||{})[z]||0}</span><button class="p" data-edz="${z}" data-dd="1" aria-label="${D.t} mehr">+</button></div></div>`).join("")}</div>
+    <div class="sh-sub">Wie war der Tag?</div><div class="sseg">${MOODS.map(([v,l])=>`<button data-emood="${v}" aria-pressed="${x.mood===v}">${l}</button>`).join("")}</div>
+    ${dn.length?`<div class="sh-sub">Erfasst</div><div class="ec-done">${dn.map(i=>`<div class="ec-tl ${i.no?"no":""}"><span class="ec-ic" style="background:var(--ec-${i.c}-s);color:var(--ec-${i.c})">${i.ic}</span><div><small>${esc(i.t.split(" · ")[0])}</small><b>${esc(i.val)}</b></div></div>`).join("")}</div>`:""}
+    <button class="sh-go ${left?"ec-w":""}" data-eclose>${left?`Mit ${left} offenen abschließen`:"Tag abschließen"}</button>${left?`<div class="ec-hint">Offenes zählt dann als nicht gemacht.</div>`:""}`;
+  };
+  const act=(b,id,fn)=>{const r=b.querySelector(`[data-row="${id}"]`);if(r){r.classList.add("ans");setTimeout(()=>r.classList.add("gone"),220)}setTimeout(()=>{fn();draw(b)},r?620:0)};
+  openSheet(`<div id="ecbody"></div>`,w=>{const b=w.querySelector("#ecbody");draw(b);
+   b.onclick=e=>{const bt=e.target.closest("button");if(!bt)return;const d=bt.dataset;
+    if(d.eskip){const id=d.eskip;act(b,id,()=>setDay(k,z=>{if(["fr","mi","ab"].includes(id)){z.food=(z.food||[]).filter(f=>f.m!==id);z.food.push({m:id,t:"Ausgelassen",p:0});z.meals=Object.assign({},z.meals||{});if(id!=="ab")z.meals[id]=false;else delete z.dinnerP}else{z.skip=Object.assign({},z.skip||{});z.skip[id]=1}}));return}
+    if(d.ea){const id=d.eid,a=d.ea;
+     if(a==="gother"){sub(()=>sheetWalk(t));return}
+     if(a==="other"){sub(()=>sheetFood(t,id));return}
+     if(a==="wa"){sub(()=>sheetWeigh(t));return}
+     if(a==="kman"){SHEET_RET=null;closeSheet();sel=t;location.hash="kraft";setTimeout(()=>{kOpen=true;render();requestAnimationFrame(()=>{const m=document.querySelector(".kx-man");if(m)window.scrollTo({top:Math.max(0,m.getBoundingClientRect().top+scrollY-90),behavior:"instant"})})},120);return}
+     if(a==="grest"){const x=S.days[k]||{},g=info(t).kmGoal||kmPlan(),r=Math.round((g-kmOf(x))*10)/10;act(b,id,()=>{if(r>0)addKm(r,t)});return}
+     if(a==="std"){act(b,id,()=>setDay(k,z=>{z.food=(z.food||[]).filter(f=>f.m!==id);z.meals=Object.assign({},z.meals||{});z.meals[id]=true}));return}
+     if(a[0]==="v"){const [nm,pp]=FOODV.ab.vars[+a[1]];act(b,id,()=>setDay(k,z=>{z.food=(z.food||[]).filter(f=>f.m!=="ab");z.food.push({m:"ab",t:nm,p:pp});delete z.dinnerP}));return}}
+    if(d.enone!=null){setDay(k,z=>{z.drinks={}});draw(b);return}
+    if(d.edz){const z0=d.edz,dv=+d.dd;setDay(k,z=>{z.drinks=Object.assign({},z.drinks||{});z.drinks[z0]=Math.max(0,(z.drinks[z0]||0)+dv)});draw(b);return}
+    if(d.emood){setDay(k,z=>{z.mood=d.emood});draw(b);return}
+    if(d.eclose!=null){const L=eveItems(t).filter(i=>!i.done),snap=daySnap(k);
+     setDay(k,z=>{z.skip=Object.assign({},z.skip||{});L.forEach(i=>z.skip[i.id]=1);z.evening=true});SHEET_RET=null;closeSheet();
+     const x=S.days[k]||{},n=Object.values(x.drinks||{}).reduce((a,c)=>a+(c||0),0);
+     undoHint(L.length?"Abgeschlossen mit Lücken":"Tag abgeschlossen",x.drinks?(n?`${n} ${n===1?"Drink":"Drinks"}`:"Kein Alkohol")+` · Serie ${streak()} ${streak()===1?"Tag":"Tage"}`:"Drinks nicht angegeben",k,snap)}}})}
 
 function sheetKm(){const opts=[1,2.5,5,7.5];openSheet(`<div class="sh-h"><h2>Gehblock eintragen</h2><p>Heute bisher ${fmtN(kmOf(S.days[key(today())]),1)} km</p></div><div class="kmchips">${opts.map(v=>`<button data-km="${v}">+${fmtN(v,v%1?1:0)}<small>km</small></button>`).join("")}</div>`,b=>{
   b.querySelector(".kmchips").addEventListener("click",e=>{const bt=e.target.closest("button");if(!bt)return;addKm(+bt.dataset.km);closeSheet();dockSay(`+${fmtN(+bt.dataset.km,bt.dataset.km%1?1:0)} km · heute ${fmtN(kmOf(S.days[key(today())]),1)} km`)})})}
@@ -2751,12 +2833,12 @@ function coachAction(){const t=today(),I=info(t),x=S.days[key(t)]||{},h=hourNow(
   if(cd>0){const open=SETUP.filter((_,i)=>!S.meta.setup[i]);return open.length?{t:"Vorbereitung",x:open[0][0],l:"Checkliste",a:"link",h:"#ich"}:{t:"Alles vorbereitet",x:"Am 09.12. geht es los. Bis dahin zählt jeder Spaziergang."}}
   const goal=I.kmGoal||10,km=kmOf(x),bk=blockKm(),kd=x.kraft||{};
   if(typeof x.w!=="number"&&h<12)return {t:"Guten Morgen",x:isMon(t)?"Wiegen und Bauch messen, dann frühstücken.":"Erst wiegen, dann frühstücken.",l:"Wiegen",a:"w"};
-  if(!x.evening&&h>=20)return {t:"Abendcheck",x:"Drinks und wie der Tag war, dann ist er zu.",l:"Abschließen",a:"eve"};
+  if(!x.evening&&h>=20)return {t:"Abendcheck",x:eveOpen(t)>1?`${eveOpen(t)} Punkte offen, dann ist der Tag zu.`:"Drinks und wie der Tag war, dann ist er zu.",l:"Abschließen",a:"eve"};
   if(I.unit&&!kd.done&&h>=16)return {t:"Heute ist Krafttag",x:I.unit==="G"?"Ganzkörper, ca. 25 Minuten.":`Einheit ${I.unit}, ca. 35 Minuten.`,l:"Training starten",a:"k"};
   if(!mealDone(x,"fr")&&!mealDone(x,"mi")&&h>=11)return {t:"Was gab es heute?",x:"Frühstück und Mittag, je ein Tipp.",l:"Eintragen",a:"food"};
   if(km<goal)return {t:"Bleib in Bewegung",x:`Noch ${fmtN(goal-km,1)} km bis der Ring zu ist.`,l:"Gehen eintragen",a:"walk"};
   if(I.unit&&!kd.done)return {t:"Heute ist Krafttag",x:I.unit==="G"?"Ganzkörper, ca. 25 Minuten.":`Einheit ${I.unit}, ca. 35 Minuten.`,l:"Training starten",a:"k"};
-  if(!x.evening&&h>=18)return {t:"Abendcheck",x:"Drinks und wie der Tag war, dann ist er zu.",l:"Abschließen",a:"eve"};
+  if(!x.evening&&h>=18)return {t:"Abendcheck",x:eveOpen(t)>1?`${eveOpen(t)} Punkte offen, dann ist der Tag zu.`:"Drinks und wie der Tag war, dann ist er zu.",l:"Abschließen",a:"eve"};
   if(jeansDue())return {t:"Hosen-Check",x:"Einmal im Monat: Wie sitzt die Jeans?",l:"Prüfen",a:"jeans"};
   const s=streak();return {t:"Starker Tag",x:s>1?`Serie: ${s} Tage. Morgen geht es weiter.`:"Alles Wichtige ist erledigt."};
 }
@@ -3005,7 +3087,7 @@ function hStations(d){const I=info(d),x=S.days[key(d)]||{},m=x.meals||{},g=I.kmG
   const u=kd.unit||I.unit;
   if(u)L.push({id:"k",h:17,tm:"17:00",t:u==="G"?"Kraft · Ganzkörper":"Kraft · Einheit "+u,tx:u==="G"?"Ganzkörper, ca. 25 Minuten. Technik vor Gewicht.":"Eine Übung nach der anderen, ca. 35 Minuten.",c:"kraft",ic:ICON.lift,done:!!kd.done,l:hIsT(d)?"Training starten":"Sätze eintragen"});
   L.push({id:"ab",h:19,tm:"19:00",t:"Abendessen",tx:"Wie viel Protein war drin? Ein Tipp.",c:"prot",ic:ICON.food,done:mealDone(x,"ab"),l:"Eintragen",sheet:1});
-  L.push({id:"eve",h:20.5,tm:"20:30",t:"Abend",tx:"Drinks und wie der Tag war.",c:"eve",ic:HI.moon,done:!!x.evening,l:"Abschließen",sheet:1});
+  const eo=x.evening?0:eveOpen(d);L.push({id:"eve",h:20.5,tm:"20:30",t:"Abendcheck",tx:eo>1?`${eo} Punkte offen, dann ist der Tag zu.`:"Drinks und wie der Tag war.",c:"eve",ic:HI.moon,done:!!x.evening,l:"Abschließen",sheet:1});
   return L}
 function hQueue(d){const L=hStations(d),open=L.filter(s=>!s.done);if(!open.length)return [];
   const nowH=hIsT(d)?hourNow():24,due=open.filter(s=>s.h<=nowH+0.5);
