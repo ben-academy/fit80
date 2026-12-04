@@ -1872,6 +1872,44 @@ body.capon::before{height:env(safe-area-inset-top,0px)!important;border-radius:0
 .wm-txt strong{display:block;font-size:1.15rem;letter-spacing:-.01em;margin-top:2px;color:#0C0C0E}
 .wm-txt p{margin:4px 0 0;font-size:.92rem;line-height:1.42;color:#3F3F46}
 @media (prefers-reduced-motion: reduce){.wm-pu{animation:none}.wm-tape{transition:none!important}}
+.tr-nx{background:#0C0C0E;color:#fff;border-radius:24px;padding:16px 18px;cursor:pointer}
+.tr-nx small{font-size:.74rem;font-weight:700;color:rgba(255,255,255,.6)}
+.tr-nx b{display:block;font:800 1.3rem/1.2 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;margin-top:4px}
+.tr-nx>span{display:block;color:rgba(255,255,255,.7);font-size:.88rem;margin-top:4px;line-height:1.4}
+.tr-cd{display:flex;align-items:baseline;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)}
+.tr-cd em{font-style:normal;font:800 1.7rem/1 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.03em}
+.tr-cd span{color:rgba(255,255,255,.6);font-size:.85rem}
+.tr-nx p{margin:8px 0 0;font-size:.8rem;color:rgba(255,255,255,.55)}
+.tr-tl{margin-top:8px}
+.tr-s{position:relative;display:grid;grid-template-columns:22px 54px minmax(0,1fr) 16px;gap:0 10px;width:100%;border:0;background:none;padding:10px 2px;text-align:left;font-family:inherit;color:#0C0C0E;cursor:pointer}
+.tr-s::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:#E4E4E7}
+.tr-tl>.tr-s:first-child::before{top:20px}
+.tr-s.goal::before{bottom:calc(100% - 20px)}
+.tr-s i{width:12px;height:12px;border-radius:6px;background:#fff;border:2px solid #D4D4D8;margin:4px 0 0 5px;position:relative;z-index:1}
+.tr-s.done i,.tr-s.fold i{background:#A1A1AA;border-color:#A1A1AA}
+.tr-s.now i{background:#0C0C0E;border-color:#0C0C0E;box-shadow:0 0 0 4px #fff,0 0 0 6px #0C0C0E}
+.tr-s.goal i{background:#E3A008;border-color:#E3A008;box-shadow:0 0 0 4px #fff,0 0 0 6px #E3A008}
+.tr-d{font-size:.8rem;font-weight:700;color:#6A7684;white-space:nowrap;padding-top:1px}
+.tr-s.now .tr-d,.tr-s.next .tr-d{color:#0C0C0E}
+.tr-s.goal .tr-d,.tr-s.goal b{color:#B7791F}
+.tr-t b{display:block;font-size:.95rem;line-height:1.3}
+.tr-t small{display:block;font-size:.82rem;color:#6A7684;line-height:1.35;margin-top:1px}
+.tr-s.done b,.tr-s.fold b{color:#71717A;font-weight:600}
+.tr-cv{width:16px;height:16px;fill:none;stroke:#A1A1AA;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+.tr-sk{font-size:.78rem;font-weight:700;color:#6A7684}
+.tr-body p{margin:10px 0 0;font-size:.95rem;line-height:1.5;color:#3F3F46}
+.tr-ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.tr-ul li{font-size:.9rem;font-weight:600}
+.tr-ul li em{display:inline-block;margin-left:6px;font-style:normal;font-size:.66rem;font-weight:800;color:#fff;background:#0B8E82;border-radius:6px;padding:1px 6px;vertical-align:1px}
+.tr-body>.tr-ul{background:#F4F4F5;border-radius:18px;padding:14px}
+.tr-ab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tr-ab>div{background:#F4F4F5;border-radius:18px;padding:12px}
+.tr-ab b{font-size:.85rem;color:#0B8E82}
+.tr-ab .tr-ul li{font-size:.82rem;line-height:1.25}
+.tr-pw{margin-top:10px;background:#F4F4F5;border-radius:18px;padding:12px 14px}
+.tr-pw b{display:block;font-size:.9rem;color:#2F43F5}
+.tr-pw span{display:block;font-size:.85rem;line-height:1.45;color:#3F3F46;margin-top:6px}
+.tr-pw em{font-style:normal;font-weight:700;color:#0C0C0E}
 </style>
 </head>
 <body>
@@ -2085,7 +2123,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "89";
+const APP_V = "90";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2103,13 +2141,13 @@ function syncPhases(){const N=planWeeks();let b1=4,b2=10,b3=16;
   NWEEKS=N;END=add(START,N*7-1);W4=Math.max(b2+1,b3-2);
   PHASES[0].weeks=[1,b1];PHASES[1].weeks=[b1+1,b2];PHASES[2].weeks=[b2+1,b3];PHASES[3].weeks=[b3+1,N];
   PHASES[2].kraft=`3× pro Woche A/B · 3 Sätze · 8–12 Wdh. · 3 Sek. absenken · ab W${W4}: 4. Satz bei Grundübungen`;
-  MILESTONES={2:"Die ersten 2 Wochen",6:"Silvester liegt hinter dir"};MILESTONES[b1]="Ende Phase 1: Technik sitzt";MILESTONES[b2]="Ende Phase 2";MILESTONES[b3]="Ende Phase 3"}
+  MILESTONES={2:"Die ersten 2 Wochen",6:"Silvester liegt hinter dir"};MILESTONES[b1]="Technik sitzt"}
 let W4=14;
 function kcalAdj(d){if(diff(d,PLAN_START)<21)return 0;const a=avg7(d),b=avg7(add(d,-21));if(!a||!b||a.n<4||b.n<4)return 0;
   const real=(b.v-a.v)/3,r=planRate();if(r<=0)return 0;return real<r*0.6?-100:real>r*1.6?100:0}
 function kcalCalc(d){const a=d?avg7(d):null,w=a?a.v:startW(),b=burnAt(w),def=planRate()*1100,adj=d?kcalAdj(d):0;
   const raw=b.total-def+adj,m=Math.max(KCAL_FLOOR+50,Math.round(raw/50)*50);return {w,b,def,adj,floor:raw<KCAL_FLOOR,mid:m,range:[m-50,m+50]}}
-let MILESTONES = {2:"Die ersten 2 Wochen", 4:"Ende Phase 1: Technik sitzt", 6:"Silvester liegt hinter dir", 10:"Ende Phase 2", 16:"Ende Phase 3"};
+let MILESTONES = {2:"Die ersten 2 Wochen", 4:"Technik sitzt", 6:"Silvester liegt hinter dir"};
 const PHASES = [
   {n:1,name:"Ankommen & Technik lernen",weeks:[1,4],walk:"8–10 km/Tag, Tempo egal, Hauptsache täglich",kraft:"2× pro Woche Ganzkörper (Mo, Do) · W1–2: 2 Sätze, W3–4: 3 Sätze · 10–12 Wdh. · 90 Sek. Pause · Technik vor Gewicht",unitsTxt:"Ganzkörper",pause:90},
   {n:2,name:"Aufbau",weeks:[5,10],walk:"10 km/Tag · optional Di/Do 5 km Power-Walking",kraft:"3× pro Woche (Mo/Mi/Fr) im Wechsel A/B, oder 2× (Mo A, Do B) · 3 Sätze · 8–12 Wdh. · 90 Sek. Pause",unitsTxt:"Einheiten A und B",pause:90},
@@ -2133,7 +2171,7 @@ const UNITS = {
   {k:"rdl",t:"Rumänisches Kreuzheben (RDL)",g:"2× 10 kg",r:"8–12",f:"Hanteln eng an den Beinen, Hüfte weit nach hinten",ez:"nur bis Kniehöhe",hd:"einbeinig",star:1},
   {k:"fpress",t:"Floor Press (Boden-Bankdrücken)",g:"2× 10 kg",r:"8–12",f:"Auf dem Rücken, Ellbogen ca. 45°, kurz ablegen",ez:"weniger Wdh.",hd:"3 Sek. absenken, Pause am Boden",star:1},
   {k:"bentrow",t:"Vorgebeugtes Rudern",g:"2× 10 kg",r:"8–12",f:"Rücken gerade, Schulterblätter oben zusammenziehen",ez:"Brust auf Schräge abstützen",hd:"oben 2 Sek. halten",star:1},
-  {k:"split",t:"Split Squat",g:"ohne oder 1× 10 kg",r:"8–10 / Bein",f:"Hinteres Knie Richtung Boden, vorderes Knie stabil",ez:"festhalten",hd:"Bulgarian: hinterer Fuß auf dem Sofa (ab Phase 3)"},
+  {k:"split",t:"Split Squat",g:"ohne oder 1× 10 kg",r:"8–10 / Bein",f:"Hinteres Knie Richtung Boden, vorderes Knie stabil",ez:"festhalten",hd:"Bulgarian: hinterer Fuß auf dem Sofa (ab Mitte Februar)"},
   {k:"curl",t:"Hammer Curls + Überkopf-Trizeps",g:"2× 10 kg / 1× 10 kg",r:"je 8–12",f:"Ohne Pause zwischen Bizeps und Trizeps",ez:"einarmig",hd:"3 Sek. absenken"},
   {k:"deadbug",t:"Dead Bug (Core)",g:"Körpergewicht",r:"8–10 / Seite",f:"Unterer Rücken bleibt am Boden",ez:"nur Beine bewegen",hd:"Hantel in den Händen"}]};
 const SETUP = [
@@ -2315,7 +2353,7 @@ function heroHTML(I){
     if(n>0) return `<div class="hero"><h1>${n===1?"Morgen geht's los":"Noch "+n+" Tage bis zum Start"}</h1><div class="chips"><span class="chip">${esc(dd)}</span><span class="chip acc">Start: Mi, 09.12.2026</span></div></div>`;
     return `<div class="hero"><h1>Nach Woche ${NWEEKS}</h1><div class="chips"><span class="chip">${esc(dd)}</span><span class="chip">Zeit für einen neuen Plan</span></div></div>`;
   }
-  return `<div class="hero"><h1>Woche ${I.week} · Tag ${I.week===1?I.idx-1:I.idx%7+1}</h1><div class="chips"><span class="chip">${esc(dd)}</span><span class="chip acc">Phase ${I.ph.n}: ${esc(I.ph.name)}</span>${weekNote(I.week)?`<span class="chip">${esc(weekNote(I.week))}</span>`:""}</div></div>`;
+  return `<div class="hero"><h1>Woche ${I.week} · Tag ${I.week===1?I.idx-1:I.idx%7+1}</h1><div class="chips"><span class="chip">${esc(dd)}</span>${stageTxt(I)?`<span class="chip acc">${stageTxt(I)}</span>`:""}${weekNote(I.week)?`<span class="chip">${esc(weekNote(I.week))}</span>`:""}</div></div>`;
 }
 
 const ICON={
@@ -2342,7 +2380,7 @@ function vHeute(I){
   if(I.week===1&&I.idx<=3) notes+=`<div class="note info">Einstieg: Heute reichen 5–6 km. Lern das Laufband in Ruhe kennen und geh einen Teil draußen bei Tageslicht.</div>`;
   const a14=avg7(add(sel,-14));
   if(I.inPlan&&a&&a14&&a.n>=4&&a14.n>=4&&a.v>=a14.v-0.05&&I.idx>=20) notes+=`<div class="note">Dein Schnitt ist seit 14 Tagen nicht gesunken (${fmtN(a14.v)} → ${fmtN(a.v)} kg). Ehrlich prüfen: Drinks und Abendportionen. Sonst 150 kcal weniger oder 1–2 km mehr.</div>`;
-  const head=`<div class="hero" style="flex-direction:column;align-items:flex-start;gap:8px"><h1>${esc(long)}</h1><div class="chips">${I.week?`<span class="chip acc">Woche ${I.week} · Phase ${I.ph.n}</span>`:""}${I.week&&weekNote(I.week)?`<span class="chip">${esc(weekNote(I.week))}</span>`:""}</div></div>`;
+  const head=`<div class="hero" style="flex-direction:column;align-items:flex-start;gap:8px"><h1>${esc(long)}</h1><div class="chips">${I.week?`<span class="chip acc">Woche ${I.week}${stageTxt(I)?" · "+stageTxt(I):""}</span>`:""}${I.week&&weekNote(I.week)?`<span class="chip">${esc(weekNote(I.week))}</span>`:""}</div></div>`;
 
   // Gewicht
   const st=!a?null:a.v<sLo?["good","schneller als geplant"]:a.v<=sHi+0.2?["good","im Korridor"]:["warn","über dem Korridor"];
@@ -2487,7 +2525,7 @@ function kraftManual(I){
   }).join("");
   return `<div class="stack kx-mstack">
    <section class="card"><div class="card-h"><h2>${unitName(u)}</h2>${pick}</div>
-    <dl class="kv"><dt>Phase ${ph.n}</dt><dd>${esc(phaseKraft(ph))}</dd><dt>Aufwärmen</dt><dd>5 Min.: 3 Min. locker auf dem Laufband (4 km/h), Schultern und Hüfte kreisen, 10 Kniebeugen ohne Gewicht.</dd><dt>Steigern</dt><dd>Schaffst du in allen Sätzen das obere Ende sauber, wird die Übung beim nächsten Mal schwerer (Variante, langsamer absenken oder später mehr Gewicht). Die App zeigt dir das an.</dd><dt>Ehrlich</dt><dd>Die letzten 2 Wiederholungen sollen schwer sein, aber sauber. Kein Schmerz in Gelenken oder Rücken.</dd></dl>
+    <dl class="kv"><dt>Gerade dran</dt><dd>${esc(phaseKraft(ph))}</dd><dt>Aufwärmen</dt><dd>5 Min.: 3 Min. locker auf dem Laufband (4 km/h), Schultern und Hüfte kreisen, 10 Kniebeugen ohne Gewicht.</dd><dt>Steigern</dt><dd>Schaffst du in allen Sätzen das obere Ende sauber, wird die Übung beim nächsten Mal schwerer (Variante, langsamer absenken oder später mehr Gewicht). Die App zeigt dir das an.</dd><dt>Ehrlich</dt><dd>Die letzten 2 Wiederholungen sollen schwer sein, aber sauber. Kein Schmerz in Gelenken oder Rücken.</dd></dl>
     <div class="row" style="margin-top:12px"><div class="meter ${kd.done?"good":""}" style="flex:1"><i style="width:${filled/total*100}%"></i></div><span class="small tnum">${filled}/${total} Sätze</span></div>
    </section>
    <section class="card"><p class="small muted" style="margin-bottom:10px">Wiederholungen mit − / + einstellen, dann den Satz antippen. Danach startet automatisch die Pause.</p>${exs}</section>
@@ -2503,7 +2541,7 @@ function lastTimeCard(u){
   return "";
 }
 function unitPreview(){
-  return ["G","A","B"].map(u=>`<section class="card"><div class="card-h"><h3>${u==="G"?"Ganzkörper (Phase 1)":"Einheit "+u+" (ab Phase 2)"}</h3></div><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Übung</th><th>Gewicht</th><th class="n">Ziel</th></tr></thead><tbody>${UNITS[u].map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.t)}${e.star?" (*)":""}</td><td>${esc(e.g)}</td><td class="n">${esc(e.r)}</td></tr>`).join("")}</tbody></table></div></section>`).join("");
+  return ["G","A","B"].map(u=>`<section class="card"><div class="card-h"><h3>${u==="G"?"Ganzkörper (zum Start)":"Einheit "+u+" (ab Woche "+PHASES[1].weeks[0]+")"}</h3></div><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Übung</th><th>Gewicht</th><th class="n">Ziel</th></tr></thead><tbody>${UNITS[u].map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.t)}${e.star?" (*)":""}</td><td>${esc(e.g)}</td><td class="n">${esc(e.r)}</td></tr>`).join("")}</tbody></table></div></section>`).join("");
 }
 
 function projection(){
@@ -2573,7 +2611,7 @@ function sparkPath(w,h){
 }
 function coachTip(I,ctx){
   const t=today(),x=S.days[key(t)]||{};
-  if(ctx.countdown>0){const open=SETUP.filter((_,i)=>!S.meta.setup[i]);return open.length?["Nächster Schritt",open[0][0],"#plan","Zur Checkliste"]:["Alles vorbereitet","Am 09.12. geht es los. Bis dahin zählt jeder Spaziergang.",null,null]}
+  if(ctx.countdown>0)return ["Bald geht es los","Am 09.12. startest du. Bis dahin zählt jeder Spaziergang.",null,null];
   if(typeof x.w!=="number"&&new Date().getHours()<12)return ["Guten Morgen","Erst wiegen, dann frühstücken. Nur der Schnitt zählt, nicht der einzelne Tag.","#heute","Gewicht eintragen"];
   if(ctx.ws.drinkDays>=2&&I.wd>=4)return ["Wochenende in Sicht",`Diese Woche schon ${ctx.ws.drinkDays} Abende mit Alkohol. Heute und morgen ohne, dann passt die Woche.`,null,null];
   if(ctx.status==="warn")return ["Ehrlicher Blick","Dein Schnitt liegt über dem Korridor. Prüf die Abendportionen und die Drinks der letzten Woche.","#verlauf","Verlauf ansehen"];
@@ -2730,7 +2768,7 @@ function vUebersicht(){if(!rvShown){const rw=reviewDue();if(rw){rvShown=true;set
   const WP=weekPagesHTML(d);wsIdx=WP.idx;const strip=WP.html;
   const title=isT?"Heute":WDL[d.getDay()];
   const dateTxt=d.toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"});
-  const sub=countdown>0?`Start in ${countdown} ${countdown===1?"Tag":"Tagen"} · Mi, 09.12.`:I.week?`Woche ${I.week} · Phase ${I.ph.n}`:"";
+  const sub=countdown>0?`Start in ${countdown} ${countdown===1?"Tag":"Tagen"} · Mi, 09.12.`:I.week?`Woche ${I.week}${stageTxt(I)?" · "+stageTxt(I):""}`:"";
   const rv0=ringVals(d),pcR=[[15,"#FFFFFF",rv0.walk],[10.5,"#EF6414",rv0.prot],[6,"#12C2B0",rv0.kraft]].map(([r,c,f])=>{const C=2*Math.PI*r;return `<circle cx="18" cy="18" r="${r}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3.6"/><circle cx="18" cy="18" r="${r}" fill="none" stroke="${c}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.min(1,f||0))).toFixed(1)}"${f>0?"":' stroke-opacity="0"'}/>`}).join("");
   const head=PH({eb:esc(dateTxt),title:esc(title),cs:esc(d.toLocaleDateString("de-DE",{day:"numeric",month:"long"}))+(I.week?` · Woche ${I.week}`:""),cq:`<span class="pc-ring" aria-hidden="true"><svg viewBox="0 0 36 36">${pcR}</svg></span>`,sub:sub?esc(sub)+(countdown<=0&&streak()>1?` · <b>${streak()} Tage Serie</b>`:""):"",right:(isT?"":`<button class="ph-pill" data-ov="${key(t)}">Heute</button>`)+(!DEMO&&avatarURL()?`<button class="ph-av" data-avatar aria-label="Deine Fotos"><img src="${avatarURL()}" alt=""></button>`:"")+`<button class="ph-btn" data-cal="ov" aria-label="Kalender">${PH_CAL}</button>`});
   const legend=`<div class="rlegend"><span style="--c:${FCOL.walk}">Gehen</span><span style="--c:${FCOL.prot}">Protein</span><span style="--c:${FCOL.kraft}">Kraft</span></div>`;
@@ -2938,6 +2976,37 @@ function zPatch(){const tmp=document.createElement("div");tmp.innerHTML=vPlan(in
 const PH_DETAIL={1:"W1–2 je 2 Sätze, ab W3 3 Sätze · 10–12 Wdh. · 90 Sek. Pause · Technik vor Gewicht",2:"3 Sätze · 8–12 Wdh. · 90 Sek. Pause",3:"3 Sätze · 8–12 Wdh. · 3 Sek. absenken · ab W14 4. Satz bei Grundübungen",4:"3–4 Sätze · schwerere Varianten oder verstellbare Hanteln"};
 function phaseKraft(p){const n=kpw();return n?`${n}× pro Woche ${p.n===1?"Ganzkörper":"im Wechsel A/B"} · ${PH_DETAIL[p.n].replace("W14","W"+W4)}`:"Krafttraining pausiert"}
 const MON_L=["Jan","Feb","März","April","Mai","Juni","Juli","Aug","Sep","Okt","Nov","Dez"];
+/* v90: "Dein Training" statt Phasen: was sich wann ändert, mit Datum. Vorläufig, wird noch ausprobiert. */
+const stageTxt=I=>!I||!I.ph||!kpw()?"":I.ph.n===1?"Ganzkörper":"A und B";
+const PW_HTML=`<div class="tr-pw"><b>Power-Walking</b><span><em>Gleichmäßig:</em> 5 Min. einlaufen mit 3,5 km/h, 40 bis 50 Min. zügig mit 5,0 bis 5,5 km/h, 5 Min. auslaufen.</span><span><em>Intervalle:</em> 5 Min. einlaufen, dann 8 bis 10 Runden aus 3 Min. schnell (5,5 bis 6,0 km/h, Arme aktiv) und 2 Min. locker (3,5 bis 4,0 km/h), 5 Min. auslaufen.</span></div>`;
+function trStops(){const n=kpw(),wd=w=>w===1?PLAN_START:add(START,(w-1)*7),G=UNITS.G.map(e=>e.k);
+ const lst=(L,mark)=>`<ul class="tr-ul">${L.map(e=>`<li>${esc(e.t)}${mark&&!G.includes(e.k)?`<em>neu</em>`:""}</li>`).join("")}</ul>`;
+ const star=["A","B"].flatMap(u=>UNITS[u].filter(e=>e.star).map(e=>e.t));
+ const L=[
+  {w:1,t:"Start mit Ganzkörper",s:`${n}× pro Woche, 2 Sätze, Technik vor Gewicht`,body:`<p>Fünf Übungen für den ganzen Körper, je 2 Sätze mit 10 bis 12 Wiederholungen und 90 Sekunden Pause. Erst die Bewegung sauber lernen, dann steigern.</p>${lst(UNITS.G)}`},
+  {w:3,t:"3 Sätze statt 2",s:"Gleiche Übungen, ein Satz mehr",body:`<p>Die Übungen bleiben gleich, du machst jetzt 3 Sätze. Die App zählt automatisch mit.</p>`},
+  {w:PHASES[1].weeks[0],t:"Einheit A und B im Wechsel",s:"Neue Übungen, dazu Power-Walking",body:`<p>Statt Ganzkörper trainierst du abwechselnd zwei Einheiten. So bekommt jeder Muskel mehr Arbeit und mehr Pause. 3 Sätze, 8 bis 12 Wiederholungen.</p><div class="tr-ab"><div><b>Einheit A</b>${lst(UNITS.A,1)}</div><div><b>Einheit B</b>${lst(UNITS.B,1)}</div></div><p>Dazu, wenn du magst, dienstags und donnerstags Power-Walking statt normalem Gehen.</p>${PW_HTML}`},
+  {w:PHASES[2].weeks[0],t:"Langsamer absenken",s:"3 Sekunden runter, Power-Walking 2× pro Woche",body:`<p>Senk das Gewicht jetzt bei jeder Wiederholung 3 Sekunden lang ab. Das macht die gleichen Hanteln deutlich schwerer. Power-Walking zweimal pro Woche.</p>${PW_HTML}`},
+  {w:W4,t:"4. Satz bei den Hauptübungen",s:"Die ersten drei Übungen jeder Einheit",body:`<p>Bei diesen Übungen machst du ab jetzt 4 Sätze, die App zeigt sie im Training an.</p><ul class="tr-ul">${star.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`},
+  {w:PHASES[3].weeks[0],t:"Schwerer werden",s:"Wenn 12 Wiederholungen leicht gehen",body:`<p>Schaffst du in allen Sätzen 12 saubere Wiederholungen, nimm die schwerere Variante der Übung. Sie steht bei jeder Übung unter „Schwerer“. Irgendwann lohnen sich verstellbare Hanteln.</p>`}];
+ return L.filter(z=>z.w>=1&&z.w<=NWEEKS).sort((a,b)=>a.w-b.w).map((z,i)=>Object.assign(z,{i,d:wd(z.w)}))}
+let trOpen=false;
+function planTrainHTML(end){const n=kpw(),t=today();
+ if(!n)return `<div class="zp-sec">Dein Training</div><div class="tr-nx"><small>Krafttraining</small><b>Pausiert</b><span>Stell oben bei Kraft mindestens 1× pro Woche ein, dann siehst du hier deinen Weg.</span></div>`;
+ const L=trStops(),past=L.filter(z=>diff(z.d,t)<=0),cur=past.length?past[past.length-1]:null,nx=L.find(z=>diff(z.d,t)>0);
+ const chev=`<svg class="tr-cv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>`;
+ const row=(z,c)=>`<button class="tr-s ${c}" data-trs="${z.i}"><i></i><span class="tr-d">${fmtD(z.d)}</span><span class="tr-t"><b>${esc(z.t)}</b><small>${esc(z.s)}</small></span>${chev}</button>`;
+ const old=cur?past.slice(0,-1):[];
+ const card=nx?`<div class="tr-nx" data-trs="${nx.i}"><small>${cur?"Als Nächstes":"Los geht es"}</small><b>${esc(nx.t)}</b><span>${esc(nx.s)}</span>
+   <div class="tr-cd"><em>${(()=>{const k=diff(nx.d,t);return k===1?"morgen":"in "+k+" Tagen"})()}</em><span>${WD[nx.d.getDay()]}, ${fmtD(nx.d)}</span></div><p>Die App stellt das selbst um, du musst nichts tun.</p></div>`
+  :`<div class="tr-nx"><small>Alles umgestellt</small><b>Jetzt zählt Dranbleiben</b><span>Bis zum Ziel bleibt dein Training so.</span></div>`;
+ return `<div class="zp-sec">Dein Training</div>${card}<div class="tr-tl">
+  ${old.length?(trOpen?old.map(z=>row(z,"done")).join(""):`<button class="tr-s fold" data-trfold><i></i><span class="tr-d"></span><span class="tr-t"><b>${old.length} ${old.length===1?"Änderung":"Änderungen"} hinter dir</b></span>${chev}</button>`):""}
+  ${cur?row(cur,"now"):""}${L.filter(z=>diff(z.d,t)>0).map((z,k)=>row(z,k===0?"next":"")).join("")}
+  <div class="tr-s goal"><i></i><span class="tr-d">${end?MON_L[end.getMonth()].slice(0,3)+".":""}</span><span class="tr-t"><b>Ziel ${fmtN(goalW(),goalW()%1?1:0)} kg</b><small>${end?`im ${MON_L[end.getMonth()]} ${end.getFullYear()}, bei deinem Tempo`:"bei deinem Tempo"}</small></span></div></div>`}
+function sheetStop(i){const z=trStops()[i];if(!z)return;const I=info(z.d);
+ openSheet(`<div class="sh-h"><small class="tr-sk">${WD[z.d.getDay()]}, ${fmtD(z.d)}${I.week?" · Woche "+I.week:""}</small><h2>${esc(z.t)}</h2></div><div class="tr-body">${z.body}</div><button class="sh-go" data-trok>Verstanden</button>`,b=>{b.querySelector("[data-trok]").onclick=()=>closeSheet()})}
+document.addEventListener("click",e=>{const f=e.target.closest("[data-trfold]");if(f){trOpen=true;render();return}const s=e.target.closest("[data-trs]");if(s)sheetStop(+s.dataset.trs)});
 function vPlan(I){
   const sw=startW(),g=goalW(),loss=Math.max(0,sw-g),wish=wishRate(),r=planRate(),c=kcalCalc(today());
   const wk=r>0?Math.ceil(loss/r):null,end=wk?add(PLAN_START,wk*7):null;
@@ -2958,11 +3027,7 @@ function vPlan(I){
     +(c.w>M+1&&g<M?row(`Bei ${n1(M)} kg`,`${n0(k87-50)}–${n0(k87+50)}`,"sinkt mit dir"):"")+row("Abgleich ab Woche 4","± 100","nach deinem echten Tempo");
   const foot=(c.w>M+1&&g<M?`Der Rahmen sinkt mit dir: Die App rechnet mit deinem 7-Tage-Schnitt. Bei ${n1(M)} kg sind es noch ca. ${n0(k87-50)}–${n0(k87+50)} kcal. `:"Die App rechnet mit deinem 7-Tage-Schnitt. ")+"Nach drei Wochen Wiegen vergleicht sie zusätzlich mit deinem echten Tempo und passt um 100 kcal an, wenn es nötig ist.";
   const dots=`<div class="zp-dots" data-zp="dots">${[0,1,2].map(i=>`<i class="${i<nk?"on":""}"></i>`).join("")}</div>`;
-  const open=SETUP.filter((_,i)=>!S.meta.setup[i]).length,before=diff(today(),PLAN_START)<0;
-  const setup=(before||open)?`<div class="zp-sec">Vor dem Start<span>${SETUP.length-open}/${SETUP.length}</span></div><div class="zp-grp zp-pad">${SETUP.map(([t,d],i)=>`<label class="check ${S.meta.setup[i]?"done":""}"><input type="checkbox" id="setup-${i}" data-act="setup" data-k="${i}" ${S.meta.setup[i]?"checked":""}><span class="t"><b>${t}</b><div class="meta">${d}</div>${t==="Bauchumfang messen"?`<button class="mhelp" style="margin:8px 0 0" data-waisthelp=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.6M12 17h.01"/></svg>So misst du</button>`:""}</span></label>`).join("")}</div>`:"";
-  const walkTxt=p=>`Gehen ${n1(km)} km am Tag, am Wochenende ${n1(km/2)}${p.n===1?", in den ersten Tagen weniger":p.n===2?" · Di und Do optional Power-Walking":p.n===3?" · 2× pro Woche Power-Walking":""}`;
-  const phases=PHASES.map(p=>{const s0=p.weeks[0]===1?PLAN_START:add(START,(p.weeks[0]-1)*7),s1=add(START,p.weeks[1]*7-1),now=I.ph&&I.ph.n===p.n;
-    return `<div class="zp-ph ${now?"now":""}"><span class="zp-pn">${p.n}</span><div class="zp-pt"><b>${esc(p.name)}</b><span>W${p.weeks[0]}–W${p.weeks[1]} · ${fmtD(s0)} – ${fmtD(s1)}${now?" · jetzt":""}</span><p>${esc(phaseKraft(p))}</p><p>${walkTxt(p)}</p></div><div class="zp-pr tnum">${fmtN(sollWeek(p.weeks[1]))}<small>kg</small></div></div>`}).join("");
+  const train=planTrainHTML(end);
   return `<div class="fit zp">
   ${PH({back:"#ich",title:"Ziele &amp; Plan",sub:loss>0&&end?`Ziel ${n1(g)} kg im ${MON_L[end.getMonth()]} ${end.getFullYear()}`:`Ziel ${n1(g)} kg`})}
   <div class="zp-focus"><div class="zp-k">Dein Tagesrahmen</div>
@@ -2983,11 +3048,7 @@ function vPlan(I){
    ${it("height","Größe","für den Grundumsatz",n0(heightC()),"cm")}
    ${it("age","Alter","für den Grundumsatz",n0(ageY()),"J.")}</div>
   
-  ${setup}
-  <div class="zp-sec">Deine Phasen</div><div class="zp-grp" data-zp="phases">${phases}</div>
-  <div class="zp-sec">Power-Walking</div><div class="zp-grp zp-pad zp-pw">
-   <p><b>Gleichmäßig</b>5 Min. einlaufen mit 3,5 km/h, 40 bis 50 Min. zügig mit 5,0 bis 5,5 km/h, 5 Min. auslaufen.</p>
-   <p><b>Intervalle</b>5 Min. einlaufen, dann 8 bis 10 Runden: 3 Min. so schnell es geht (5,5 bis 6,0 km/h, Arme aktiv) und 2 Min. locker (3,5 bis 4,0 km/h), 5 Min. auslaufen.</p></div>
+  ${train}
   ${window.claude?"":(()=>{const gc=ghCfg();return `<div class="zp-sec">Sicherung in GitHub</div>`+(gc?`<div class="zp-grp"><div class="zp-gs"><div><b>${esc(gc.repo)}</b><span data-ghst class="${gc.err?"err":""}">${ghStatus()}</span></div></div><div class="zp-bk zp-bk3"><button data-act="ghnow">Jetzt sichern</button><button data-act="ghpull">Laden</button><button data-act="ghoff">Trennen</button></div></div>`
   :`<div class="zp-grp zp-gh"><input id="ghrepo" placeholder="konto/fit80-daten" autocapitalize="off" autocorrect="off" spellcheck="false"><input id="ghtok" type="password" placeholder="Token (github_pat_…)" autocomplete="off"><button data-act="ghcon">Verbinden</button></div>`)
   +`<div class="zp-sec">Sicherung als Datei</div><div class="zp-grp zp-bk"><button data-act="bkout">Exportieren</button><label>Laden<input type="file" id="bkin" accept="application/json,.json" hidden></label></div>`})()}
@@ -3471,7 +3532,7 @@ function sheetDrinks(dd,pick){let t=dd||today();
 
 /* ---------- Coach: genau ein nächster Schritt ---------- */
 function coachAction(){const t=today(),I=info(t),x=S.days[key(t)]||{},h=hourNow(),cd=diff(PLAN_START,t);
-  if(cd>0){const open=SETUP.filter((_,i)=>!S.meta.setup[i]);return open.length?{t:"Vorbereitung",x:open[0][0],l:"Checkliste",a:"link",h:"#ich"}:{t:"Alles vorbereitet",x:"Am 09.12. geht es los. Bis dahin zählt jeder Spaziergang."}}
+  if(cd>0)return {t:"Bald geht es los",x:"Am 09.12. startest du. Bis dahin zählt jeder Spaziergang."};
   const goal=I.kmGoal||10,km=kmOf(x),bk=blockKm(),kd=x.kraft||{};
   if(typeof x.w!=="number"&&h<12)return {t:"Guten Morgen",x:isMon(t)?"Wiegen und Bauch messen, dann frühstücken.":"Erst wiegen, dann frühstücken.",l:"Wiegen",a:"w"};
   if(!DEMO&&typeof x.w==="number"&&h<14&&!weekHasShot(t))return isMon(t)?{t:"Foto der Woche",x:"Vorne und Seite, dauert eine Minute.",l:"Kamera öffnen",a:"photo"}:{t:"Foto der Woche fehlt",x:"Vorne und Seite, holst du in einer Minute nach.",l:"Kamera öffnen",a:"photo"};
