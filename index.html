@@ -1569,10 +1569,26 @@ html,body{overflow-x:clip;overscroll-behavior:none}
 /* Drinks-Blatt: Kein Alkohol */
 .dk-no{margin-top:12px;width:100%;height:48px;border:0;border-radius:24px;background:#F4F4F5;color:#0C0C0E;font:700 .95rem -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;cursor:pointer}
 .dk-no[aria-pressed="true"]{background:#E0F6F3;color:#0B8E82}
-/* Kompakter Kopf beim Scrollen (v76): reine Farbfläche ohne Schrift, damit die iOS-Überblendung nichts unscharf machen kann. Unten beginnt das weiße Blatt mit runden Ecken, der Inhalt gleitet darunter. */
-#phbar{position:fixed;left:0;right:0;top:0;z-index:9;height:calc(env(safe-area-inset-top,0px) + 64px);background:var(--hc);transform:translateY(-100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-#phbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:#fff;border-radius:30px 30px 0 0}
-#phbar.on{transform:none}
+/* v77: Die Seite scrollt im body statt im Dokument. So hat iOS 26 oben nichts, was es weich überblenden könnte. Die Statusleiste bleibt eine saubere Farbkante, darunter beginnt das weiße Blatt mit runden Ecken. */
+html{height:100%;overflow:hidden}
+body{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:none}
+body.noscroll{overflow:hidden}
+/* v77: Kopf-Kapsel. Spiegelt die Menüleiste unten, schwebt beim Scrollen oben ein. Titel tippen springt nach oben. */
+#phcap{position:fixed;z-index:9;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);width:min(520px,calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));height:58px;border-radius:29px;background:var(--hc);color:#fff;display:flex;align-items:center;gap:8px;padding:0 8px 0 8px;box-shadow:0 10px 30px -8px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.12);transform:translate(-50%,-150%) scale(.96);opacity:0;transition:transform .38s cubic-bezier(.2,.9,.25,1.12),opacity .22s;pointer-events:none}
+#phcap.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#phcap .pc-tt{flex:1;min-width:0;border:0;background:none;color:#fff;text-align:left;padding:0 0 0 10px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;font:inherit}
+#phcap .ph-btn+.pc-tt{padding-left:2px}
+#phcap .pc-tt b{font:800 17px/21px -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phcap .pc-tt span{font:500 12px/16px -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phcap .pc-tt span b{font:inherit;color:#fff;font-weight:700}
+#phcap .pc-acts{display:flex;gap:6px;align-items:center;flex:none}
+#phcap .ph-btn{width:42px;height:42px;border-radius:21px}
+#phcap .ph-pill{height:42px;border-radius:21px;padding:0 14px;font-size:.85rem}
+#phcap .pc-go{height:42px;border:0;border-radius:21px;background:#fff;color:var(--hc);font:700 .85rem -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;padding:0 14px 0 12px;display:flex;align-items:center;gap:6px;cursor:pointer}
+#phcap .pc-go svg{width:13px;height:13px;fill:currentColor}
+#phcap .pc-ring{width:42px;height:42px;display:grid;place-items:center;flex:none}
+#phcap .pc-ring svg{width:36px;height:36px;transform:rotate(-90deg)}
+.ph-cap{display:none}
 </style>
 </head>
 <body>
@@ -1608,7 +1624,7 @@ html,body{overflow-x:clip;overscroll-behavior:none}
 <div class="dtoast dglass" id="dtoast" aria-live="polite"></div>
 <div class="sheet" id="sheet" hidden><div class="sh-bg"></div><div class="sh-panel" role="dialog" aria-modal="true"><div class="sh-grip" aria-hidden="true"></div><div class="sh-body"></div></div></div>
 <div class="train" id="train" hidden role="dialog" aria-modal="true" aria-label="Training"></div>
-<div id="phbar" aria-hidden="true"></div>
+<div id="phcap" role="navigation" aria-label="Seitenkopf"></div>
 <div class="review" id="review" hidden role="dialog" aria-modal="true" aria-label="Wochenrückblick"></div>
 <div class="celeb" id="celeb" hidden role="dialog" aria-modal="true"></div>
 <div class="demobar" id="demobar" hidden></div>
@@ -1786,9 +1802,9 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "76";
+const APP_V = "77";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
-function PH(o){return `<header class="ph-hd"><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
+function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
 const goalW = () => (S && S.meta && typeof S.meta.goal==="number") ? S.meta.goal : 80;
 const kpw = () => { const v=metaNum("kpw"); return v==null ? 2 : Math.max(0,Math.min(3,v)); };
@@ -2138,7 +2154,8 @@ function vKraft(I){
   const exs=UNITS[showU],prev=lastSession(showU,sel);
   const total=u?UNITS[u].reduce((a,e)=>a+setsFor(e,I),0):0,filled=u?countFilled(kd,u):0;
   const upN=exs.filter((e,i)=>{const pa=prev?kxVals(prev.k,showU,i):[];const top=topOf(e.r);return pa.length&&top&&pa.every(v=>v>=top)}).length;
-  const head=PH({eb:I.week?`Woche ${I.week}`:esc(sel.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})),title:"Kraft",sub:u?(kd.done?unitName(u)+" erledigt":unitName(u)+(isT?" heute":"")):(isT?"Heute Ruhetag":"Ruhetag"),right:`<button class="ph-btn" data-cal="sel" aria-label="Kalender">${PH_CAL}</button>`});
+  const pcK=isT&&u&&!kd.done?`<button class="pc-go" data-capk>${KX_PLAY}${countFilled(kd,u)>0?"Weiter":"Start"}</button>`:"";
+  const head=PH({cq:pcK,eb:I.week?`Woche ${I.week}`:esc(sel.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})),title:"Kraft",sub:u?(kd.done?unitName(u)+" erledigt":unitName(u)+(isT?" heute":"")):(isT?"Heute Ruhetag":"Ruhetag"),right:`<button class="ph-btn" data-cal="sel" aria-label="Kalender">${PH_CAL}</button>`});
   let focus;
   if(u&&kd.done){const R=kxResult(kd,u,sel);
     focus=`<section class="kx-done"><div class="kx-ok">${'<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>'}</div><h4>Einheit geschafft</h4><p>${kxResultLine(R)}</p>${kxResultHTML(R)}</section>`}
@@ -2431,7 +2448,8 @@ function vUebersicht(){if(!rvShown){const rw=reviewDue();if(rw){rvShown=true;set
   const title=isT?"Heute":WDL[d.getDay()];
   const dateTxt=d.toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"});
   const sub=countdown>0?`Start in ${countdown} ${countdown===1?"Tag":"Tagen"} · Mi, 09.12.`:I.week?`Woche ${I.week} · Phase ${I.ph.n}`:"";
-  const head=PH({eb:esc(dateTxt),title:esc(title),sub:sub?esc(sub)+(countdown<=0&&streak()>1?` · <b>${streak()} Tage Serie</b>`:""):"",right:(isT?"":`<button class="ph-pill" data-ov="${key(t)}">Heute</button>`)+`<button class="ph-btn" data-cal="ov" aria-label="Kalender">${PH_CAL}</button>`});
+  const rv0=ringVals(d),pcR=[[15,"#FFFFFF",rv0.walk],[10.5,"#EF6414",rv0.prot],[6,"#12C2B0",rv0.kraft]].map(([r,c,f])=>{const C=2*Math.PI*r;return `<circle cx="18" cy="18" r="${r}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3.6"/><circle cx="18" cy="18" r="${r}" fill="none" stroke="${c}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.min(1,f||0))).toFixed(1)}"${f>0?"":' stroke-opacity="0"'}/>`}).join("");
+  const head=PH({eb:esc(dateTxt),title:esc(title),cs:esc(d.toLocaleDateString("de-DE",{day:"numeric",month:"long"}))+(I.week?` · Woche ${I.week}`:""),cq:`<span class="pc-ring" aria-hidden="true"><svg viewBox="0 0 36 36">${pcR}</svg></span>`,sub:sub?esc(sub)+(countdown<=0&&streak()>1?` · <b>${streak()} Tage Serie</b>`:""):"",right:(isT?"":`<button class="ph-pill" data-ov="${key(t)}">Heute</button>`)+`<button class="ph-btn" data-cal="ov" aria-label="Kalender">${PH_CAL}</button>`});
   const legend=`<div class="rlegend"><span style="--c:${FCOL.walk}">Gehen</span><span style="--c:${FCOL.prot}">Protein</span><span style="--c:${FCOL.kraft}">Kraft</span></div>`;
   const ca=coachAction();
   const tipCard=isT?`<section class="fcoach"><div><b>${esc(ca.t)}</b><p>${esc(ca.x)}</p></div>${ca.a==="link"?`<a class="fc-go" href="${ca.h}">${esc(ca.l)}</a>`:ca.a?`<button class="fc-go" data-coach="${ca.a}">${esc(ca.l)}</button>`:""}</section>`:"";
@@ -2769,7 +2787,7 @@ document.addEventListener("click",e=>{
     case "kres": sheetKraftResult(b.dataset.k);break;
     case "kman": {const isT=diff(sel,today())===0,x0=S.days[k]||{};
       if(isT&&!(x0.kraft&&x0.kraft.unit)&&!info(sel).unit){const n=kxNextUnit(sel);setDay(k,d=>{d.kraft=d.kraft||{};d.kraft.unit=(n&&n.u)||"G"});startTraining();break}
-      kOpen=true;render();requestAnimationFrame(()=>{const m=document.querySelector(".kx-man");if(m)window.scrollTo({top:Math.max(0,m.getBoundingClientRect().top+scrollY-90),behavior:"instant"})});break}
+      kOpen=true;render();requestAnimationFrame(()=>{const m=document.querySelector(".kx-man");if(m)SCR().scrollTo({top:Math.max(0,m.getBoundingClientRect().top+SCR().scrollTop-90),behavior:"instant"})});break}
     case "kday": sel=parseKey(b.dataset.k);render();break;
     case "setup": setMeta(m=>{m.setup[b.dataset.k]=b.checked});break;
     case "shop": setMeta(m=>{m.shop[b.dataset.k]=b.checked});break;
@@ -2987,7 +3005,7 @@ function sheetEvening(dd){const t=dd||today(),k=key(t);
      if(a==="gother"){sub(()=>sheetWalk(t));return}
      if(a==="other"){sub(()=>sheetFood(t,id));return}
      if(a==="wa"){sub(()=>sheetWeigh(t));return}
-     if(a==="kman"){SHEET_RET=null;closeSheet();sel=t;location.hash="kraft";setTimeout(()=>{kOpen=true;render();requestAnimationFrame(()=>{const m=document.querySelector(".kx-man");if(m)window.scrollTo({top:Math.max(0,m.getBoundingClientRect().top+scrollY-90),behavior:"instant"})})},120);return}
+     if(a==="kman"){SHEET_RET=null;closeSheet();sel=t;location.hash="kraft";setTimeout(()=>{kOpen=true;render();requestAnimationFrame(()=>{const m=document.querySelector(".kx-man");if(m)SCR().scrollTo({top:Math.max(0,m.getBoundingClientRect().top+SCR().scrollTop-90),behavior:"instant"})})},120);return}
      if(a==="grest"){const x=S.days[k]||{},g=info(t).kmGoal||kmPlan(),r=Math.round((g-kmOf(x))*10)/10;act(b,id,()=>{if(r>0)addKm(r,t)});return}
      if(a==="std"){act(b,id,()=>setDay(k,z=>{z.food=(z.food||[]).filter(f=>f.m!==id);z.meals=Object.assign({},z.meals||{});z.meals[id]=true}));return}
      if(a[0]==="v"){const [nm,pp]=FOODV.ab.vars[+a[1]];act(b,id,()=>setDay(k,z=>{z.food=(z.food||[]).filter(f=>f.m!=="ab");z.food.push({m:"ab",t:nm,p:pp});delete z.dinnerP}));return}}
@@ -3447,13 +3465,22 @@ function setNoDrink(d){const k=key(d),snap=daySnap(k);setDay(k,z=>{z.drinks={}})
 function delWalkBlock(d,id){const k=key(d),snap=daySnap(k),x=S.days[k]||{};let v=0;
   setDay(k,z=>{if(id==="am"||id==="pm"||id==="extra"){v=z[id]||0;delete z[id]}else{const i=+id;z.wb=(z.wb||[]).slice();v=(z.wb[i]||{}).km||0;z.wb.splice(i,1)}});
   hPop="walk";undoHint(`${fmtN(v,1)} km gelöscht`,`${hIsT(d)?"heute":"an diesem Tag"} ${fmtN(kmOf(S.days[k]),1)} km`,k,snap)}
-function phbarSync(){const bar=document.getElementById("phbar");if(!bar)return;const h=document.querySelector("#view .ph-hd"),t=h&&h.querySelector(".ph-t");const on=!!h&&h.getBoundingClientRect().bottom<bar.offsetHeight;bar.classList.toggle("on",on)}
-window.addEventListener("scroll",()=>{phbarSync()},{passive:true});
+const SCR=()=>document.body;
+const PC_L='<svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg>',PC_R='<svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg>';
+let phcapKey="";
+function phbarSync(){const cap=document.getElementById("phcap");if(!cap)return;const h=document.querySelector("#view .ph-hd"),tp=h&&h.querySelector(":scope>.ph-cap");
+  const html=tp?tp.innerHTML:"";if(html!==phcapKey){phcapKey=html;cap.innerHTML=html}
+  const t=h&&h.querySelector(".ph-t"),lim=cap.offsetTop-6+4;const on=!!t&&t.getBoundingClientRect().bottom<lim;cap.classList.toggle("on",on)}
+document.addEventListener("click",e=>{if(e.target.closest("#phcap [data-captop]")){SCR().scrollTo({top:0,behavior:"smooth"});return}
+  if(e.target.closest("#phcap [data-capk]")){startTraining();return}
+  const d=e.target.closest("#phcap [data-capday]");if(d){sel=parseKey(d.dataset.capday);animateNext="soft";render()}});
+document.body.addEventListener("scroll",()=>{phbarSync()},{passive:true});
 function vTag(I){const d=sel,k=key(d),x=S.days[k]||{},t=today(),isT=hIsT(d),fut=d>t,m=x.meals||{},ms=mealSum(x),g=I.kmGoal||10,km=kmOf(x),P=hPop;hPop=null;
   const L=hStations(d),dn=L.filter(s=>s.done).length,cd=diff(PLAN_START,d);
   const title=isT?"Tag":diff(d,t)===-1?"Gestern":WDL[d.getDay()];
   const sub=(cd>0?`Noch ${cd} ${cd===1?"Tag":"Tage"} bis zum Start`:I.week?`Woche ${I.week}`:"")+(fut?"":` · ${dn} von ${L.length} erledigt`);
-  const head=PH({eb:esc(d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})),title:esc(title),sub:esc(sub),right:(isT?"":`<button class="ph-pill" data-hday="${key(t)}">Heute</button>`)+`<button class="ph-btn" data-cal="sel" aria-label="Kalender">${PH_CAL}</button>`});
+  const capQ=`<button class="ph-btn" data-capday="${key(add(d,-1))}" aria-label="Tag davor">${PC_L}</button>`+(d<t?`<button class="ph-btn" data-capday="${key(add(d,1))}" aria-label="Tag danach">${PC_R}</button>`:"");
+  const head=PH({eb:esc(d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})),title:esc(title),sub:esc(sub),cs:esc(WD[d.getDay()]+", "+fmtD(d)+(fut?"":` · ${dn} von ${L.length} erledigt`)),cq:capQ,right:(isT?"":`<button class="ph-pill" data-capday="${key(t)}">Heute</button>`)+`<button class="ph-btn" data-cal="sel" aria-label="Kalender">${PH_CAL}</button>`});
   // Fokus-Karte: Kartenstapel "Bühne" (v65)
   let stack="",bQ=null;
   if(fut)stack=`<div class="fdone" style="background:#D4D4D8">${ICON.walk.replace('<svg','<svg style="width:48px;height:48px"')}<h3>Noch nicht dran</h3><p>Dieser Tag liegt in der Zukunft.</p></div>`;
@@ -3702,14 +3729,14 @@ function startDemo(){if(DEMO)return;document.body.classList.add("demo");const {D
   S={days,meta};DEMO=true;DEMO_DAY=D;DEMO_H=8;
   const a=avg7(add(D,-1));S.meta.startW=a.v+0.96;
   AWARDS.concat(MILES.map(m=>({id:m.id,test:()=>{const l=lostNow();return l&&m.test(l)}}))).forEach(x=>{if(x.test())S.meta.awards[x.id]="2027-01-01"});
-  sel=D;ovSel=null;rvShown=false;document.getElementById("demobar").hidden=false;drawDemoBar();location.hash="uebersicht";animateNext=true;render();window.scrollTo(0,0);setTimeout(()=>dockSay("Demo-Tag: nichts wird gespeichert"),400)}
+  sel=D;ovSel=null;rvShown=false;document.getElementById("demobar").hidden=false;drawDemoBar();location.hash="uebersicht";animateNext=true;render();SCR().scrollTo(0,0);setTimeout(()=>dockSay("Demo-Tag: nichts wird gespeichert"),400)}
 function endDemo(){if(!DEMO)return;document.body.classList.remove("demo");S=REAL;REAL=null;DEMO=false;DEMO_DAY=null;DEMO_H=null;sel=today();ovSel=null;
   ["train","review","celeb"].forEach(id=>{const e=document.getElementById(id);e.hidden=true;e.classList.remove("open","show")});celebQ.length=0;celebOn=false;closeSheet();clearInterval(tmTimer);TM=null;
   document.getElementById("demobar").hidden=true;location.hash="ich";animateNext=true;render()}
 function drawDemoBar(){const b=document.getElementById("demobar");
   b.innerHTML=`<div class="db-l"><b>Demo</b></div><div class="db-h">${[8,13,17,21].map(h=>`<button data-dh="${h}" aria-pressed="${DEMO_H===h}">${h}:00</button>`).join("")}</div><button class="db-fx" data-demo="fx">Effekte</button><button class="db-x" data-demo="end" aria-label="Demo beenden"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`}
 function fxRingDemo(){const go=()=>{const rw=document.querySelector(".ringwrap");if(!rw)return;const r=rw.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2,["#2F43F5","#2F43F5","#18181B"]);rw.classList.remove("closed");void rw.offsetWidth;rw.classList.add("closed");dockSay("Gehen-Ring geschlossen")};
-  if(view!=="uebersicht"){location.hash="uebersicht";setTimeout(go,900)}else{window.scrollTo({top:0,behavior:"smooth"});setTimeout(go,300)}}
+  if(view!=="uebersicht"){location.hash="uebersicht";setTimeout(go,900)}else{SCR().scrollTo({top:0,behavior:"smooth"});setTimeout(go,300)}}
 function sheetFX(){const seg=(name,opts,val)=>`<div class="sseg" data-fx="${name}">${opts.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v==val}">${l}</button>`).join("")}</div>`;
   const B=(id,t,s)=>`<button class="fxb" data-fxt="${id}"><b>${t}</b><span>${s}</span></button>`;
   openSheet(`<div class="sh-h"><h2>Effekte</h2><p>Einzeln auslösen und abstimmen.</p></div>
@@ -3732,7 +3759,7 @@ function runFX(t){const M=id=>MILES.find(m=>m.id===id),A=id=>AWARDS.find(a=>a.id
    case "review":openReview(Math.max(1,(info(today()).week||2)-1),true);break;
    case "jeans":celebrate({kicker:"Ziel erreicht",t:"Die Jeans passt",d:"Genau dafür machst du das.",ic:"star"});break;
    case "weigh":sheetWeigh();break;
-   case "over":{const go=()=>{setDay(key(today()),d=>{d.am=7.5;d.pm=7.5;d.meals={fr:true,mi:true,sn:true,jo:true};d.dinnerP="high";d.dinnerSize="m";d.evening=true});ovSel=null;location.hash="uebersicht";window.scrollTo(0,0);setTimeout(()=>{animateNext=true;render()},60)};if(!DEMO){startDemo();setTimeout(go,900)}else go();break}}}
+   case "over":{const go=()=>{setDay(key(today()),d=>{d.am=7.5;d.pm=7.5;d.meals={fr:true,mi:true,sn:true,jo:true};d.dinnerP="high";d.dinnerSize="m";d.evening=true});ovSel=null;location.hash="uebersicht";SCR().scrollTo(0,0);setTimeout(()=>{animateNext=true;render()},60)};if(!DEMO){startDemo();setTimeout(go,900)}else go();break}}}
 document.addEventListener("click",e=>{const d=e.target.closest("[data-demo]");if(d){e.preventDefault();const a=d.dataset.demo;if(a==="start")startDemo();else if(a==="end")endDemo();else if(a==="fx")sheetFX();return}
   const h=e.target.closest("[data-dh]");if(h&&DEMO){DEMO_H=+h.dataset.dh;drawDemoBar();animateNext="soft";render()}});
 
@@ -3745,7 +3772,7 @@ function applyPendingW(){if(!pendingW)return;const p=pendingW;pendingW=null;cons
   setDay(k,x=>{x.w=p.v});ovSel=null;if(view==="uebersicht"){animateNext=true;render()}
   const isT=diff(p.d,today())===0;
   dockSay(`${isT?"Von der Waage":"Waage, "+fmtD(p.d)}: ${fmtN(p.v)} kg${old!=null&&old!==p.v?" (vorher "+fmtN(old)+")":""}`)}
-function route(){animateNext=true;const v0=document.getElementById("view");v0.classList.remove("swap");void v0.offsetWidth;v0.classList.add("swap");setTimeout(()=>v0.classList.remove("swap"),450);let h=location.hash.slice(1);const pw=parseWHash(h);if(pw){pendingW=pw;h="uebersicht";try{history.replaceState(null,"","#uebersicht")}catch(e){}if(!dbTrying)setTimeout(applyPendingW,0)}view=VIEWS.includes(h)?h:"uebersicht";if(view==="uebersicht")ovSel=null;render();window.scrollTo(0,0)}
+function route(){animateNext=true;const v0=document.getElementById("view");v0.classList.remove("swap");void v0.offsetWidth;v0.classList.add("swap");setTimeout(()=>v0.classList.remove("swap"),450);let h=location.hash.slice(1);const pw=parseWHash(h);if(pw){pendingW=pw;h="uebersicht";try{history.replaceState(null,"","#uebersicht")}catch(e){}if(!dbTrying)setTimeout(applyPendingW,0)}view=VIEWS.includes(h)?h:"uebersicht";if(view==="uebersicht")ovSel=null;render();SCR().scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 document.body.classList.add("intro");setTimeout(()=>document.body.classList.remove("intro"),1200);
 route();
