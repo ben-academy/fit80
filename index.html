@@ -483,7 +483,7 @@ body:has(.fit)::before{background:#fff!important}
 
 @media (min-width:700px){.top{box-shadow:none!important;clip-path:none!important}}
 /* ---- Menüleiste: Linse + Plus (v14) ---- */
-.dglass{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(18px) saturate(1.9);backdrop-filter:blur(18px) saturate(1.9);
+.dglass{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);
   box-shadow:inset 0 0 0 .5px rgba(255,255,255,.95),0 0 0 .5px rgba(11,27,43,.07),0 8px 26px rgba(11,27,43,.12),0 1px 2px rgba(11,27,43,.06)}
 .dock{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 12px));width:min(520px,calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));display:flex;gap:10px;align-items:flex-end}
 .dbar{position:relative;flex:1;min-width:0;height:58px;border-radius:29px;display:flex;padding:3px;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
@@ -1576,6 +1576,10 @@ html,body{overflow-x:clip;overscroll-behavior:none}
 /* v77: Kopf-Kapsel. Spiegelt die Menüleiste unten, schwebt beim Scrollen oben ein. Titel tippen springt nach oben. */
 #phcap{position:fixed;z-index:9;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);width:min(520px,calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));height:58px;border-radius:29px;background:var(--hc);color:#fff;display:flex;align-items:center;gap:8px;padding:0 8px 0 8px;box-shadow:0 10px 30px -8px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.12);transform:translate(-50%,-150%) scale(.96);opacity:0;transition:transform .38s cubic-bezier(.2,.9,.25,1.12),opacity .22s;pointer-events:none}
 #phcap.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+/* v79: Beim Scrollen reicht die Kopffarbe als ruhige Fläche bis unter die Kapsel. So liegt unter der Statusleiste nur Farbe, die iOS-Überblendung hat nichts zum Verschmieren, und nichts läuft angeschnitten unter der Kapsel durch. */
+body::before{transition:height .38s cubic-bezier(.2,.9,.25,1),border-radius .38s}
+body.capon::before{z-index:8;height:calc(env(safe-area-inset-top,0px) + 12px + 58px + 10px);border-radius:0 0 26px 26px}
+body.capon #phcap{box-shadow:none;background:color-mix(in srgb,var(--hc) 88%,#fff)}
 #phcap .pc-tt{flex:1;min-width:0;border:0;background:none;color:#fff;text-align:left;padding:0 0 0 10px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;font:inherit}
 #phcap .ph-btn+.pc-tt{padding-left:2px}
 #phcap .pc-tt b{font:800 17px/21px -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1802,7 +1806,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "78";
+const APP_V = "79";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -3225,14 +3229,12 @@ function ichRing(st,anim){const GO=ichGoals(),R=[76,106,136],base=[["#2A2A30","#
  const wd=base.map((c,i)=>`<linearGradient id="ichW${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`).join("");
  const defs=`<defs>${wd}<linearGradient id="ichGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset=".5" stop-color="#F2BF4A"/><stop offset="1" stop-color="#B07A12"/></linearGradient><radialGradient id="ichHalo" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="ichGl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .5 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="ichGG" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="6"/><feOffset dy="2" result="b"/><feFlood flood-color="#E2A52C" flood-opacity=".45"/><feComposite operator="in" in2="b"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="ichGT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9A22F"/><stop offset="1" stop-color="#93640B"/></linearGradient></defs>`;
  const wait=st.avg==null&&st.nW>0&&st.nW<3;
- const pace=wait?`Zuletzt ${fmtN(st.lw)} kg. Die Ringe folgen deinem 7-Tage-Schnitt, damit Wasser und Salz nicht jeden Tag alles umwerfen. Noch ${3-st.nW} ${3-st.nW===1?"Wiegung":"Wiegungen"} diese Woche, dann füllen sie sich.`:st.real?`Dein Tempo: ${fmtN(st.pace,2)} kg pro Woche`:`Termine nach Plan, ${fmtN(RATE,2)} kg pro Woche. Ab zwei Wochen Wiegen rechnet die App mit deinem Tempo.`;
+ const pace=st.real&&!wait?`Dein Tempo: ${fmtN(st.pace,2)} kg pro Woche`:"";
  return `<svg class="ich-ring" viewBox="0 0 320 320" role="img" aria-label="${fmtN(st.lost)} kg geschafft, ${nd} von 3 Etappen">${defs}${rings}
-  ${wait?`<text x="160" y="146" font-size="10.5" font-weight="700" fill="#8E8E96" text-anchor="middle" letter-spacing="1">GEWOGEN</text>
-  <text x="160" y="180" font-size="36" font-weight="800" fill="#0C0C0E" text-anchor="middle" letter-spacing="-1.5">${st.nW} von 3</text>
-  <text x="160" y="198" font-size="11" font-weight="700" fill="#8E8E96" text-anchor="middle">bis zum ersten Schnitt</text>`:`<text x="160" y="146" font-size="10.5" font-weight="700" fill="#8E8E96" text-anchor="middle" letter-spacing="1">GESCHAFFT</text>
-  <text x="160" y="180" font-size="36" font-weight="800" fill="${nd?"url(#ichGT)":"#0C0C0E"}" text-anchor="middle" letter-spacing="-1.5"><tspan ${anim&&st.lost>=0.05?`data-cu="${st.lost}"`:""}>${st.lost>=0.05?"−":""}${fmtN(st.lost)}</tspan></text>
-  <text x="160" y="198" font-size="11" font-weight="700" fill="#8E8E96" text-anchor="middle">kg</text>`}</svg>
-  <div class="ich-leg">${leg}</div><div class="ich-pace">${pace}</div>`}
+  ${wait?`<text x="160" y="172" font-size="44" font-weight="800" fill="#0C0C0E" text-anchor="middle" letter-spacing="-1.5">${st.nW}/3</text>
+  <text x="160" y="198" font-size="13" font-weight="600" fill="#8E8E96" text-anchor="middle">gewogen</text>`:`<text x="160" y="172" font-size="44" font-weight="800" fill="${nd?"url(#ichGT)":"#0C0C0E"}" text-anchor="middle" letter-spacing="-1.5"><tspan ${anim&&st.lost>=0.05?`data-cu="${st.lost}"`:""}>${st.lost>=0.05?"−":""}${fmtN(st.lost)}</tspan></text>
+  <text x="160" y="198" font-size="13" font-weight="600" fill="#8E8E96" text-anchor="middle">kg geschafft</text>`}</svg>
+  <div class="ich-leg">${leg}</div>${pace?`<div class="ich-pace">${pace}</div>`:""}`}
 
 // Vorher und jetzt: echte Werte, Kurve und ein Vergleich aus dem Alltag
 function ichSpark(v,c){if(v.length<2)return "";const mn=Math.min(...v),mx=Math.max(...v);const p=v.map((y,i)=>`${(i/(v.length-1)*196+2).toFixed(1)},${(34-(y-mn)/(mx-mn||1)*30).toFixed(1)}`);const L=p[p.length-1].split(",");
@@ -3249,17 +3251,17 @@ function ichCards(){const C=[],wk=ichWeeks(),st=ichState();
  const fw=firstWaist(),lw=lastWaist(today());
  if(fw&&lw&&diff(lw.d,fw.d)>=7){const d=fw.v-lw.v,ks=Object.keys(S.days).filter(k=>typeof S.days[k].waist==="number").sort();
   C.push({t:"Bauch",big:(d>=0?"−":"+")+fmtN(Math.abs(d)),u:"cm",c:"#18181B",f:`vorher ${fmtN(fw.v)} · jetzt <b>${fmtN(lw.v)}</b> cm`,sp:ks.map(k=>S.days[k].waist),
-   say:d>=2.5?`Ein Gürtelloch liegt etwa 2,5 cm weiter. Das sind ${d>=5?"schon "+Math.floor(d/2.5)+" Löcher":"gut ein Loch"}.`:d>0?"Der Bauch gibt nach. Noch ein Stück, dann merkst du es am Gürtel.":"Der Bauch braucht oft etwas länger als die Waage."})}
+   say:d>=2.5?`Ein Gürtelloch liegt etwa 2,5 cm weiter. Das sind ${d>=5?"schon "+Math.floor(d/2.5)+" Löcher":"gut ein Loch"}.`:""})}
  // Liegestütze, bester Satz je Einheit
  const pu=[];Object.keys(S.days).sort().forEach(k=>{const x=S.days[k];if(!x.kraft||!x.kraft.sets)return;const u=x.kraft.unit;if(!u||!UNITS[u])return;UNITS[u].forEach((e,i)=>{if(e.k!=="push"&&e.k!=="pushf")return;const m=Math.max(0,...(x.kraft.sets[u+i]||[]).map(v=>parseInt(v)||0));if(m)pu.push({m,floor:e.k==="pushf"})})});
  if(pu.length>=2){const a=pu[0].m,best=Math.max(...pu.slice(-6).map(p=>p.m)),d=best-a,fl=pu[pu.length-1].floor&&!pu[0].floor;
   C.push({t:"Liegestütze",big:(d>=0?"+":"−")+Math.abs(d),u:"am Stück",c:"#0B8E82",f:`vorher ${a} · jetzt <b>${best}</b> im besten Satz`,sp:pu.map(p=>p.m),
-   say:fl?"Und inzwischen vom Boden statt erhöht.":best>=a*2?"Mehr als doppelt so viele wie am Anfang.":d>0?"Jede Woche ein bisschen stärker.":"Technik vor Zahl. Die Wiederholungen kommen."})}
+   say:fl?"Und inzwischen vom Boden statt erhöht.":best>=a*2?"Mehr als doppelt so viele wie am Anfang.":""})}
  // Kraft: bester Satz je Grundübung, Start gegen heute
  {const rows=["Goblet Squat","Einarmiges Rudern abgestützt","Rumänisches Kreuzheben (RDL)"].map(t=>{const h=kxHist(t);return h.length>=2?{t,a:h[0],b:Math.max(...h.slice(-3)),h}:null}).filter(Boolean);
   if(rows.length){const upN=rows.filter(r=>r.b>r.a).length,top=rows.slice().sort((x,y)=>(y.b-y.a)-(x.b-x.a))[0];
    C.push({t:"Kraft",big:`${upN}/${rows.length}`,u:"Übungen stärker",c:"#0B8E82",f:rows.map(r=>`${esc(KX_SHORT[r.t]||r.t)} ${r.a} → <b>${r.b}</b>`).join(" · "),sp:top.h,
-    say:upN===rows.length?"Jede Grundübung stärker als am Anfang.":upN?"Es geht voran. Die anderen folgen.":"Technik vor Zahl. Die Steigerung kommt."})}}
+    say:upN===rows.length?"Jede Grundübung stärker als am Anfang.":""})}}
  // Gehen pro Tag: erste Planwoche gegen die letzten 7 Tage
  const kmAvg=(from,n)=>{let s=0,c=0;for(let i=0;i<n;i++){const d=add(from,i);if(d>today())break;const x=S.days[key(d)];if(x){s+=kmOf(x);c++}}return c?s/c:null};
  const k0=kmAvg(PLAN_START,7),k1=kmAvg(add(today(),-6),7);
@@ -3272,7 +3274,7 @@ function ichCards(){const C=[],wk=ichWeeks(),st=ichState();
    say:d<0?`Rund ${Math.round(-d*190)} kcal weniger pro Woche, nur durchs Glas.`:"Hier ist noch Luft. Jedes Glas weniger zählt."})}
  return C}
 function ichCardsHTML(){const C=ichCards();
- if(!C.length)return `<div class="ich-empty">Nach den ersten Wochen steht hier, was sich verändert hat: Gewicht, Bauch, Liegestütze, Gehen und Drinks. Jeweils vorher, jetzt und was das im Alltag heißt.</div>`;
+ if(!C.length)return `<div class="ich-empty">Erste Werte nach der ersten Woche.</div>`;
  const pk={"#18181B":"wt","#0B8E82":"kraft","#2F43F5":"walk","#C2500A":"prot"},ik={Gewicht:ICON.scale,Bauch:ICON.scale,Liegestütze:ICON.lift,Kraft:ICON.lift,"Gehen pro Tag":ICON.walk,"Drinks pro Woche":ICON.glass};
  return gsHTML("ich-vj",C.map(c=>gsCard(pk[c.c]||"wt",ik[c.t]||"",c.t,`${c.big}${c.u?" "+c.u:""}`,`<div class="gi-d">${c.big}${c.u?`<small>${c.u}</small>`:""}</div><div class="gi-f">${c.f}</div><div class="gi-s">${ichSpark(c.sp.filter(v=>v!=null),"currentColor")}</div><div class="gi-w">${c.say}</div>`)))}
 
@@ -3312,8 +3314,8 @@ function vIch(I){const anim=!ichWas,st=ichState(),wk=info(today()).week;
  const row=(attr,ic,t,s)=>`<a ${attr}>${ic}<span>${t}${s?`<small>${s}</small>`:""}</span>${ICH_IC.chev}</a>`;
  return `<div class="fit ich2">${PH({eb:wk?`Woche ${wk}`:"",title:"Ich",sub:esc(sub.replace(/^Woche \d+ · /,"")),right:`<a class="ph-btn" href="#plan" aria-label="Ziele und Plan">${ICH_IC.gear}</a>`})}<div class="ich-hero">
   <div class="ich-stage">${ichRing(st,anim)}</div></div>
-  <h2 class="ich-big">Vorher und jetzt</h2><p class="ich-sub">Seit dem ${dLong(PLAN_START)}. Das hast du verändert.</p>${ichCardsHTML()}
-  <h2 class="ich-big">Dein Weg</h2><p class="ich-sub">Was du geschafft hast, und was noch kommt.</p>${ichWeg(st)}
+  <h2 class="ich-big">Vorher und jetzt</h2>${ichCardsHTML()}
+  <h2 class="ich-big">Dein Weg</h2>${ichWeg(st)}
   ${ichAwards()}
   ${js.length?`<div class="lt-sec ich-h">Hosen-Check</div><div class="jl">${js.map(([d,v])=>`<span class="jc ${v}">${fmtD(parseKey(d))} · ${v==="ja"?"passt":v==="fast"?"fast":"noch eng"}</span>`).join("")}</div>`:""}
   ${rv.length?`<div class="lt-sec ich-h">Wochenrückblicke</div><div class="rvl">${rv.map(w=>`<button data-rvopen="${w}">Woche ${w}</button>`).join("")}</div>`:""}
@@ -3472,7 +3474,7 @@ const PC_L='<svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg>',PC_R='<
 let phcapKey="";
 function phbarSync(){const cap=document.getElementById("phcap");if(!cap)return;const h=document.querySelector("#view .ph-hd"),tp=h&&h.querySelector(":scope>.ph-cap");
   const html=tp?tp.innerHTML:"";if(html!==phcapKey){phcapKey=html;cap.innerHTML=html}
-  const t=h&&h.querySelector(".ph-t"),lim=cap.offsetTop-6+4;const on=!!t&&t.getBoundingClientRect().bottom<lim;cap.classList.toggle("on",on)}
+  const t=h&&h.querySelector(".ph-t"),lim=cap.offsetTop-6+4;const on=!!t&&t.getBoundingClientRect().bottom<lim;cap.classList.toggle("on",on);document.body.classList.toggle("capon",on)}
 document.addEventListener("click",e=>{if(e.target.closest("#phcap [data-captop]")){SCR().scrollTo({top:0,behavior:"smooth"});return}
   if(e.target.closest("#phcap [data-capk]")){startTraining();return}
   const d=e.target.closest("#phcap [data-capday]");if(d){sel=parseKey(d.dataset.capday);animateNext="soft";render()}});
