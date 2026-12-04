@@ -1843,6 +1843,11 @@ body.capon::before{height:env(safe-area-inset-top,0px)!important;border-radius:0
 .pv-play svg{width:18px;height:18px;fill:currentColor}
 .pv-play.on{background:#3F3F46}
 .pv-cam{width:100%;margin-top:14px;height:48px;border:0;border-radius:24px;background:#F4F4F5;color:#0C0C0E;font:700 .92rem -apple-system,system-ui;cursor:pointer}
+.pc-setup{position:absolute;inset:0;background:#0C0C0E;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:26px;z-index:2}
+.pc-setup svg{width:100%;max-width:300px;align-self:center;margin-bottom:8px}
+.pc-setup b{font-size:1.25rem}.pc-setup span{font-size:.92rem;line-height:1.5;color:rgba(255,255,255,.75)}
+.pc-setup button{margin-top:10px;height:50px;border:0;border-radius:25px;background:#fff;color:#0C0C0E;font:700 1rem -apple-system,system-ui;cursor:pointer}
+.pv-del{width:100%;margin-top:4px;height:42px;border:0;background:none;color:#71717A;font:600 .85rem -apple-system,system-ui;cursor:pointer}
 .pv-empty{background:#F4F4F5;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:6px}
 .pv-empty b{font-size:1.05rem}.pv-empty span{font-size:.88rem;color:#52525B;line-height:1.45}
 .pv-empty button{margin-top:12px;height:48px;border:0;border-radius:24px;background:#0C0C0E;color:#fff;font:700 .92rem -apple-system,system-ui;cursor:pointer}
@@ -2059,7 +2064,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "86";
+const APP_V = "87";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -3621,7 +3626,7 @@ function ichPants(){const P=pants();
 
 /* ---------- Fortschrittsfoto (v86): montags vorne und Seite, immer gleich aufgenommen.
    Bilder nur auf dem Gerät (IndexedDB fit80-photos) und im privaten Sicherungs-Repository, nie im öffentlichen Code. ---------- */
-const SHOT_W=720,SHOT_H=960,GUIDE={hx:360,hy:200,hr:74,sh:340,nav:560,hip:690};
+const SHOT_W=720,SHOT_H=960,GUIDE={hx:360,hy:178,hr:74,hry:118,sh:335,nav:705,hip:795};
 let photoDB=null;
 function pdb(){return photoDB||(photoDB=new Promise((res,rej)=>{try{const r=indexedDB.open("fit80-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("shots");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
 async function shotPut(k,url){const db=await pdb();return new Promise((res,rej)=>{const tx=db.transaction("shots","readwrite");tx.objectStore("shots").put(url,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
@@ -3631,26 +3636,31 @@ function shotIdx(){return S.meta.shots||{}}
 function shotDates(v){const I=shotIdx();return Object.keys(I).filter(d=>I[d]&&I[d][v]).sort()}
 function weekHasShot(t){const mon=key(add(t,-((t.getDay()+6)%7))),tk=key(t),I=shotIdx();return Object.keys(I).some(d=>d>=mon&&d<=tk&&I[d]&&I[d].front)}
 function avatarURL(){try{return localStorage.getItem("fit.avatar")}catch(e){return null}}
-function makeAvatar(url){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=180,src=GUIDE.hr*3.4;c.width=c.height=s;c.getContext("2d").drawImage(im,GUIDE.hx-src/2,GUIDE.hy-src/2*0.92,src,src,0,0,s,s);try{localStorage.setItem("fit.avatar",c.toDataURL("image/jpeg",.82))}catch(e){}res()};im.onerror=()=>res();im.src=url})}
+function makeAvatar(url){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=180,src=GUIDE.hry*2.5;c.width=c.height=s;c.getContext("2d").drawImage(im,GUIDE.hx-src/2,GUIDE.hy-src/2+8,src,src,0,0,s,s);try{localStorage.setItem("fit.avatar",c.toDataURL("image/jpeg",.82))}catch(e){}res()};im.onerror=()=>res();im.src=url})}
 
-const PC_GUIDE=`<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><circle cx="${GUIDE.hx}" cy="${GUIDE.hy}" r="${GUIDE.hr}"/><path d="M150 ${GUIDE.sh}h420M150 ${GUIDE.nav}h420" stroke-opacity=".75"/><path d="M220 ${GUIDE.hip}h280" stroke-opacity=".75"/></g>
- <g fill="#fff" font-family="-apple-system,system-ui" font-size="24" font-weight="700" opacity=".85"><text x="580" y="${GUIDE.sh+8}">Schultern</text><text x="580" y="${GUIDE.nav+8}">Nabel</text><text x="510" y="${GUIDE.hip+8}">Hüfte</text></g>`;
+const PC_GUIDE=`<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><ellipse cx="${GUIDE.hx}" cy="${GUIDE.hy}" rx="${GUIDE.hr}" ry="${GUIDE.hry}"/><path d="M170 ${GUIDE.sh}h380" stroke-opacity=".7"/><path d="M130 ${GUIDE.nav}h460" stroke-width="7"/><path d="M200 ${GUIDE.hip}h320" stroke-opacity=".7"/></g>
+ <g fill="#fff" font-family="-apple-system,system-ui" font-size="24" font-weight="700" opacity=".85"><text x="560" y="${GUIDE.sh+8}">Schultern</text><text x="600" y="${GUIDE.nav+9}" font-size="28">Nabel</text><text x="530" y="${GUIDE.hip+8}">Hüfte</text></g>`;
+const PC_SETUP=`<div class="pc-setup"><svg viewBox="0 0 300 170" aria-hidden="true"><path d="M10 160h280" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M30 160V96h46v64" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><rect x="48" y="60" width="13" height="36" rx="3" fill="#fff" transform="rotate(-8 54 96)"/>
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><circle cx="240" cy="30" r="13" fill="#fff" stroke="none"/><path d="M240 46v58M240 104l-10 54M240 104l10 54M240 58l-14 40M240 58l14 40"/></g>
+  <path d="M82 128h128" stroke="#2DD4BF" stroke-width="3"/><path d="M82 128l12-7v14zM210 128l-12-7v14z" fill="#2DD4BF"/><text x="146" y="118" fill="#2DD4BF" font-family="-apple-system,system-ui" font-size="17" font-weight="800" text-anchor="middle">2 m</text></svg>
+  <b>So klappt es</b><span>Handy auf Hüfthöhe anlehnen, etwa an ein Regal oder einen Stuhl. Auslöser tippen und zwei Meter zurückgehen, bis Kopf und Nabel auf den Linien liegen. In der Hand geht es nicht, dafür ist man zu nah.</span><button data-pc="setup">Verstanden</button></div>`;
 let CAM=null;
 function camChip(id,ok,txt){const c=document.querySelector(`#pcam [data-c="${id}"]`);if(!c)return;c.hidden=false;c.classList.toggle("w",!ok);c.querySelector("b").textContent=txt}
 function camGhost(){const g=document.querySelector("#pcam .pc-ghost");if(!g)return;const L=shotDates(CAM.view),last=L.filter(d=>d!==key(today())).pop();g.hidden=true;
  if(!CAM.ghost||!last){camChip("ghost",true,last?"Vorwoche aus":"Erstes Foto");return}
  shotGet(shotKey(last,CAM.view)).then(u=>{if(!u||!CAM)return;g.src=u;g.hidden=false;camChip("ghost",true,"Vorwoche an")})}
 function camView(v){CAM.view=v;document.querySelectorAll("#pcam .pc-seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
- document.querySelector("#pcam .pc-hint").textContent=v==="front"?"Kopf in den Kreis, Nabel auf die Linie":"Seitlich, Arme locker, Kopf in den Kreis";camGhost()}
+ document.querySelector("#pcam .pc-hint").textContent=v==="front"?"Geh zurück, bis der Kopf im Oval und der Nabel auf der dicken Linie ist":"Seitlich, Arme locker, Kopf im Oval, Nabel auf der Linie";camGhost()}
 async function openCam(){if(DEMO){appHint("Im Demo-Modus aus","Fotos gehen nur mit deinen echten Daten","info",3500);return}
  try{if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function")DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}
  let el=document.getElementById("pcam");if(!el){el=document.createElement("div");el.id="pcam";el.className="pcam";el.setAttribute("role","dialog");el.setAttribute("aria-label","Fortschrittsfoto");document.body.appendChild(el)}
  CAM={view:"front",shots:{},stream:null,ghost:true,iv:null,tilt:null,busy:false};
- el.innerHTML=`<div class="pc-stage"><video playsinline muted autoplay></video><img class="pc-ghost" alt="" hidden><svg class="pc-guide" viewBox="0 0 ${SHOT_W} ${SHOT_H}" preserveAspectRatio="xMidYMid slice">${PC_GUIDE}</svg><img class="pc-shot" alt="" hidden><div class="pc-count"></div><div class="pc-err" hidden></div></div>
+ el.innerHTML=`<div class="pc-stage"><video playsinline muted autoplay></video><img class="pc-ghost" alt="" hidden><svg class="pc-guide" viewBox="0 0 ${SHOT_W} ${SHOT_H}" preserveAspectRatio="xMidYMid slice">${PC_GUIDE}</svg><img class="pc-shot" alt="" hidden><div class="pc-count"></div>${shotDates("front").length?"":PC_SETUP}<div class="pc-err" hidden></div></div>
   <div class="pc-chips"><span class="pc-chip" data-c="light"><i></i><b>Licht wird geprüft</b></span><span class="pc-chip" data-c="tilt" hidden><i></i><b>Handy gerade</b></span><span class="pc-chip" data-c="ghost"><i></i><b>Vorwoche an</b></span></div>
   <div class="pc-hint"></div>
   <div class="pc-seg"><button data-v="front">Vorne</button><button data-v="side">Seite</button></div>
-  <div class="pc-bar"><button class="pc-l" data-pc="x">Abbrechen</button><button class="pc-sh" data-pc="shoot" aria-label="Foto in 5 Sekunden"><b>5 s</b></button><button class="pc-r" data-pc="ghost">Vorwoche</button></div>`;
+  <div class="pc-bar"><button class="pc-l" data-pc="x">Abbrechen</button><button class="pc-sh" data-pc="shoot" aria-label="Foto in 10 Sekunden"><b>10 s</b></button><button class="pc-r" data-pc="ghost">Vorwoche</button></div>`;
  el.hidden=false;requestAnimationFrame(()=>el.classList.add("open"));document.body.classList.add("noscroll");camView("front");
  el.onclick=camClick;
  const vid=el.querySelector("video");
@@ -3659,7 +3669,10 @@ async function openCam(){if(DEMO){appHint("Im Demo-Modus aus","Fotos gehen nur m
  const cv=document.createElement("canvas");cv.width=24;cv.height=32;const cx=cv.getContext("2d",{willReadFrequently:true});
  CAM.iv=setInterval(()=>{if(!CAM||!vid.videoWidth)return;try{cx.drawImage(vid,0,0,24,32);const d=cx.getImageData(0,0,24,32).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*.299+d[i+1]*.587+d[i+2]*.114;const L=s/(d.length/4);CAM.light=L;
   camChip("light",L>=70&&L<=215,L<70?"Zu dunkel, mehr Licht":L>215?"Zu hell, Gegenlicht meiden":"Licht gut")}catch(e){}},600);
- CAM.ori=e=>{if(e.beta==null)return;const ok=Math.abs(e.gamma||0)<=6&&e.beta>=68&&e.beta<=100;CAM.tilt=ok;camChip("tilt",ok,ok?"Handy gerade":Math.abs(e.gamma||0)>6?"Handy kippt zur Seite":"Handy aufrechter stellen")};
+ CAM.os=[];CAM.ori=e=>{if(e.beta==null)return;const O=CAM.os;O.push([e.beta,e.gamma||0]);if(O.length>45)O.shift();
+  const rg=i=>{let lo=1e9,hi=-1e9;O.forEach(z=>{lo=Math.min(lo,z[i]);hi=Math.max(hi,z[i])});return hi-lo},still=O.length>=20&&rg(0)<1.2&&rg(1)<1.2;
+  const lvl=Math.abs(e.gamma||0)<=6&&e.beta>=68&&e.beta<=100;CAM.tilt=lvl&&still;
+  camChip("tilt",lvl&&still,!still?"Anlehnen, nicht halten":Math.abs(e.gamma||0)>6?"Handy kippt zur Seite":!lvl?"Handy aufrechter stellen":"Handy steht gerade")};
  window.addEventListener("deviceorientation",CAM.ori)}
 function camStop(){if(!CAM)return;clearInterval(CAM.iv);clearInterval(CAM.cd);if(CAM.ori)window.removeEventListener("deviceorientation",CAM.ori);if(CAM.stream)CAM.stream.getTracks().forEach(t=>t.stop());
  const el=document.getElementById("pcam");if(el){el.classList.remove("open");setTimeout(()=>{el.hidden=true;el.innerHTML=""},300)}document.body.classList.remove("noscroll");CAM=null}
@@ -3670,7 +3683,7 @@ function camCapture(){const vid=document.querySelector("#pcam video");const vw=v
 function camReview(url){const el=document.getElementById("pcam");const sh=el.querySelector(".pc-shot");sh.src=url;sh.hidden=false;el.classList.add("rev");CAM.pending=url;
  el.querySelector(".pc-bar").innerHTML=`<button class="pc-l" data-pc="again">Nochmal</button><button class="pc-sh ok" data-pc="keep" aria-label="Behalten"><b>✓</b></button><button class="pc-r" data-pc="keep">Behalten</button>`}
 function camLive(){const el=document.getElementById("pcam");el.classList.remove("rev");el.querySelector(".pc-shot").hidden=true;
- el.querySelector(".pc-bar").innerHTML=`<button class="pc-l" data-pc="${Object.keys(CAM.shots).length?"done":"x"}">${Object.keys(CAM.shots).length?"Fertig":"Abbrechen"}</button><button class="pc-sh" data-pc="shoot" aria-label="Foto in 5 Sekunden"><b>5 s</b></button><button class="pc-r" data-pc="ghost">Vorwoche</button>`}
+ el.querySelector(".pc-bar").innerHTML=`<button class="pc-l" data-pc="${Object.keys(CAM.shots).length?"done":"x"}">${CAM.shots.front&&!CAM.shots.side?"Nur vorne":Object.keys(CAM.shots).length?"Fertig":"Abbrechen"}</button><button class="pc-sh" data-pc="shoot" aria-label="Foto in 10 Sekunden"><b>10 s</b></button><button class="pc-r" data-pc="ghost">Vorwoche</button>`}
 async function camSave(){const S0=CAM.shots,tk=key(today()),views=Object.keys(S0);if(!views.length){camStop();return}
  try{for(const v of views)await shotPut(shotKey(tk,v),S0[v])}catch(e){appHint("Foto ging nicht","Der Speicher auf dem Gerät ist voll","warn",5000);camStop();return}
  if(S0.front)await makeAvatar(S0.front);
@@ -3681,9 +3694,10 @@ function camClick(e){const b=e.target.closest("[data-pc],[data-v]");if(!b||!CAM)
  if(b.dataset.v){if(!CAM.cd)camView(b.dataset.v);return}
  const a=b.dataset.pc;
  if(a==="x"){camStop();return}
+ if(a==="setup"){const z=document.querySelector("#pcam .pc-setup");if(z)z.remove();return}
  if(a==="done"){camSave();return}
  if(a==="ghost"){CAM.ghost=!CAM.ghost;camGhost();return}
- if(a==="shoot"){if(CAM.cd)return;let n=5;const c=document.querySelector("#pcam .pc-count");c.textContent=n;c.classList.add("on");camBeep(660,90);
+ if(a==="shoot"){if(CAM.cd)return;let n=10;const c=document.querySelector("#pcam .pc-count");c.textContent=n;c.classList.add("on");camBeep(660,90);
   CAM.cd=setInterval(()=>{n--;if(n>0){c.textContent=n;camBeep(660,90);return}clearInterval(CAM.cd);CAM.cd=null;c.classList.remove("on");c.textContent="";camBeep(990,180);
    const u=camCapture();if(!u)return;const fl=document.querySelector("#pcam .pc-stage");fl.classList.remove("flash");void fl.offsetWidth;fl.classList.add("flash");camReview(u)},1000);return}
  if(a==="again"){CAM.pending=null;camLive();return}
@@ -3691,9 +3705,13 @@ function camClick(e){const b=e.target.closest("[data-pc],[data-v]");if(!b||!CAM)
   if(CAM.view==="front"&&!CAM.shots.side){camLive();camView("side");appHint("Jetzt die Seite","Dreh dich nach links, Schulter zur Kamera","info",3200);return}
   if(!CAM.shots.front){camLive();camView("front");return}
   camSave()}}
-function sheetPhotoAsk(){openSheet(`<div class="sh-h"><h2>Foto der Woche</h2><p>Lehn das Handy auf Hüfthöhe an, etwa zwei Meter vor dir. Vorne und Seite, jeweils mit 5 Sekunden Selbstauslöser.</p></div>
+function sheetPhotoAsk(){openSheet(`<div class="sh-h"><h2>Foto der Woche</h2><p>Handy auf Hüfthöhe anlehnen, Auslöser tippen, zwei Meter zurückgehen. Vorne und Seite, jeweils 10 Sekunden Selbstauslöser.</p></div>
   <button class="sh-go" data-pask="go">Kamera öffnen</button><button class="jn-del" style="color:#71717A" data-pask="no">Heute nicht</button>`,b=>{b.addEventListener("click",e=>{const t=e.target.closest("[data-pask]");if(!t)return;closeSheet();if(t.dataset.pask==="go")setTimeout(openCam,350)})})}
 
+async function shotDel(d){try{const db=await pdb();await new Promise(r=>{const tx=db.transaction("shots","readwrite");["front","side"].forEach(v=>tx.objectStore("shots").delete(shotKey(d,v)));tx.oncomplete=r;tx.onerror=r})}catch(e){}
+ if(S.meta.shots)delete S.meta.shots[d];save("meta/main");["front","side"].forEach(v=>ghPhotoDel(shotKey(d,v)));
+ const L=shotDates("front"),u=L.length?await shotGet(shotKey(L[L.length-1],"front")):null;if(u)await makeAvatar(u);else try{localStorage.removeItem("fit.avatar")}catch(e){}}
+async function ghPhotoDel(k){const c=ghCfg();if(!c||!c.token)return;try{const p="/contents/photos/"+k+".jpg",g=await ghFetch(c,p);if(g.status!==200)return;const sha=(await g.json()).sha;await ghFetch(c,p,{method:"DELETE",body:JSON.stringify({message:"Foto gelöscht "+k,sha})})}catch(e){}}
 /* GitHub: Fotos als einzelne Bilder im privaten Repository */
 async function ghPhotoPush(k,url){const c=ghCfg();if(!c||!c.token||!url)return;try{const p="/contents/photos/"+k+".jpg";let sha;const g=await ghFetch(c,p);if(g.status===200)sha=(await g.json()).sha;
  await ghFetch(c,p,{method:"PUT",body:JSON.stringify({message:"Foto "+k,content:url.split(",")[1],sha})})}catch(e){}}
@@ -3712,20 +3730,22 @@ async function mountPhotos(){const el=document.getElementById("ichph");if(!el)re
  if(PV.i==null||PV.i>=D.length)PV.i=D.length-1;
  const urls=await Promise.all(D.map(d=>shotGet(shotKey(d,PV.view))));
  const first=urls[0];
- const info2=i=>{const d=parseKey(D[i]),a=avg7(d),w=lastWaist(d),I=info(d);return {wk:I.week,kg:a?a.v:weightOn(d),cm:w?w.v:null}};
+ const info2=i=>{const d=parseKey(D[i]),a=avg7(d),w=lastWaist(d),I=info(d);return {wk:I.week,lb:I.week?"Woche "+I.week:fmtD(d),dt:fmtD(d),kg:a?a.v:weightOn(d),cm:w?w.v:null}};
  const draw=()=>{const i=PV.i,f=info2(i),f0=info2(0),dk=f.kg!=null&&f0.kg!=null?f0.kg-f.kg:null,dc=f.cm!=null&&f0.cm!=null?f0.cm-f.cm:null;
   const fr=el.querySelector(".pv-fr");
   fr.className="pv-fr "+PV.mode;
-  fr.innerHTML=PV.mode==="sbs"?`<img src="${first}" alt=""><img src="${urls[i]}" alt=""><span class="pv-tag">Woche ${f0.wk||1} · Woche ${f.wk||"?"}</span>`
-   :`<img src="${urls[i]}" alt="" style="${PV.mode==="zoom"?`transform-origin:50% ${(GUIDE.nav/SHOT_H*100).toFixed(1)}%`:""}"><span class="pv-tag">Woche ${f.wk||"?"}${f.kg!=null?" · "+fmtN(f.kg)+" kg":""}${f.cm!=null?" · "+fmtN(f.cm)+" cm":""}</span>${PV.mode==="zoom"?`<span class="pv-zm">Bauch 2×</span>`:""}`;
-  el.querySelector(".pv-st").innerHTML=i===0?`Dein Startfoto vom ${fmtD(parseKey(D[0]))}`:`${dk!=null?`<b>${dk>=0?"−":"+"}${fmtN(Math.abs(dk))} kg</b>`:""}${dk!=null&&dc!=null?" und ":""}${dc!=null?`<b>${dc>=0?"−":"+"}${fmtN(Math.abs(dc))} cm</b>`:""} seit Woche ${f0.wk||1}`;
+  fr.innerHTML=PV.mode==="sbs"?`<img src="${first}" alt=""><img src="${urls[i]}" alt=""><span class="pv-tag">${f0.lb} · ${f.lb}</span>`
+   :`<img src="${urls[i]}" alt="" style="${PV.mode==="zoom"?`transform-origin:50% ${(GUIDE.nav/SHOT_H*100).toFixed(1)}%`:""}"><span class="pv-tag">${f.lb}${f.kg!=null?" · "+fmtN(f.kg)+" kg":""}${f.cm!=null?" · "+fmtN(f.cm)+" cm":""}</span>${PV.mode==="zoom"?`<span class="pv-zm">Bauch 2×</span>`:""}`;
+  el.querySelector(".pv-st").innerHTML=i===0?`Dein Startfoto vom ${fmtD(parseKey(D[0]))}`:`${dk!=null?`<b>${dk>=0?"−":"+"}${fmtN(Math.abs(dk))} kg</b>`:""}${dk!=null&&dc!=null?" und ":""}${dc!=null?`<b>${dc>=0?"−":"+"}${fmtN(Math.abs(dc))} cm</b>`:""}${dk!=null||dc!=null?" seit ":"Seit "}${f0.wk?"Woche "+f0.wk:"dem "+f0.dt}`;
+  const dl=el.querySelector("[data-pvdel]");dl.textContent="Foto vom "+f.dt+" löschen";dl.dataset.pvdel=D[i];
   const r=el.querySelector(".pv-r");r.value=i;r.style.setProperty("--p",(D.length>1?i/(D.length-1)*100:100)+"%")};
  el.innerHTML=`<div class="pv-fr"></div>
   <div class="pv-tools">${[["front","Vorne"],["side","Seite"]].map(([v,t])=>`<button data-pvv="${v}" aria-pressed="${PV.view===v}" ${shotDates(v).length?"":"disabled"}>${t}</button>`).join("")}<button data-pvm="zoom" aria-pressed="${PV.mode==="zoom"}">Bauch</button><button data-pvm="sbs" aria-pressed="${PV.mode==="sbs"}">Nebeneinander</button></div>
-  ${D.length>1?`<input class="pv-r" type="range" min="0" max="${D.length-1}" step="1" value="${PV.i}" aria-label="Woche wählen"><div class="pv-tk"><span>W${info2(0).wk||1}</span><span>W${info2(D.length-1).wk||""}</span></div>`:`<input class="pv-r" type="range" hidden>`}
+  ${D.length>1?`<input class="pv-r" type="range" min="0" max="${D.length-1}" step="1" value="${PV.i}" aria-label="Woche wählen"><div class="pv-tk"><span>${info2(0).dt}</span><span>${info2(D.length-1).dt}</span></div>`:`<input class="pv-r" type="range" hidden>`}
   <div class="pv-in"><div class="pv-st"></div>${D.length>1?`<button class="pv-play" aria-label="Zeitraffer abspielen"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>`:""}</div>
-  <button class="pv-cam" data-pvcam>${weekHasShot(today())?"Foto dieser Woche ersetzen":"Foto aufnehmen"}</button>`;
+  <button class="pv-cam" data-pvcam>${weekHasShot(today())?"Foto dieser Woche ersetzen":"Foto aufnehmen"}</button><button class="pv-del" data-pvdel=""></button>`;
  draw();
+ el.querySelector("[data-pvdel]").onclick=async e=>{const d=e.currentTarget.dataset.pvdel;if(!d||!confirm(`Fotos vom ${fmtD(parseKey(d))} löschen, vorne und Seite?`))return;await shotDel(d);PV.i=null;mountPhotos();appHint("Foto gelöscht","","ok",2500)};
  el.querySelector(".pv-r").addEventListener("input",e=>{PV.i=+e.target.value;draw()});
  const pl=el.querySelector(".pv-play");if(pl)pl.onclick=()=>{if(PV.play){clearInterval(PV.play);PV.play=null;pl.classList.remove("on");return}pl.classList.add("on");PV.i=0;draw();PV.play=setInterval(()=>{if(PV.i>=D.length-1){clearInterval(PV.play);PV.play=null;pl.classList.remove("on");return}PV.i++;draw()},Math.max(180,Math.min(450,3000/D.length)))};
  el.querySelectorAll("[data-pvv]").forEach(b=>b.onclick=()=>{PV.view=b.dataset.pvv;PV.i=null;mountPhotos()});
