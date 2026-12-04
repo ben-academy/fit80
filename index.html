@@ -1851,6 +1851,27 @@ body.capon::before{height:env(safe-area-inset-top,0px)!important;border-radius:0
 .pv-empty{background:#F4F4F5;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:6px}
 .pv-empty b{font-size:1.05rem}.pv-empty span{font-size:.88rem;color:#52525B;line-height:1.45}
 .pv-empty button{margin-top:12px;height:48px;border:0;border-radius:24px;background:#0C0C0E;color:#fff;font:700 .92rem -apple-system,system-ui;cursor:pointer}
+.wm-stage{margin-top:14px;background:#0C0C0E;border-radius:26px;aspect-ratio:1/1.02;max-height:42dvh;margin-left:auto;margin-right:auto;position:relative;overflow:hidden}
+.wm-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.wm-lb{font:700 9px -apple-system,system-ui;fill:#fff}
+.wm-rv{font:800 11px -apple-system,system-ui;fill:#0C0C0E}
+.wm-stage g,.wm-stage path{transition:opacity .5s}
+.wm-dim{opacity:.22}
+.wm-off{opacity:0}
+.wm-tape{transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.2,1),opacity .2s!important}
+.wm-pu{animation:wmpu 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wmpu{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.wm-bar{position:relative;margin-top:14px;height:16px}
+.wm-tr{position:absolute;left:0;right:0;top:0;height:16px;display:flex;gap:4px}
+.wm-tr button{flex:1;height:16px;border:0;background:none;padding:6px 0;cursor:pointer}
+.wm-tr i{display:block;height:4px;border-radius:2px;background:#E4E4E7;transition:background .3s}
+.wm-tr i.done{background:#A1A1AA}.wm-tr i.on{background:#0C0C0E}
+.wm-dot{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:6px;background:#0C0C0E;box-shadow:0 0 0 3px #fff;pointer-events:none}
+.wm-txt{margin-top:12px;min-height:100px}
+.wm-txt small{font-size:.74rem;font-weight:700;color:#6A7684}
+.wm-txt strong{display:block;font-size:1.15rem;letter-spacing:-.01em;margin-top:2px;color:#0C0C0E}
+.wm-txt p{margin:4px 0 0;font-size:.92rem;line-height:1.42;color:#3F3F46}
+@media (prefers-reduced-motion: reduce){.wm-pu{animation:none}.wm-tape{transition:none!important}}
 </style>
 </head>
 <body>
@@ -2064,7 +2085,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "88";
+const APP_V = "89";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -3453,13 +3474,14 @@ function coachAction(){const t=today(),I=info(t),x=S.days[key(t)]||{},h=hourNow(
   if(cd>0){const open=SETUP.filter((_,i)=>!S.meta.setup[i]);return open.length?{t:"Vorbereitung",x:open[0][0],l:"Checkliste",a:"link",h:"#ich"}:{t:"Alles vorbereitet",x:"Am 09.12. geht es los. Bis dahin zählt jeder Spaziergang."}}
   const goal=I.kmGoal||10,km=kmOf(x),bk=blockKm(),kd=x.kraft||{};
   if(typeof x.w!=="number"&&h<12)return {t:"Guten Morgen",x:isMon(t)?"Wiegen und Bauch messen, dann frühstücken.":"Erst wiegen, dann frühstücken.",l:"Wiegen",a:"w"};
-  if(isMon(t)&&typeof x.w==="number"&&h<14&&!weekHasShot(t))return {t:"Foto der Woche",x:"Vorne und Seite, dauert eine Minute.",l:"Kamera öffnen",a:"photo"};
+  if(!DEMO&&typeof x.w==="number"&&h<14&&!weekHasShot(t))return isMon(t)?{t:"Foto der Woche",x:"Vorne und Seite, dauert eine Minute.",l:"Kamera öffnen",a:"photo"}:{t:"Foto der Woche fehlt",x:"Vorne und Seite, holst du in einer Minute nach.",l:"Kamera öffnen",a:"photo"};
   if(!x.evening&&h>=20)return {t:"Abendcheck",x:eveOpen(t)>1?`${eveOpen(t)} Punkte offen, dann ist der Tag zu.`:"Drinks und wie der Tag war, dann ist er zu.",l:"Abschließen",a:"eve"};
   if(I.unit&&!kd.done&&h>=16)return {t:"Heute ist Krafttag",x:I.unit==="G"?"Ganzkörper, ca. 25 Minuten.":`Einheit ${I.unit}, ca. 35 Minuten.`,l:"Training starten",a:"k"};
   if(!mealDone(x,"fr")&&!mealDone(x,"mi")&&h>=11)return {t:"Was gab es heute?",x:"Frühstück und Mittag, je ein Tipp.",l:"Eintragen",a:"food"};
   if(km<goal)return {t:"Bleib in Bewegung",x:`Noch ${fmtN(goal-km,1)} km bis der Ring zu ist.`,l:"Gehen eintragen",a:"walk"};
   if(I.unit&&!kd.done)return {t:"Heute ist Krafttag",x:I.unit==="G"?"Ganzkörper, ca. 25 Minuten.":`Einheit ${I.unit}, ca. 35 Minuten.`,l:"Training starten",a:"k"};
   if(!x.evening&&h>=18)return {t:"Abendcheck",x:eveOpen(t)>1?`${eveOpen(t)} Punkte offen, dann ist der Tag zu.`:"Drinks und wie der Tag war, dann ist er zu.",l:"Abschließen",a:"eve"};
+  if(!DEMO&&!weekHasShot(t))return {t:"Foto der Woche fehlt",x:"Vorne und Seite, holst du in einer Minute nach.",l:"Kamera öffnen",a:"photo"};
   if(jeansDue())return {t:"Hosen-Check",x:"Einmal im Monat: Wie sitzt die Jeans?",l:"Prüfen",a:"jeans"};
   const s=streak();return {t:"Starker Tag",x:s>1?`Serie: ${s} Tage. Morgen geht es weiter.`:"Alles Wichtige ist erledigt."};
 }
@@ -4197,54 +4219,64 @@ addEventListener("resize",()=>document.querySelectorAll(".gst").forEach(gsLayout
     if(m==="day"&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const n=add(sel,dx<0?1:-1);if(n>today())return;sel=n;animateNext="soft";render()}};
   document.addEventListener("pointerup",up);document.addEventListener("pointercancel",()=>{if(mode==="card")back();mode=null;c=null;nx=null})})();
 
-/* ---------- Messhilfe Bauchumfang (v22): animierte Anleitung, WHO-Messpunkt ---------- */
+/* ---------- Messhilfe Bauchumfang (v89): Strichfigur wie bei Kraft, Variante B "Nur Linien" ---------- */
 const WSTEPS=[
- {t:"Hinstellen",d:"Aufrecht stehen, Füße zusammen, Bauch frei. Am besten vor dem Spiegel."},
- {t:"Unterste Rippe ertasten",d:"Seitlich mit den Fingern von oben nach unten fahren, bis die letzte Rippe endet."},
- {t:"Beckenknochen ertasten",d:"Ebenfalls an der Seite: die obere Kante des Hüftknochens."},
- {t:"Genau die Mitte",d:"Dazwischen liegt dein Messpunkt. Das ist oft etwas über dem Bauchnabel."},
- {t:"Band waagerecht anlegen",d:"Einmal rundherum, hinten auf gleicher Höhe. Anliegend, aber nicht einschneidend."},
- {t:"Ausatmen und ablesen",d:"Normal ausatmen, Bauch nicht einziehen, dann ablesen. Jeden Montag morgens, vor dem Frühstück."}];
-function waistSVG(){return `<svg class="wsvg" viewBox="0 0 300 300" aria-hidden="true">
- <defs><linearGradient id="wtape" x1="0" x2="1"><stop offset="0" stop-color="#2F43F5"/><stop offset="1" stop-color="#2F43F5"/></linearGradient>
-  <linearGradient id="wskin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDEDEF"/><stop offset="1" stop-color="#EDEDEF"/></linearGradient></defs>
- <g class="w-body">
-  <path d="M132 -4V18M168 -4V18" stroke="#B9C4D2" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M54 52C44 100 44 160 50 236L66 238C64 176 66 120 76 76Z" fill="url(#wskin)" stroke="#B9C4D2" stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M246 52C256 100 256 160 250 236L234 238C236 176 234 120 224 76Z" fill="url(#wskin)" stroke="#B9C4D2" stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M84 70C76 104 74 128 84 150C92 176 84 216 88 300L212 300C216 216 208 176 216 150C226 128 224 104 216 70C214 46 196 26 168 18C156 15 144 15 132 18C104 26 86 46 84 70Z" fill="url(#wskin)"/>
-  <path d="M84 70C76 104 74 128 84 150C92 176 84 216 88 300M216 70C224 104 226 128 216 150C208 176 216 216 212 300M84 70C86 46 104 26 132 18M216 70C214 46 196 26 168 18" fill="none" stroke="#B9C4D2" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M54 52C60 36 74 26 96 22M246 52C240 36 226 26 204 22" fill="none" stroke="#B9C4D2" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="150" cy="196" r="3" fill="#B9C4D2"/>
- </g>
- <g class="w-tape-back"><path d="M86 170C86 158 214 158 214 170" fill="none" stroke="url(#wtape)" stroke-width="7" stroke-opacity=".28" stroke-dasharray="3 5" stroke-linecap="round"/></g>
- <g class="w-rib"><path d="M150 58Q122 96 100 142M150 58Q178 96 200 142" fill="none" stroke="#2F43F5" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
-  <circle class="w-finger" cx="96" cy="142" r="7"/><circle class="w-finger" cx="204" cy="142" r="7"/></g>
- <g class="w-crest"><path d="M92 212Q104 194 124 205M208 212Q196 194 176 205" fill="none" stroke="#12C2B0" stroke-width="3.4" stroke-linecap="round"/>
-  <circle class="w-finger t" cx="96" cy="200" r="7"/><circle class="w-finger t" cx="204" cy="200" r="7"/></g>
- <g class="w-mid"><rect x="248" y="128" width="52" height="88" rx="10" fill="#F7F9FC"/><path d="M254 142V200" stroke="#8A94A3" stroke-width="1.6"/><path d="M249 142H259M249 200H259" stroke="#8A94A3" stroke-width="1.6" stroke-linecap="round"/>
-  <circle cx="254" cy="171" r="5" fill="#EF6414"/><path d="M214 171H248" stroke="#EF6414" stroke-width="1.6" stroke-dasharray="3 3"/>
-  <text x="261" y="145" class="wl">Rippe</text><text x="261" y="174" class="wl g">Mitte</text><text x="261" y="203" class="wl">Becken</text></g>
- <g class="w-tape"><path class="w-tape-f" pathLength="1" d="M86 170C86 184 214 184 214 170" fill="none" stroke="url(#wtape)" stroke-width="8" stroke-linecap="round"/>
-  <g class="w-ticks">${[...Array(13)].map((_,i)=>{const x=96+i*9;const y=170+14*Math.sin(Math.PI*(x-86)/128)*0.78;return `<path d="M${x} ${(y-3).toFixed(1)}v6" stroke="#fff" stroke-width="1.2" stroke-opacity=".8"/>`}).join("")}</g></g>
- <g class="w-read"><rect x="118" y="214" width="64" height="28" rx="14" fill="#18181B"/><text x="150" y="233" text-anchor="middle" class="wr">ablesen</text></g>
-</svg>`}
+ {t:"Hinstellen",d:"Aufrecht, Füße zusammen, Bauch frei. Montags morgens vor dem Frühstück."},
+ {t:"Unterste Rippe ertasten",d:"Mit den Fingern seitlich von oben nach unten, bis die letzte Rippe endet."},
+ {t:"Beckenkamm ertasten",d:"Auch an der Seite: die obere Kante des Hüftknochens."},
+ {t:"Genau die Mitte",d:"Dazwischen liegt dein Messpunkt, oft knapp über dem Nabel."},
+ {t:"Band waagerecht anlegen",d:"Einmal rundherum, hinten auf gleicher Höhe. Anliegend, nicht einschneidend."},
+ {t:"Ausatmen und ablesen",d:"Normal ausatmen, Bauch nicht einziehen, dann ablesen."}];
+const WM={MID:115,RIB:106,CR:124,OR:"#EF6414",L:41,SH:{l:[74,52],r:[126,52]},REST:{l:[62,134],r:[138,134]}};
+WM.TG=[WM.REST,{l:[84,WM.RIB],r:[116,WM.RIB]},{l:[84,WM.CR],r:[116,WM.CR]},WM.REST,{l:[94,WM.MID+5.88],r:[106,WM.MID+5.88]},{l:[94,WM.MID+5.88],r:[106,WM.MID+5.88]}];
+function wmIK(S,T,side){let dx=T[0]-S[0],dy=T[1]-S[1],d=Math.min(Math.hypot(dx,dy),2*WM.L-.01);const a=Math.acos(d/(2*WM.L)),an=Math.atan2(dy,dx)+(side==="l"?1:-1)*a;return [S[0]+WM.L*Math.cos(an),S[1]+WM.L*Math.sin(an)]}
+function waistSVG(){const {MID,RIB,CR,OR}=WM,wa=lastWaist(today()),val=wa?fmtN(wa.v)+" cm":"104,0 cm";
+ const pts=(c,cls)=>`<g class="${cls} wm-off"><circle cx="84" cy="${c}" r="3.6" fill="${OR}"/><circle cx="116" cy="${c}" r="3.6" fill="${OR}"/><circle class="wm-pu" cx="84" cy="${c}" r="3.6" fill="none" stroke="${OR}" stroke-width="1.4"/><circle class="wm-pu" cx="116" cy="${c}" r="3.6" fill="none" stroke="${OR}" stroke-width="1.4"/></g>`;
+ const ticks=[...Array(11)].map((_,i)=>{const x=74+i*5.2,y=MID+6*Math.sin(Math.acos((x-100)/30));return `<path d="M${x.toFixed(1)} ${(y-2.2).toFixed(1)}v4.4" stroke="#0C0C0E" stroke-width="1"/>`}).join("");
+ return `<svg viewBox="0 0 200 220" aria-hidden="true">
+  <path d="M62 213H138" stroke="#52525B" stroke-width="1.4" stroke-linecap="round"/>
+  <g class="wm-rib wm-dim"><path d="M56 ${RIB}H144" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="52" y="${RIB+3.2}" text-anchor="end" class="wm-lb">Rippe</text></g>
+  <g class="wm-cr wm-dim"><path d="M56 ${CR}H144" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="52" y="${CR+3.2}" text-anchor="end" class="wm-lb">Becken</text></g>
+  <path d="M100 44V140M74 52H126M90 140H110M90 140L88 212M110 140L112 212" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="100" cy="27" r="13" fill="#fff"/>
+  <path class="wm-back wm-off" d="M70 ${MID}A30 6 0 0 1 130 ${MID}" fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".3"/>
+  <path class="wm-tape wm-off" d="M70 ${MID}A30 6 0 0 0 130 ${MID}" pathLength="1" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>
+  <g class="wm-tk wm-off">${ticks}</g>
+  <g class="wm-mid wm-off"><path class="wm-midl" d="M70 ${MID}H130" stroke="${OR}" stroke-width="2" stroke-linecap="round"/><path d="M130 ${MID}H150" stroke="${OR}" stroke-width="2" stroke-linecap="round"/><path d="M150 ${RIB}V${CR}M146 ${RIB}H154M146 ${CR}H154" stroke="#A1A1AA" stroke-width="1.6" stroke-linecap="round"/><circle cx="150" cy="${MID}" r="4.5" fill="${OR}"/><text x="158" y="${MID+3.2}" class="wm-lb" style="fill:${OR}">Mitte</text></g>
+  <g stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline class="wm-al"/><polyline class="wm-ar"/></g>
+  ${pts(RIB,"wm-rp")}${pts(CR,"wm-cp")}
+  <g class="wm-read wm-off"><path d="M126 ${MID+5}L138 150" stroke="#fff" stroke-width="1.4"/><rect x="126" y="150" width="62" height="26" rx="13" fill="#fff"/><text x="157" y="167" text-anchor="middle" class="wm-rv">${esc(val)}</text></g>
+ </svg>`}
 let wsTimer=null;
-function sheetWaistHelp(dk){let i=0;clearInterval(wsTimer);
+function sheetWaistHelp(dk){clearInterval(wsTimer);
   openSheet(`<div class="sh-h"><h2>So misst du den Bauch</h2><p>Immer an derselben Stelle, dann sind die Werte vergleichbar.</p></div>
-   <div class="wstage s0" id="wstage">${waistSVG()}</div>
-   <div class="wdots" id="wdots">${WSTEPS.map((_,j)=>`<button data-ws="${j}" aria-label="Schritt ${j+1}"></button>`).join("")}</div>
-   <div class="wtext" id="wtext"></div>
+   <div class="wm-stage" id="wstage">${waistSVG()}</div>
+   <div class="wm-bar"><div class="wm-tr">${WSTEPS.map((_,j)=>`<button data-ws="${j}" aria-label="Schritt ${j+1}"><i></i></button>`).join("")}</div><b class="wm-dot"></b></div>
+   <div class="wm-txt" id="wtext"></div>
    <div class="wnav"><button class="wback" id="wprev" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="sh-go" id="wnext">Weiter</button></div>`,b=>{
-   const stage=b.querySelector("#wstage"),txt=b.querySelector("#wtext"),next=b.querySelector("#wnext");
-   const show=(j,auto)=>{i=Math.max(0,Math.min(WSTEPS.length-1,j));stage.className="wstage s"+i;
-     b.querySelectorAll("#wdots button").forEach((z,k)=>z.classList.toggle("on",k===i));
-     txt.innerHTML=`<div class="wk">Schritt ${i+1} von ${WSTEPS.length}</div><b>${WSTEPS[i].t}</b><p>${WSTEPS[i].d}</p>`;txt.classList.remove("in");void txt.offsetWidth;txt.classList.add("in");
-     next.textContent=i===WSTEPS.length-1?(dk?"Jetzt messen":"Verstanden"):"Weiter";if(!auto)clearInterval(wsTimer)};
-   show(0,true);wsTimer=setInterval(()=>{if(i>=WSTEPS.length-1){clearInterval(wsTimer);return}show(i+1,true)},3600);
-   b.querySelector("#wdots").onclick=e=>{const z=e.target.closest("[data-ws]");if(z)show(+z.dataset.ws)};
-   b.querySelector("#wprev").onclick=()=>show(i-1);
-   next.onclick=()=>{if(i<WSTEPS.length-1){show(i+1);return}clearInterval(wsTimer);if(dk)sheetWeigh(parseKey(dk));else closeSheet()}})}
+   const q=s=>b.querySelector(s),stage=q("#wstage"),al=q(".wm-al"),ar=q(".wm-ar"),dot=q(".wm-dot"),segs=[...b.querySelectorAll(".wm-tr i")],next=q("#wnext");
+   const red=matchMedia("(prefers-reduced-motion: reduce)").matches,DUR=3800;let i=0,t0=performance.now(),auto=true;const cur={l:WM.REST.l.slice(),r:WM.REST.r.slice()};
+   const tg=(s,on)=>{const e=q(s);e.classList.toggle("wm-off",!on)};
+   const set=j=>{i=Math.max(0,Math.min(WSTEPS.length-1,j));t0=performance.now();
+    q(".wm-rib").classList.toggle("wm-dim",!(i===1||i===3));q(".wm-cr").classList.toggle("wm-dim",!(i===2||i===3));
+    tg(".wm-rp",i===1);tg(".wm-cp",i===2);tg(".wm-mid",i>=3);tg(".wm-back",i>=4);tg(".wm-tk",i>=4);tg(".wm-tape",i>=4);tg(".wm-read",i===5);
+    q(".wm-tape").style.strokeDashoffset=i>=4?0:1;q(".wm-midl").style.opacity=i>=4?0:1;
+    segs.forEach((s,k)=>{s.className=k<i?"done":k===i?"on":""});
+    q("#wtext").innerHTML=`<small>Schritt ${i+1} von ${WSTEPS.length}</small><strong>${WSTEPS[i].t}</strong><p>${WSTEPS[i].d}</p>`;
+    next.textContent=i===WSTEPS.length-1?(dk?"Jetzt messen":"Verstanden"):"Weiter"};
+   const user=j=>{auto=false;set(j)};
+   q(".wm-tr").onclick=e=>{const z=e.target.closest("[data-ws]");if(z)user(+z.dataset.ws)};
+   q("#wprev").onclick=()=>user(i-1);
+   next.onclick=()=>{if(i<WSTEPS.length-1){user(i+1);return}if(dk)sheetWeigh(parseKey(dk));else closeSheet()};
+   set(0);
+   const frame=T=>{if(!stage.isConnected)return;const k=Math.min(1,(T-t0)/DUR),tt=WM.TG[i],f=red?1:.08;
+    ["l","r"].forEach(s=>{cur[s][0]+=(tt[s][0]-cur[s][0])*f;cur[s][1]+=(tt[s][1]-cur[s][1])*f});
+    const el=wmIK(WM.SH.l,cur.l,"l"),er=wmIK(WM.SH.r,cur.r,"r"),P=a=>a.map(n=>n.toFixed(1)).join(" ");
+    al.setAttribute("points",`${P(WM.SH.l)} ${P(el)} ${P(cur.l)}`);ar.setAttribute("points",`${P(WM.SH.r)} ${P(er)} ${P(cur.r)}`);
+    dot.style.left=((i+(auto?k:1))/WSTEPS.length*100).toFixed(2)+"%";
+    if(auto&&k>=1&&i<WSTEPS.length-1)set(i+1);
+    requestAnimationFrame(frame)};
+   requestAnimationFrame(frame)})}
 document.addEventListener("click",e=>{const h=e.target.closest("[data-waisthelp]");if(h){e.preventDefault();sheetWaistHelp(h.dataset.waisthelp||"")}});
 
 /* ---------- Kalender: Wochen wischen, Monatsübersicht mit Ringen ---------- */
