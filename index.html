@@ -1443,6 +1443,135 @@ html,body{overflow-x:clip;overscroll-behavior:none}
 .alc-ds div b{font-weight:700;color:#0C0C0E}
 .alc-ds div span{color:#8A8F98}
 @media (prefers-reduced-motion:reduce){.bc,.bc *,.bstack{transition-duration:.01s!important;animation:none!important}}
+/* v75: Karten auf "Tag", volle Breite, je Karte eine Aufgabe */
+.tc-list{display:flex;flex-direction:column;gap:12px;touch-action:pan-y}
+.tc{background:#F4F4F5;border-radius:28px;padding:18px;position:relative}
+#view.anim .tc{animation:cardin .5s cubic-bezier(.2,.7,.2,1) both}
+#view.calm .tc{animation:none}
+.tc-cat{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1rem;min-height:26px}
+.tc-cat>svg{width:20px;height:20px;flex:none}
+.tc-r{margin-left:auto;font-size:.8rem;color:#6A7684;font-weight:600;white-space:nowrap}
+.tc-chip{margin-left:auto;font-size:.78rem;font-weight:700;border-radius:12px;padding:4px 10px;background:#fff;color:#6A7684;white-space:nowrap}
+.tc-chip.ok{background:#E0F6F3;color:#0B8E82}.tc-chip.hi{background:#FDE8E8;color:#DC2626}
+.tc-big{font:800 2.8rem/1 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.04em;color:#0C0C0E;font-variant-numeric:tabular-nums;margin-top:12px;transform-origin:left center}
+.tc-big.tc-bigt{font-size:2.2rem;letter-spacing:-.035em}
+.tc-big small{font-size:.95rem;font-weight:700;letter-spacing:0;margin-left:3px}
+.tc-big2{display:flex;align-items:baseline;gap:6px;margin-top:12px}
+.tc-big2 b{font:800 2.8rem/1 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tc-big2 span{font:700 1rem/1 -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;color:#6A7684}
+.tc-big3{font:800 1.9rem/1.05 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.035em;color:#0C0C0E}
+.tc-big3.ok{color:#0B8E82;font-size:1.55rem}
+.tc.pop .tc-big,.tc.pop .tc-big2 b{animation:hpop .5s cubic-bezier(.3,1.6,.5,1)}
+.tc-sub{color:#6A7684;font-size:.92rem;line-height:1.35;margin-top:6px}
+.tc-sub b{color:#0C0C0E;font-weight:700}
+.tc-box{background:#fff;border-radius:20px;margin-top:14px}
+.tc-go{margin-top:12px;width:100%;height:52px;border:0;border-radius:26px;background:#0C0C0E;color:#fff;font:700 1rem -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.tc-go svg{width:17px;height:17px}
+.tc-go.sec{background:#fff!important;color:#0C0C0E}
+.tc-go:active{transform:scale(.97)}
+.tc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Gehen */
+.tc-wtop{display:flex;align-items:center;gap:18px;margin-top:12px}
+.tc-wtop .cring{flex:none}
+.tc-wtop .tc-big{margin-top:0}
+.tc-blocks{padding:2px 14px}
+.tc-bl{display:flex;align-items:center;gap:10px;height:48px;border-top:1px solid #ECECEF}
+.tc-bl:first-child{border-top:0}
+.tc-bl .t{font-weight:700;color:#6A7684;font-variant-numeric:tabular-nums;width:56px;font-size:.88rem;white-space:nowrap}
+.tc-bl .k{flex:1;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tc-bl .bar{flex:1.6;height:6px;border-radius:3px;background:#ECEEFF;overflow:hidden}
+.tc-bl .bar i{display:block;height:100%;background:#2F43F5;border-radius:3px}
+.tc-bl button{width:32px;height:32px;border-radius:16px;border:0;background:#F4F4F5;color:#6A7684;cursor:pointer;display:grid;place-items:center;flex:none}
+.tc-bl button svg{width:12px;height:12px}
+.tc-empty{color:#6A7684;font-size:.9rem;padding:14px 0;text-align:center}
+/* Gewicht */
+.tc-wmid{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.tc-avg{text-align:right;padding-bottom:2px}
+.tc-avg b{display:block;font:800 1.3rem -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.tc-avg span{font-size:.78rem;color:#6A7684;font-weight:600;line-height:1.3}
+.tc-fig{position:relative;height:118px;padding:0}
+.tc-fig svg{position:absolute;inset:0 0 22px;width:100%;height:calc(100% - 22px)}
+.tc-days{position:absolute;left:0;right:0;bottom:6px;display:grid;grid-template-columns:repeat(7,1fr);padding:0 2px}
+.tc-days span{text-align:center;font-size:.66rem;font-weight:600;color:#8A93A0}
+.tc-days span.on{color:#18181B;font-weight:800}
+.tc-foot{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:#6A7684;margin-top:10px}
+.tc-foot b{color:#0C0C0E;font-variant-numeric:tabular-nums}
+/* Protein */
+.tc-pbar{position:relative;display:flex;gap:3px;height:14px;margin-top:14px;background:#fff;border-radius:7px;overflow:hidden}
+.tc-pbar i{height:100%;transition:width .5s cubic-bezier(.3,1.2,.5,1)}
+.tc-pbar .goal{position:absolute;top:0;bottom:0;width:2px;background:#0C0C0E;border-radius:1px}
+.tc-meals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:14px}
+.tc-m{border:0;border-radius:18px;padding:12px 6px 12px 8px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;display:grid;grid-template-rows:16px 34px 30px;align-items:start;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.tc-m:active{transform:scale(.95)}
+.tc-m .l{font-size:.69rem;line-height:16px;font-weight:700;letter-spacing:-.01em;color:#6A7684;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-m .v{font:800 1.3rem/30px -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;align-self:end}
+.tc-m .v small{font-size:.72rem;font-weight:700;letter-spacing:0;margin-left:1px}
+.tc-m .s{font-size:.7rem;line-height:15px;color:#6A7684;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;hyphens:auto;-webkit-hyphens:auto}
+.tc-m.done{background:#FFEEE3}
+.tc-m.done .v{color:#EF6414}
+.tc-m.skip .v{color:#B4B4BC}
+.tc-m.open .v{display:flex;align-items:center;height:30px}
+.tc-m .pl{width:26px;height:26px;border-radius:13px;background:#FFEEE3;color:#EF6414;display:grid;place-items:center}
+.tc-m .pl svg{width:13px;height:13px;stroke-width:2.6}
+.tc-m.now{box-shadow:0 0 0 2px #EF6414}
+/* Kraft */
+.tc-exs{display:grid;gap:2px;padding:14px 4px 12px}
+.tc-ex{display:grid;grid-template-rows:46px 16px auto;justify-items:center;row-gap:6px}
+.tc-ex svg{width:46px;height:46px}
+.tc-ex .n{font-size:.72rem;line-height:16px;font-weight:600;color:#6A7684;white-space:nowrap}
+.tc-ex .d{font:700 .74rem/16px -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#6A7684;white-space:nowrap}
+.tc-ex .d.up{color:#0B8E82}
+.tc-ex.now .n{color:#0C0C0E;font-weight:700}
+.tc-nx{margin-top:10px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;grid-template-rows:16px 22px 18px;column-gap:12px;align-items:center}
+.tc-nx .k{font-size:.72rem;font-weight:600;color:#6A7684}
+.tc-nx .kr{text-align:right}
+.tc-nx b{font:700 1rem/22px -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-nx .t{text-align:right;font:800 1.1rem/22px -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;color:#0B8E82;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tc-nx .s{font-size:.82rem;color:#6A7684}
+/* Abend */
+.tc-etop{display:flex;align-items:center;gap:14px;margin-top:12px}
+.tc-ering{width:64px;height:64px;flex:none;position:relative}
+.tc-ering svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tc-ering circle{fill:none;stroke-width:7}
+.tc-ering .tr{stroke:#fff}
+.tc-ering .pg{stroke:#18181B;stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.3,1.2,.5,1)}
+.tc-ering.full .pg{stroke:#12C2B0}
+.tc-ering b{position:absolute;inset:0;display:grid;place-items:center;font:800 1rem -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.tc-dots{display:grid;gap:2px;padding:12px 4px 10px}
+.tc-dt{display:grid;grid-template-rows:36px 14px;justify-items:center;row-gap:6px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+.tc-dt i{width:36px;height:36px;border-radius:18px;display:grid;place-items:center;background:#F4F4F5;color:#A1A1AA;position:relative}
+.tc-dt i svg{width:18px;height:18px}
+.tc-dt.on i{background:var(--c);color:#fff}
+.tc-dt.sk i{color:#C4C4CA}
+.tc-dt.sk i::after{content:"";position:absolute;width:22px;height:2px;background:#C4C4CA;border-radius:1px;transform:rotate(-45deg)}
+.tc-dt.op i{box-shadow:inset 0 0 0 2px var(--c);background:#fff;color:var(--c)}
+.tc-dt span{font-size:.62rem;line-height:14px;font-weight:600;color:#6A7684;white-space:nowrap}
+.tc-dt.op span{color:#0C0C0E;font-weight:700}
+/* Alkohol */
+.tc-drs{padding:2px 14px}
+.tc-dr{display:grid;grid-template-columns:1fr auto;align-items:center;height:44px;border-top:1px solid #ECECEF}
+.tc-dr:first-child{border-top:0}
+.tc-dr b{font-size:.95rem}
+.tc-dr b small{font-size:.8rem;color:#6A7684;font-weight:600;margin-left:4px}
+.tc-dr span{font-size:.85rem;color:#6A7684;font-variant-numeric:tabular-nums}
+.tc-wk{margin-top:10px;padding:12px 10px 10px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.tc-wd{display:grid;grid-template-rows:28px 14px;justify-items:center;row-gap:6px}
+.tc-wd i{width:28px;height:28px;border-radius:14px;background:#F4F4F5;display:grid;place-items:center}
+.tc-wd i svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tc-wd.dk i{background:#71717A}
+.tc-wd.dk.hi i{background:#DC2626}
+.tc-wd.no i{background:#E0F6F3}
+.tc-wd.no i::after{content:"";width:8px;height:8px;border-radius:4px;background:#0B8E82}
+.tc-wd.fu i{background:none;box-shadow:inset 0 0 0 1.5px #E4E4E7}
+.tc-wd.td i{outline:2px solid #0C0C0E;outline-offset:2px}
+.tc-wd span{font-size:.68rem;line-height:14px;font-weight:600;color:#6A7684}
+.tc-wd.td span{color:#0C0C0E;font-weight:800}
+/* Drinks-Blatt: Kein Alkohol */
+.dk-no{margin-top:12px;width:100%;height:48px;border:0;border-radius:24px;background:#F4F4F5;color:#0C0C0E;font:700 .95rem -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;cursor:pointer}
+.dk-no[aria-pressed="true"]{background:#E0F6F3;color:#0B8E82}
+/* Kompakter Kopf beim Scrollen: die Kopffarbe endet sauber statt weich über dem Inhalt */
+#phbar{position:fixed;left:0;right:0;top:0;z-index:9;height:calc(env(safe-area-inset-top,0px) + 44px);padding-top:env(safe-area-inset-top,0px);background:var(--hc);color:#fff;display:flex;align-items:center;justify-content:center;font:700 17px -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;letter-spacing:-.01em;transform:translateY(-100%);transition:transform .25s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+#phbar.on{transform:none}
 </style>
 </head>
 <body>
@@ -1478,6 +1607,7 @@ html,body{overflow-x:clip;overscroll-behavior:none}
 <div class="dtoast dglass" id="dtoast" aria-live="polite"></div>
 <div class="sheet" id="sheet" hidden><div class="sh-bg"></div><div class="sh-panel" role="dialog" aria-modal="true"><div class="sh-grip" aria-hidden="true"></div><div class="sh-body"></div></div></div>
 <div class="train" id="train" hidden role="dialog" aria-modal="true" aria-label="Training"></div>
+<div id="phbar" aria-hidden="true"></div>
 <div class="review" id="review" hidden role="dialog" aria-modal="true" aria-label="Wochenrückblick"></div>
 <div class="celeb" id="celeb" hidden role="dialog" aria-modal="true"></div>
 <div class="demobar" id="demobar" hidden></div>
@@ -1655,7 +1785,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "74";
+const APP_V = "75";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){return `<header class="ph-hd"><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -1826,7 +1956,7 @@ function weightOn(d){const x=S.days[key(d)];return x&&typeof x.w==="number"?x.w:
 function avg7(d){let s=0,n=0;for(let i=0;i<7;i++){const w=weightOn(add(d,-i));if(w!=null){s+=w;n++}}return n?{v:s/n,n}:null}
 function firstWaist(){const ks=Object.keys(S.days).filter(k=>typeof S.days[k].waist==="number").sort();return ks.length?{d:parseKey(ks[0]),v:S.days[ks[0]].waist}:null}
 function lastWaist(upto){const ks=Object.keys(S.days).filter(k=>typeof S.days[k].waist==="number"&&parseKey(k)<=upto).sort();const k=ks[ks.length-1];return k?{d:parseKey(k),v:S.days[k].waist}:null}
-function kmOf(x){return x?(x.am||0)+(x.pm||0)+(x.extra||0):0}
+function kmOf(x){return x?Math.round(((x.am||0)+(x.pm||0)+(x.extra||0)+(x.wb||[]).reduce((a,b)=>a+((b&&b.km)||0),0))*10)/10:0}
 function mealSum(x){
   let kcal=0,p=0;const m=(x&&x.meals)||{},fd=(x&&x.food)||[];
   MEALS.forEach(M=>{if(m[M.k]&&!fd.some(f=>f.m===M.k&&M.k!=="sn")){kcal+=M.kcal;p+=M.p}});
@@ -1869,6 +1999,7 @@ function renderNow(){
   v.innerHTML = ({uebersicht:vUebersicht,verlauf:vVerlauf,heute:vTag,kraft:vKraft,essen:vEssen,plan:vPlan,ich:vIch}[view]||vUebersicht)(I);
   document.querySelector(".datenav").hidden = view!=="kraft";
   {const root=v.firstElementChild,h=root&&root.querySelector(":scope>.ph-hd");if(h&&!root.querySelector(":scope>.ph-sheet")){const sh=document.createElement("div");sh.className="ph-sheet";while(h.nextSibling)sh.appendChild(h.nextSibling);root.appendChild(sh)}}
+  phbarSync();
   if(view==="uebersicht")ovAfter();
   if(view==="kraft")kxAfter();
   gsInit();
@@ -2717,9 +2848,9 @@ function dockSync(){DOCK.sync()}
    ===================================================================== */
 const hourNow=()=>DEMO&&DEMO_H!=null?DEMO_H:new Date().getHours();
 const isMon=d=>d.getDay()===1;
-function blockKm(){const c={};for(let i=1;i<=21;i++){const x=S.days[key(add(today(),-i))];if(!x)continue;["am","pm"].forEach(f=>{if(x[f]>0){c[x[f]]=(c[x[f]]||0)+1}})}
+function blockKm(){const c={};for(let i=1;i<=21;i++){const x=S.days[key(add(today(),-i))];if(!x)continue;["am","pm"].forEach(f=>{if(x[f]>0){c[x[f]]=(c[x[f]]||0)+1}});(x.wb||[]).forEach(b=>{if(b&&b.km>0)c[b.km]=(c[b.km]||0)+1})}
   let best=5,n=0;Object.keys(c).forEach(v=>{if(c[v]>n){n=c[v];best=+v}});return best}
-function addKm(v,dd,f){const k=key(dd||today());setDay(k,d=>{if(f){d[f]=Math.round(((d[f]||0)+v)*10)/10}else if(!d.am)d.am=v;else d.pm=Math.round(((d.pm||0)+v)*10)/10})}
+function addKm(v,dd,f){const t=dd||today(),k=key(t),tm=diff(t,today())===0?nowHM():"";setDay(k,d=>{d.wb=(d.wb||[]).concat([{t:tm,km:Math.round(v*10)/10}])})}
 function eatPlanned(){setDay(key(today()),d=>{d.meals=Object.assign({},d.meals||{},{fr:true,mi:true,sn:true})})}
 
 /* ---------- Serie ---------- */
@@ -2925,9 +3056,11 @@ function sheetDrinks(dd,pick){let t=dd||today();
    b.innerHTML=`<div class="sh-h"><h2>Drinks</h2><p>${pick?"":WDL[t.getDay()]+", "+fmtD(t)}</p></div>
     ${pick?`<div class="dk-days"><button data-dday="0" aria-pressed="${diff(t,today())===0}">Heute</button><button data-dday="-1" aria-pressed="${diff(t,y)===0}">Gestern</button></div>`:""}
     <div class="dk-list">${Object.entries(DRINKS).map(([z,D])=>`<div class="dk-ct"><div><b>${D.t}</b><small>${D.u} · ${D.kcal} kcal</small></div><div class="dk-st"><button data-dz="${z}" data-dd="-1" aria-label="${D.t} weniger">−</button><span>${dr[z]||0}</span><button class="p" data-dz="${z}" data-dd="1" aria-label="${D.t} mehr">+</button></div></div>`).join("")}</div>
-    <div class="dk-tot"><span>${diff(t,today())===0?"Heute":diff(t,y)===0?"Gestern":fmtD(t)}</span><b>${fmtN(alc,0)} kcal aus Alkohol</b></div>`;
+    <div class="dk-tot"><span>${diff(t,today())===0?"Heute":diff(t,y)===0?"Gestern":fmtD(t)}</span><b>${fmtN(alc,0)} kcal aus Alkohol</b></div>
+    <button class="dk-no" data-dno aria-pressed="${!!x.drinks&&!alc}">Kein Alkohol</button>`;
    b.onclick=e=>{const bt=e.target.closest("button");if(!bt)return;
     if(bt.dataset.dday){t=add(today(),+bt.dataset.dday);draw(b);return}
+    if(bt.dataset.dno!=null){const snap=daySnap(k);setDay(k,d=>{d.drinks={}});closeSheet();undoHint("Kein Alkohol",diff(t,today())===0?"heute":"an diesem Tag",k,snap);return}
     if(bt.dataset.dz){const z=bt.dataset.dz,dv=+bt.dataset.dd;if(dv<0&&!((S.days[k]||{}).drinks||{})[z])return;setDay(k,d=>{d.drinks=Object.assign({},d.drinks||{});d.drinks[z]=Math.max(0,(d.drinks[z]||0)+dv)});draw(b)}}};
   openSheet(`<div id="dkbody"></div>`,b=>draw(b.querySelector("#dkbody")))}
 
@@ -3195,7 +3328,7 @@ const hIsT=d=>diff(d,today())===0;
 function hStations(d){const I=info(d),x=S.days[key(d)]||{},m=x.meals||{},g=I.kmGoal||10,km=kmOf(x),mon=isMon(d),kd=x.kraft||{},bk=blockKm();
   const L=[
    {id:"w",h:7,tm:"07:00",t:mon?"Wiegen und messen":"Wiegen",tx:mon?"Gewicht und Bauch, vor dem Frühstück.":"Erst wiegen, dann frühstücken.",c:"wt",ic:ICON.scale,done:typeof x.w==="number"&&(!mon||typeof x.waist==="number"),l:"Wiegen",sheet:1},
-   {id:"am",h:8,tm:"08:00",t:"Gehen am Morgen",tx:I.power?"Power-Walking, zügiges Tempo.":"Ein Block draußen bei Tageslicht.",c:"walk",ic:ICON.walk,done:(x.am||0)>=g/2-0.01||km>=g,l:`+${fmtN(bk,bk%1?1:0)} km`},
+   {id:"am",h:8,tm:"08:00",t:"Gehen am Morgen",tx:I.power?"Power-Walking, zügiges Tempo.":"Ein Block draußen bei Tageslicht.",c:"walk",ic:ICON.walk,done:km>=g/2-0.01,l:`+${fmtN(bk,bk%1?1:0)} km`},
    {id:"fr",h:8.75,tm:"08:45",t:"Frühstück",tx:"Shake mit Milch, 50 g Protein.",c:"prot",ic:HI.shake,done:mealDone(x,"fr"),l:"Getrunken"},
    {id:"mi",h:12.5,tm:"12:30",t:"Mittagessen",tx:"Brot, Frischkäse, Aufschnitt, Rohkost.",c:"prot",ic:ICON.food,done:mealDone(x,"mi"),l:"Gegessen"},
    {id:"pm",h:14,tm:"14:00",t:"Gehen am Nachmittag",tx:"Ein Block am Schreibtisch.",c:"walk",ic:ICON.walk,done:km>=g,l:`+${fmtN(bk,bk%1?1:0)} km`},
@@ -3221,6 +3354,100 @@ function hSpark(d){const v=[];for(let i=13;i>=0;i--)v.push(weightOn(add(d,-i)));
   return `<div class="hspark"><svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${HCOL.wt}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>`}
 function hRing(p,size){const sw=size*.15,r=(size-sw)/2;return ringEl("hring",size,+sw.toFixed(2),"walk:"+r.toFixed(2)+":"+Math.max(0,p).toFixed(4),"F","",.14)}
 let hintDay=null;
+/* v75: Karten auf "Tag" (Gehen, Gewicht, Protein, Kraft, Abend, Alkohol), jede Erfassung über dasselbe Blatt wie das Plus-Menü */
+function walkBlocks(x){if(!x)return [];const L=[];if(x.am>0)L.push({t:"Morgens",km:x.am,lg:"am"});if(x.pm>0)L.push({t:"Nachm.",km:x.pm,lg:"pm"});if(x.extra>0)L.push({t:"Extra",km:x.extra,lg:"extra"});
+  (x.wb||[]).forEach((b,i)=>{if(b&&b.km>0)L.push({t:b.t||"",km:b.km,i})});return L}
+const nowHM=()=>{const n=new Date();return String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0")};
+const TC_PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const TC_X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const TC_SHORT={squat:"Squat",push:"Liegest.",pushf:"Liegest.",row:"Rudern",rdl:"Kreuzh.",plank:"Plank",lunge:"Ausfall",press:"Drücken",fpress:"Floor P.",bentrow:"Rudern",split:"Split",curl:"Arme"};
+function tcHead(ic,t,r,col){return `<div class="tc-cat" style="color:${col}">${ic}<span>${t}</span>${r||""}</div>`}
+function tcWalk(d,P){const x=S.days[key(d)]||{},I=info(d),g=I.kmGoal||10,km=kmOf(x),B=walkBlocks(x);
+  return `<div class="tc ${P==="walk"?"pop":""}" style="--c:${HCOL.walk}">${tcHead(ICON.walk,"Gehen",`<span class="tc-r">Ziel ${hIsT(d)?"heute ":""}${fmtN(g,g%1?1:0)} km</span>`,HCOL.walk)}
+   <div class="tc-wtop">${hRing(km/g,96)}<div><div class="tc-big" style="color:${HCOL.walk}">${cnum(km,km%1?1:0)}<small>km</small></div><div class="tc-sub">${km>=g?"<b>Ring zu.</b> Alles darüber zählt extra.":`noch <b>${fmtN(g-km,(g-km)%1?1:0)} km</b>`}</div></div></div>
+   <div class="tc-box tc-blocks">${B.length?B.map(b=>`<div class="tc-bl"><span class="t">${esc(b.t||"·")}</span><span class="k">${fmtN(b.km,1)} km</span><span class="bar"><i style="width:${Math.min(100,b.km/g*100).toFixed(1)}%"></i></span><button data-hwdel="${b.lg||b.i}" aria-label="Block löschen">${TC_X}</button></div>`).join(""):`<div class="tc-empty">Noch kein Block ${hIsT(d)?"heute":"an diesem Tag"}</div>`}</div>
+   <button class="tc-go" style="background:${HCOL.walk}" data-hd="walk" data-from="tile">${TC_PLUS}Gehen eintragen</button></div>`}
+function tcWeightChart(d){const W=300,H=110,pl=16,pr=16,pt=12,pb=24,ds=[...Array(7)].map((_,i)=>add(d,i-6)),vals=ds.map(weightOn),av=ds.map(z=>{const a=avg7(z);return a?a.v:null}),
+  hi=ds.map(z=>sollAt(z,RATE_SLOW)),lo=ds.map(z=>sollAt(z,RATE_FAST)),all0=[...vals,...av].filter(v=>v!=null),all=all0.length?all0:[...hi,...lo],c0=(Math.min(...all)+Math.max(...all))/2,sp=Math.max(1.4,Math.max(...all)-Math.min(...all)+.6),mn=c0-sp/2,mx=c0+sp/2,
+  X=i=>pl+i*(W-pl-pr)/6,Y=v=>pt+(mx-v)/(mx-mn||1)*(H-pt-pb);
+  const band=`M${X(0)},${Y(hi[0])}`+hi.map((v,i)=>`L${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("")+lo.slice().reverse().map((v,j)=>`L${X(6-j).toFixed(1)},${Y(v).toFixed(1)}`).join("")+"Z";
+  const line=av.map((v,i)=>v==null?"":`${i&&av[i-1]!=null?"L":"M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+  const last=[...av].reverse().find(v=>v!=null);
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Gewicht der letzten 7 Tage" style="overflow:hidden"><path d="${band}" fill="#E0F6F3"/>${line?`<path d="${line}" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`:""}
+   ${vals.map((v,i)=>v==null?(i===6&&hIsT(d)?`<circle cx="${X(i)}" cy="${Y(last!=null?last:(mn+mx)/2).toFixed(1)}" r="4" fill="#fff" stroke="#D4D4D8" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`:""):`<circle cx="${X(i)}" cy="${Y(v).toFixed(1)}" r="${i===6?5:3.5}" fill="${i===6?"#18181B":"#fff"}" stroke="#18181B" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`).join("")}</svg>
+   <div class="tc-days">${ds.map((z,i)=>`<span class="${i===6?"on":""}">${i===6?(hIsT(d)?"Heute":WD[z.getDay()]):WD[z.getDay()]}</span>`).join("")}</div>`}
+function tcWeight(d,P){const x=S.days[key(d)]||{},w=typeof x.w==="number"?x.w:null,pw=lastWeightBefore(d),a=avg7(d),pa=avg7(add(d,-7)),sHi=sollAt(d,RATE_SLOW),sLo=sollAt(d,RATE_FAST),mon=isMon(d);
+  const st=!a?null:a.v<=sHi+0.2?"ok":"hi",dw=w!=null?Math.round((w-pw)*10)/10:null,da=a&&pa?Math.round((a.v-pa.v)*10)/10:null;
+  const sg=v=>v===0?"±0":(v<0?"−":"+")+fmtN(Math.abs(v));
+  return `<div class="tc ${P==="w"?"pop":""}" style="--c:${HCOL.wt}">${tcHead(ICON.scale,"Gewicht",st?`<span class="tc-chip ${st}">${st==="ok"?"im Korridor":"darüber"}</span>`:`<span class="tc-chip">noch kein Schnitt</span>`,HCOL.wt)}
+   <div class="tc-wmid"><div>${w==null?`<div class="tc-big" style="color:#A1A1AA">–<small>kg</small></div><div class="tc-sub">${hIsT(d)?"heute noch nicht gewogen":"nicht gewogen"}</div>`:`<div class="tc-big">${cnum(w,1)}<small>kg</small></div><div class="tc-sub"><b>${sg(dw)}</b> zu zuletzt${typeof x.waist==="number"?` · Bauch ${fmtN(x.waist)} cm`:""}</div>`}</div>
+    ${a?`<div class="tc-avg"><b>${fmtN(a.v)} kg</b><span>Schnitt${da!=null?`<br>${sg(da)} zur Vorwoche`:""}</span></div>`:""}</div>
+   <div class="tc-box tc-fig">${tcWeightChart(d)}</div>
+   <div class="tc-foot"><span>Korridor <b>${fmtN(sLo)} bis ${fmtN(sHi)}</b></span><span>Ziel ${fmtN(goalW(),goalW()%1?1:0)} kg</span></div>
+   ${w==null&&!(d>today())?`<button class="tc-go" style="background:${HCOL.wt}" data-hd="w" data-from="tile">${mon?"Wiegen und messen":"Wiegen"}</button>`:""}</div>`}
+const TC_MEALS=[["fr","Frühstück"],["mi","Mittag"],["sn","Snack"],["ab","Abend"]],TC_SH=["#EF6414","#F2834A","#F5A170","#F8BE97"];
+function tcMeal(x,m){const fd=((x.food)||[]).filter(f=>f.m===m),ml=(x.meals)||{};
+  if(mealSkipped(x,m))return {st:"skip",p:0,s:"ausgelassen"};
+  let p=mealP(x,m),names=fd.filter(f=>f.t!=="Ausgelassen").map(f=>f.t);
+  if(m==="sn"&&ml.jo){p+=mealP(x,"jo");names.push("Protein-Joker")}
+  if(m==="ab"&&!fd.length&&x.dinnerP){p=DINNER_P[x.dinnerP].p;names=[{low:"Wenig Protein",mid:"Normal",high:"Viel Protein"}[x.dinnerP]]}
+  if(!names.length&&ml[m]&&FOODV[m]&&FOODV[m].std)names=[FOODV[m].std[0]];
+  if(!mealDone(x,m)&&!(m==="sn"&&ml.jo))return {st:"open",p:0,s:""};
+  const s=names.length>1&&names.every(n=>n===names[0])?`${names.length}× ${names[0]}`:names.join(", ");return {st:"done",p,s:s||"eingetragen"}}
+function tcProt(d,P){const x=S.days[key(d)]||{},G=protG(),ms=mealSum(x),R=TC_MEALS.map(([m])=>tcMeal(x,m)),tot=ms.p,sc=Math.max(G,tot),now=hIsT(d)?foodDefault(d):null;
+  return `<div class="tc ${["fr","mi","sn","ab","jo","food"].includes(P)?"pop":""}" style="--c:${HCOL.prot}">${tcHead(HI.shake,"Protein",`<span class="tc-r">Ziel ${G} g</span>`,"#EF6414")}
+   <div class="tc-big" style="color:#EF6414">${cnum(tot,0)}<small>g</small></div><div class="tc-sub">${tot>=G?"<b>Ziel erreicht.</b>":`noch <b>${fmtN(G-tot,0)} g</b>`}</div>
+   <div class="tc-pbar">${R.map((r,j)=>r.p>0?`<i style="width:${(r.p/sc*100).toFixed(1)}%;background:${TC_SH[j]}"></i>`:"").join("")}<span class="goal" style="left:calc(${(G/sc*100).toFixed(1)}% - 1px)"></span></div>
+   <div class="tc-meals">${TC_MEALS.map(([m,l],j)=>{const r=R[j];return `<button class="tc-m ${r.st} ${now===m&&r.st==="open"?"now":""}" data-hd="m-${m}" data-from="tile"><span class="l">${l}</span>${r.st==="open"?`<span class="v"><span class="pl">${TC_PLUS}</span></span><span class="s">eintragen</span>`:`<span class="v">${fmtN(r.p,0)}<small>g</small></span><span class="s">${esc(r.s)}</span>`}</button>`}).join("")}</div></div>`}
+function tcRing(n,N,now){const r=19,C=2*Math.PI*r,seg=C/N,g=N>3?7:9;let o=`<svg viewBox="0 0 46 46"><g transform="rotate(-90 23 23)">`;
+  for(let j=0;j<N;j++)o+=`<circle cx="23" cy="23" r="${r}" fill="none" stroke="${j<n?"#0B8E82":now?"#BFE6E0":"#E3F1EF"}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(seg-g).toFixed(2)} ${(C-seg+g).toFixed(2)}" stroke-dashoffset="${(-j*seg-g/2).toFixed(2)}"/>`;
+  return o+`</g>${n>=N?`<path d="M18.2 23.3l3.2 3.1 6.4-6.6" fill="none" stroke="#0B8E82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`:""}</svg>`}
+function tcKraft(d,P){const kr=kraftOf(d),isT=hIsT(d),fut=d>today(),col=HCOL.kraft;
+  if(!kr.day)return `<div class="tc ${P==="k"?"pop":""}" style="--c:${col}">${tcHead(ICON.lift,"Kraft",`<span class="tc-r">${isT?"heute frei":"frei"}</span>`,col)}
+   <div class="tc-big" style="color:#0C0C0E">Frei</div><div class="tc-sub">Erholung zählt mit. Nächste Einheit <b>${esc(nextUnitText())}</b></div>
+   ${fut?"":`<button class="tc-go sec" data-hd="kfree" data-from="tile">${isT?"Trotzdem trainieren":"Einheit nachtragen"}</button>`}</div>`;
+  const u=kr.u,I=info(d),kd=kr.k||{},s=kd.sets||{},E=UNITS[u],R=kxResult(kd,u,d),fin=!!kd.done;
+  const F=E.map((e,i)=>{const N=setsFor(e,I),v=(s[u+i]||[]).slice(0,N).filter(z=>z!==""&&z!=null).length;return {N,v}});
+  const ni=F.findIndex(f=>f.v<f.N),started=F.some(f=>f.v>0),done=F.filter(f=>f.v>=f.N).length,min=kd.t0&&kd.t1?Math.max(1,Math.round((kd.t1-kd.t0)/60000)):null;
+  const n=E.length,dur=u==="G"?25:35;
+  const sub=fin?`<b>${R.first?"Erste Einheit.":R.up+" gesteigert."}</b> Einheit geschafft.`:started?`Noch <b>${n-done} ${n-done===1?"Übung":"Übungen"}</b>, etwa ${Math.max(5,Math.round((n-done)/n*dur))} Minuten.`:"Technik vor Gewicht.";
+  const RS={up:e=>`+${e.dl}${e.sec?" s":""}`,eq:()=>"gleich",down:()=>"weniger",new:()=>"neu",skip:()=>"ausgel."};
+  const nx=!fin&&ni>=0?(()=>{const e=E[ni],r=R.ex[ni];return `<div class="tc-box tc-nx"><span class="k">${started?"Weiter mit":"Zuerst"}</span><span class="k kr">${r.pb!=null?"Letztes Mal":"Ziel"}</span><b>${esc(KX_SHORT[e.t]||e.t)}</b><span class="t">${r.pb!=null?fmtN(r.pb,0)+(e.sec?" s":" Wdh."):esc(e.r)}</span><span class="s">Satz ${F[ni].v+1} von ${F[ni].N}</span><span></span></div>`})():"";
+  const btn=fin?`<button class="tc-go sec" data-hd="kres" data-from="tile">Ergebnis ansehen</button>`:fut?"":isT?`<button class="tc-go" style="background:${col}" data-hd="k" data-from="tile">${HI.play}${started?"Training fortsetzen":"Training starten"}</button>`:`<button class="tc-go sec" data-hd="k" data-from="tile">Sätze eintragen</button>`;
+  return `<div class="tc ${P==="k"?"pop":""}" style="--c:${col}">${tcHead(ICON.lift,"Kraft",`<span class="tc-r">${esc(unitName(u))} · ${fin&&min?min+" Min.":"ca. "+dur+" Min."}</span>`,col)}
+   <div class="tc-big2" style="color:${col}"><b>${done}/${n}</b><span>Übungen</span></div><div class="tc-sub">${sub}</div>
+   <div class="tc-box tc-exs" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${E.map((e,i)=>{const nw=!fin&&started&&i===ni;return `<div class="tc-ex ${nw?"now":""}">${tcRing(F[i].v,F[i].N,nw)}<span class="n">${TC_SHORT[e.k]||esc((KX_SHORT[e.t]||e.t).slice(0,7))}</span>${fin?`<span class="d ${R.ex[i].st==="up"?"up":""}">${RS[R.ex[i].st](R.ex[i])}</span>`:""}</div>`}).join("")}</div>
+   ${nx}${btn}</div>`}
+const TC_EVE={w:[ICON.scale,"Gewicht",HCOL.wt],wa:[ICON.tape,"Bauch",HCOL.wt],g:[ICON.walk,"Gehen",HCOL.walk],fr:[ICON.food,"Früh","#EF6414"],mi:[ICON.food,"Mittag","#EF6414"],ab:[ICON.food,"Abends","#EF6414"],k:[ICON.lift,"Kraft",HCOL.kraft],dr:[ICON.glass,"Drinks","#71717A"]};
+function tcEve(d,P){const x=S.days[key(d)]||{},isT=hIsT(d),fut=d>today(),L=eveItems(d).map(i=>({id:i.id,done:!!i.done,sk:!!i.done&&!!i.no}));
+  L.push({id:"dr",done:!!x.drinks,sk:false});
+  const n=L.length,dn=L.filter(i=>i.done).length,op=n-dn,cl=!!x.evening,eve=!isT||hourNow()>=18,C=2*Math.PI*26,sk=L.filter(i=>i.sk);
+  const mood=x.mood?(MOODS.find(z=>z[0]===x.mood)||["",""])[1]:"";
+  const big=cl?`<div class="tc-big3 ok">Tag abgeschlossen</div><div class="tc-sub">${mood?`Tag: <b>${esc(mood)}</b>`:"Alles eingetragen"}${sk.length?` · ${sk.map(i=>TC_EVE[i.id][1]).join(", ")} ausgelassen`:""}${op?` · ${op} offen geblieben`:""}</div>`
+   :`<div class="tc-big3">${op} offen</div><div class="tc-sub">${fut?"Dieser Tag kommt noch":eve?(op?"dann ist der Tag abgeschlossen":"nur noch abschließen"):"Abendcheck ab 18 Uhr"}</div>`;
+  return `<div class="tc ${P==="eve"?"pop":""}" style="--c:${HCOL.eve}">${tcHead(HI.moon,"Abend",`<span class="tc-r">${cl?"abgeschlossen":!isT?"":eve?"jetzt dran":"tagsüber"}</span>`,HCOL.eve)}
+   <div class="tc-etop"><div class="tc-ering ${cl?"full":""}"><svg viewBox="0 0 64 64"><circle class="tr" cx="32" cy="32" r="26"/><circle class="pg" cx="32" cy="32" r="26" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-dn/n)).toFixed(1)}"/></svg><b>${dn}/${n}</b></div><div>${big}</div></div>
+   <div class="tc-box tc-dots" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${L.map(i=>{const D=TC_EVE[i.id]||[ICON.food,i.id,"#71717A"],c=i.sk?"sk":i.done?"on":"op";return `<button class="tc-dt ${c}" style="--c:${D[2]}" data-hd="${i.done||fut?"eve":"ev-"+i.id}" data-from="tile" aria-label="${D[1]}"><i>${D[0]}</i><span>${D[1]}</span></button>`}).join("")}</div>
+   ${fut?"":cl?`<button class="tc-go sec" data-hd="eve" data-from="tile">Abendcheck ansehen</button>`:eve?`<button class="tc-go" style="background:${HCOL.eve}" data-hd="eve" data-from="tile">Abendcheck starten</button>`:""}</div>`}
+function tcAlc(d,P){const x=S.days[key(d)]||{},I=info(d),isT=hIsT(d),fut=d>today(),ans=!!x.drinks,dr=x.drinks||{},dk=Object.keys(DRINKS).filter(z=>dr[z]>0),has=dk.length>0;
+  let ds;if(I.week)ds=weekDays(I.week);else{const o=(d.getDay()+6)%7;ds=[...Array(7)].map((_,i)=>add(d,i-o))}
+  const st=ds.map(z=>{const y=S.days[key(z)]||{},yd=y.drinks;if(z>today())return "fu";if(yd&&Object.values(yd).some(v=>v>0))return "dk";if(yd)return "no";return "fu"});
+  const nights=st.filter(s=>s==="dk").length,over=nights>2,kc=dk.reduce((a,z)=>a+dr[z]*DRINKS[z].kcal,0);
+  const GS='<svg viewBox="0 0 24 24"><path d="M7 3.5h10l-1 8a4 4 0 0 1-8 0z"/><path d="M12 15.5v5M8.5 20.5h7"/></svg>';
+  const wk=ds.map((z,i)=>{const s=st[i],me=diff(z,d)===0;return `<div class="tc-wd ${s} ${s==="dk"&&over&&me?"hi":""} ${me?"td":""}"><i>${s==="dk"?GS:""}</i><span>${me&&isT?"Heute":WD[z.getDay()]}</span></div>`}).join("");
+  return `<div class="tc ${P==="drinks"?"pop":""}" style="--c:${HCOL.alc}">${tcHead(ICON.glass,"Alkohol",`<span class="tc-chip ${over?"hi":""}">Woche ${nights} von 2 Abenden</span>`,"#71717A")}
+   ${!ans?`<div class="tc-big tc-bigt" style="color:#A1A1AA">${fut?"Später":"Noch offen"}</div><div class="tc-sub">${fut?"Dieser Tag kommt noch":isT?"Heute Abend etwas getrunken?":"Nichts eingetragen"}</div>`
+    :has?`<div class="tc-big">${cnum(kc,0)}<small>kcal</small></div><div class="tc-sub">${over?`<b>${nights}. Abend diese Woche.</b> Der Rest der Woche bleibt ohne.`:"Zählt in deine Tageskalorien."}</div>
+      <div class="tc-box tc-drs">${dk.map(z=>`<div class="tc-dr"><b>${dr[z]} × ${DRINKS[z].t}<small>${DRINKS[z].u}</small></b><span>${fmtN(dr[z]*DRINKS[z].kcal,0)} kcal</span></div>`).join("")}</div>`
+    :`<div class="tc-big tc-bigt" style="color:#0B8E82">Kein Alkohol</div><div class="tc-sub">${nights>=2?"Die zwei Abende dieser Woche sind schon erreicht.":`Noch ${2-nights} ${2-nights===1?"Abend":"Abende"} frei diese Woche.`}</div>`}
+   <div class="tc-box tc-wk">${wk}</div>
+   ${fut?"":!ans?`<div class="tc-btns"><button class="tc-go sec" data-hd="nodrink" data-from="tile">Kein Alkohol</button><button class="tc-go" style="background:#0C0C0E" data-hd="drinks" data-from="tile">Drinks eintragen</button></div>`:`<button class="tc-go sec" data-hd="drinks" data-from="tile">Ändern</button>`}</div>`}
+function setNoDrink(d){const k=key(d),snap=daySnap(k);setDay(k,z=>{z.drinks={}});hPop="drinks";undoHint("Kein Alkohol","gespeichert",k,snap)}
+function delWalkBlock(d,id){const k=key(d),snap=daySnap(k),x=S.days[k]||{};let v=0;
+  setDay(k,z=>{if(id==="am"||id==="pm"||id==="extra"){v=z[id]||0;delete z[id]}else{const i=+id;z.wb=(z.wb||[]).slice();v=(z.wb[i]||{}).km||0;z.wb.splice(i,1)}});
+  hPop="walk";undoHint(`${fmtN(v,1)} km gelöscht`,`${hIsT(d)?"heute":"an diesem Tag"} ${fmtN(kmOf(S.days[k]),1)} km`,k,snap)}
+function phbarSync(){const bar=document.getElementById("phbar");if(!bar)return;const h=document.querySelector("#view .ph-hd"),t=h&&h.querySelector(".ph-t");bar.textContent=t?t.textContent:"";const on=!!h&&h.getBoundingClientRect().bottom<parseFloat(getComputedStyle(bar).paddingTop||0)+44;bar.classList.toggle("on",on)}
+window.addEventListener("scroll",()=>{phbarSync()},{passive:true});
 function vTag(I){const d=sel,k=key(d),x=S.days[k]||{},t=today(),isT=hIsT(d),fut=d>t,m=x.meals||{},ms=mealSum(x),g=I.kmGoal||10,km=kmOf(x),P=hPop;hPop=null;
   const L=hStations(d),dn=L.filter(s=>s.done).length,cd=diff(PLAN_START,d);
   const title=isT?"Tag":diff(d,t)===-1?"Gestern":WDL[d.getDay()];
@@ -3231,26 +3458,14 @@ function vTag(I){const d=sel,k=key(d),x=S.days[k]||{},t=today(),isT=hIsT(d),fut=
   if(fut)stack=`<div class="fdone" style="background:#D4D4D8">${ICON.walk.replace('<svg','<svg style="width:48px;height:48px"')}<h3>Noch nicht dran</h3><p>Dieser Tag liegt in der Zukunft.</p></div>`;
   else{const Q=hQueue(d);if(!Q.length)stack=`<div class="fdone">${HI.star}<h3>${isT?"Perfekter Tag":"Tag komplett"}</h3><p>${isT?"Alles erledigt. Morgen geht die Serie weiter.":"Alles eingetragen."}</p></div>`;else bQ=Q}
   const fstack=bQ?bcStackHTML(bQ,d,k,isT):`<div class="fstack" id="fstack">${stack}</div><div style="height:30px"></div>`;
-  // Kacheln
-  const half=(f,l)=>{const v=x[f]||0,full=f==="am"?v>=g/2-0.01:km>=g;return `<button class="half ${full?"full":""}" data-hd="${f}" data-from="tile"><b>${l}</b><span>${fmtN(v,v%1?1:0)} km</span><i>${full?HI.check:HI.plus}</i></button>`};
-  let tiles=`<div class="htile wide ${P==="am"||P==="pm"?"pop":""}" style="--c:${HCOL.walk}"><div class="cat">${ICON.walk}Gehen</div><div class="hwalk">${hRing(km/g,86)}<div><div class="big">${cnum(km,km%1?1:0)}<small>/${fmtN(g,0)} KM</small></div><div class="sub">${km>=g?"Ring geschlossen":"Noch "+fmtN(g-km,(g-km)%1?1:0)+" km"}</div></div></div><div class="halves">${half("am",I.power?"Morgens · Power":"Morgens")}${half("pm","Nachmittags")}</div></div>`;
-  const w=typeof x.w==="number"?x.w:null,pw=lastWeightBefore(d),wd=w!=null?Math.round((w-pw)*10)/10:null;
-  tiles+=`<button class="htile ${P==="w"?"pop":""}" style="--c:${HCOL.wt};animation-delay:50ms" data-hd="w" data-from="tile"><div class="cat">${ICON.scale}Gewicht</div><div class="big">${w!=null?cnum(w,1):"–"}<small>KG</small></div><div class="sub">${w==null?"noch nicht gewogen":wd===0?"wie zuletzt":(wd<0?"−":"+")+fmtN(Math.abs(wd))+" zu zuletzt"}${typeof x.waist==="number"?` · Bauch ${fmtN(x.waist)} cm`:""}</div>${hSpark(d)}</button>`;
-  const dots=[["fr","F","Frühstück"],["mi","M","Mittag"],["sn","S","Snack"]];if(m.jo||x.dinnerP==="low")dots.push(["jo","J","Protein-Joker"]);
-  tiles+=`<div class="htile ${["fr","mi","sn","jo"].includes(P)?"pop":""}" style="--c:${HCOL.prot};animation-delay:100ms"><div class="cat">${HI.shake}Protein</div><div class="big">${cnum(ms.p,0)}<small>/${protG()} G</small></div><div class="sub">${ms.p>=protG()?"Ziel erreicht":"noch "+fmtN(protG()-ms.p,0)+" g"}</div><div class="mdots">${dots.map(([f,l,n])=>`<button class="mdot ${mealDone(x,f)?"on":""}" data-hd="${f}" data-from="tile" aria-label="${n}" aria-pressed="${mealDone(x,f)}">${mealDone(x,f)?HI.check:l}</button>`).join("")}<button class="mdot more" data-hd="food" data-from="tile" aria-label="Essen eintragen">${HI.plus}</button></div></div>`;
-  const kr=kraftOf(d);
-  tiles+=kr.day?`<button class="htile ${P==="k"?"pop":""}" style="--c:${HCOL.kraft};animation-delay:150ms" data-hd="k" data-from="tile"><div class="cat">${ICON.lift}Kraft</div><div class="big">${cnum(kr.done,0)}<small>/${kr.tot} SÄTZE</small></div><div class="sub">${kr.p>=1&&kr.k&&kr.k.done?kxResultLine(kxResult(kr.k,kr.u,d)):kr.u==="G"?"Ganzkörper · 25 Min.":"Einheit "+kr.u+" · 35 Min."}</div>${kr.p>=1?`<span class="ghost">Erledigt</span>`:`<span class="cta">${kr.done?"Weiter":isT?"Starten":"Eintragen"}</span>`}</button>`
-    :`<a class="htile" href="#kraft" style="--c:${HCOL.kraft};animation-delay:150ms;text-decoration:none"><div class="cat">${ICON.lift}Kraft</div><div class="big">Frei</div><div class="sub">Nächste: ${esc(nextUnitText())}</div><span class="ghost">Plan ansehen</span></a>`;
-  tiles+=`<button class="htile ${P==="eve"?"pop":""}" style="--c:${HCOL.eve};animation-delay:200ms" data-hd="eve" data-from="tile"><div class="cat">${HI.moon}Abend</div><div class="big">${x.evening?"Zu":"Offen"}</div><div class="sub">${x.evening?(x.mood?"Tag: "+(MOODS.find(z=>z[0]===x.mood)||["",""])[1]:"abgeschlossen"):"Drinks und wie der Tag war"}</div>${x.evening?"":`<span class="ghost">Abschließen</span>`}</button>`;
-  const ws=I.week?weekStats(I.week):null,nd=Object.values(x.drinks||{}).reduce((a,b)=>a+(b||0),0);
-  {const dr=x.drinks||{},dk=Object.keys(DRINKS).filter(z=>dr[z]>0),alc=dk.reduce((a2,z)=>a2+dr[z]*DRINKS[z].kcal,0),wd=ws?ws.drinkDays:0;
-  tiles+=`<button class="htile wide alct" style="--c:${HCOL.alc};animation-delay:250ms" data-hd="drinks" data-from="tile"><div class="alc-top"><span class="cat">${ICON.glass}Alkohol</span><span class="alc-wk ${wd>2?"hot":""}">Woche ${wd} von 2 Abenden</span></div>${nd?`<div class="big">${cnum(alc,0)}<small>KCAL</small></div><div class="alc-ds">${dk.map(z=>`<div><b>${dr[z]} × ${DRINKS[z].t}</b><span>${DRINKS[z].u} · ${fmtN(dr[z]*DRINKS[z].kcal,0)} kcal</span></div>`).join("")}</div>`:`<div class="big alc-none">Kein Alkohol</div><div class="sub">${isT?"Antippen zum Eintragen":"an diesem Tag"}</div>`}</button>`}
+  // Karten (v75)
+  const tiles=tcWalk(d,P)+tcWeight(d,P)+tcProt(d,P)+tcKraft(d,P)+tcEve(d,P)+tcAlc(d,P);
   // ehrlicher Hinweis nur wenn nötig
   const a=avg7(d),a14=avg7(add(d,-14));let hint="";
   if(isT&&I.inPlan&&a&&a14&&a.n>=4&&a14.n>=4&&a.v>=a14.v-0.05&&I.idx>=20&&hintDay!==k){hintDay=k;setTimeout(()=>appHint(`Schnitt seit 14 Tagen bei ${fmtN(a.v)} kg`,"Prüf Drinks und Abendportionen.","warn",6000),900)}
   const waistRow=`<button class="hrow" data-waisthelp="${isMon(d)?k:""}">${icn("tape","accent")}<div><b>Bauchumfang messen</b><span class="s">So geht es, Schritt für Schritt</span></div>${HI.chev}</button>`;
   const note=waistRow+`<button class="hrow" data-hd="note">${icn("note","accent")}<div><b>Notiz</b><span class="s">${x.note?esc(x.note):"Schlaf, Stimmung, Beschwerden"}</span></div>${HI.chev}</button><a class="hrow" href="#essen" style="text-decoration:none">${icn("food","walk")}<div><b>Essensplan und Einkaufsliste</b><span class="s">Was es gibt und was fehlt</span></div>${HI.chev}</a>`;
-  return `<div class="hday">${head}${fstack}<div class="hlbl">${isT?"Dein Tag":"Dieser Tag"}</div><div class="hgrid">${tiles}</div>${hint}${note}</div>`}
+  return `<div class="hday">${head}${fstack}<div class="hlbl">${isT?"Dein Tag":"Dieser Tag"}</div><div class="tc-list">${tiles}</div>${hint}${note}</div>`}
 function sheetKmF(f,d){const x=S.days[key(d)]||{},v=x[f]||0;
   openSheet(`<div class="sh-h"><h2>${f==="am"?"Gehen am Morgen":"Gehen am Nachmittag"}</h2><p>Bisher ${fmtN(v,v%1?1:0)} km</p></div><div class="kmchips">${[1,2.5,5].map(q=>`<button data-km="${q}">+${fmtN(q,q%1?1:0)}<small>km</small></button>`).join("")}<button class="zero" data-km="0">0<small>zurück</small></button></div>`,b=>{
    b.querySelector(".kmchips").addEventListener("click",e=>{const bt=e.target.closest("button");if(!bt)return;const q=+bt.dataset.km;hPop=f;
@@ -3267,13 +3482,23 @@ function hAct(id,from,el){const d=sel,k=key(d),x=S.days[k]||{},isT=hIsT(d),g=inf
   if(id==="w"){hPop="w";sheetWeigh(d);return}
   if(id==="eve"){hPop="eve";sheetEvening(d);return}
   if(id==="ab"){hPop="ab";sheetFood(d,"ab");return}
-  if(id==="drinks"){sheetDrinks(d,false);return}
+  if(id==="drinks"){hPop="drinks";sheetDrinks(d,false);return}
+  if(id==="nodrink"){setNoDrink(d);return}
+  if(id==="walk"){hPop="walk";sheetWalk(d);return}
+  if(id.startsWith("m-")){const m=id.slice(2);hPop=m;sheetFood(d,m);return}
+  if(id==="kres"){sheetKraftResult(k);return}
+  if(id==="kfree"){location.hash="kraft";return}
+  if(id==="k"&&from==="tile"){hPop="k";if(isT)startTraining();else{SHEET_RET=null;location.hash="kraft";setTimeout(()=>{kOpen=true;render()},120)}return}
+  if(id.startsWith("ev-")){const it=id.slice(3);hPop="eve";
+    if(it==="w"||it==="wa"){sheetWeigh(d);return}if(it==="g"){sheetWalk(d);return}if(["fr","mi","ab"].includes(it)){sheetFood(d,it);return}
+    if(it==="dr"){sheetDrinks(d,false);return}if(it==="k"){if(isT)startTraining();else location.hash="kraft";return}sheetEvening(d);return}
   if(id==="food"){sheetFood(d);return}
   if(id==="note"){sheetNote(d);return}
   if(from==="card"&&bcDone(id,el,direct))return;
   if(el&&(id==="fr"||id==="mi"||id==="sn"||id==="jo")&&!mealDone(x,id)){const r=el.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2,["#EF6414","#18181B"])}
   direct()}
-document.addEventListener("click",e=>{if(view!=="heute")return;const b=e.target.closest("[data-hd]");if(b&&b.closest("#view")){e.preventDefault();hAct(b.dataset.hd,b.dataset.from,b);return}
+document.addEventListener("click",e=>{if(view!=="heute")return;const wdel=e.target.closest("[data-hwdel]");if(wdel&&wdel.closest("#view")){e.preventDefault();delWalkBlock(sel,wdel.dataset.hwdel);return}
+  const b=e.target.closest("[data-hd]");if(b&&b.closest("#view")){e.preventDefault();hAct(b.dataset.hd,b.dataset.from,b);return}
   const t=e.target.closest("[data-hday]");if(t){sel=parseKey(t.dataset.hday);animateNext="soft";render()}});
 /* Kartenstapel "Bühne" (v65): vorne die Karte in Bereichsfarbe, darunter die nächsten Schritte als Streifen.
    Knopf = erledigt (Ring füllt sich, Karte hebt ab), zur Seite wischen = später. Die Farbe kommt beim Aufklappen mit, ohne eigenen Effekt. */
