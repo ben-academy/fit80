@@ -1782,6 +1782,70 @@ body.capon::before{height:env(safe-area-inset-top,0px)!important;border-radius:0
 .ip-d i{width:10px;height:10px;border-radius:5px;background:#D4D4D8}.ip-d i.fast{background:#F2BF4A}.ip-d i.ja{background:#0C0C0E}
 .ip .chev{width:18px;height:18px;color:#A1A1AA;flex:none}
 .ip-go{width:100%;margin-top:10px;height:52px;border:0;border-radius:26px;background:#0C0C0E;color:#fff;font:700 1rem -apple-system,system-ui;cursor:pointer}
+/* v86 Fortschrittsfoto */
+.pcam{position:fixed;inset:0;z-index:60;background:#0C0C0E;color:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 14px);opacity:0;transition:opacity .3s}
+.pcam.open{opacity:1}
+.pc-stage{position:relative;width:100%;max-width:440px;max-height:calc(100dvh - 250px);aspect-ratio:3/4;border-radius:26px;overflow:hidden;background:#18181B;flex:none}
+.pc-stage video,.pc-ghost,.pc-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc-stage video{transform:scaleX(-1)}
+.pc-ghost{opacity:.35;pointer-events:none}
+.pc-guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pcam.rev .pc-guide,.pcam.rev .pc-ghost{display:none}
+.pc-count{position:absolute;inset:0;display:grid;place-items:center;font:800 9rem/1 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.05em;text-shadow:0 4px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none}
+.pc-count.on{opacity:1}
+.pc-stage.flash::after{content:"";position:absolute;inset:0;background:#fff;animation:pcfl .45s ease-out forwards;pointer-events:none}
+@keyframes pcfl{from{opacity:.9}to{opacity:0}}
+.pc-err{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:30px;text-align:center;background:#18181B}
+.pc-err b{font-size:1.15rem}.pc-err span{color:rgba(255,255,255,.7);font-size:.9rem;line-height:1.45}
+.pc-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px;min-height:30px}
+.pc-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;background:rgba(255,255,255,.1);font-size:.76rem}
+.pc-chip[hidden]{display:none}
+.pc-chip i{width:8px;height:8px;border-radius:4px;background:#2DD4BF}
+.pc-chip.w i{background:#F87171}
+.pc-chip.w{background:rgba(248,113,113,.16)}
+.pc-hint{margin-top:10px;font-size:.88rem;color:rgba(255,255,255,.72);text-align:center;min-height:1.2em}
+.pcam.rev .pc-hint,.pcam.rev .pc-chips{visibility:hidden}
+.pc-seg{display:flex;gap:4px;padding:4px;border-radius:20px;background:rgba(255,255,255,.1);margin-top:12px}
+.pc-seg button{height:32px;padding:0 18px;border:0;border-radius:16px;background:none;color:rgba(255,255,255,.7);font:700 .85rem -apple-system,system-ui;cursor:pointer}
+.pc-seg button[aria-pressed=true]{background:#fff;color:#0C0C0E}
+.pc-bar{margin-top:auto;width:100%;max-width:440px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:12px}
+.pc-l,.pc-r{border:0;background:none;color:#fff;font:600 .95rem -apple-system,system-ui;padding:12px 4px;cursor:pointer}
+.pc-l{justify-self:start}.pc-r{justify-self:end}
+.pc-sh{width:76px;height:76px;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:inset 0 0 0 3px #0C0C0E;color:#0C0C0E;font:800 1rem -apple-system,system-ui;cursor:pointer;display:grid;place-items:center}
+.pc-sh.ok{font-size:1.6rem}
+.ph-av{width:40px;height:40px;border-radius:20px;border:0;padding:0;overflow:hidden;flex:none;cursor:pointer;background:#F4F4F5}
+.ph-av img{width:100%;height:100%;object-fit:cover;display:block}
+.pv{margin-top:12px}
+.pv-fr{position:relative;width:100%;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:#F4F4F5}
+.pv-fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.3,1,.4,1)}
+.pv-fr.zoom img{transform:scale(2)}
+.pv-fr.sbs img{width:50%}
+.pv-fr.sbs img+img{left:50%}
+.pv-fr.sbs::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff}
+.pv-tag,.pv-zm{position:absolute;left:12px;bottom:12px;height:30px;padding:0 12px;border-radius:15px;background:rgba(12,12,14,.78);color:#fff;font:700 .76rem/30px -apple-system,system-ui;white-space:nowrap}
+.pv-zm{left:auto;right:12px;top:12px;bottom:auto}
+.pv-tools{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.pv-tools button{height:36px;padding:0 14px;border-radius:18px;border:0;background:#F4F4F5;color:#3F3F46;font:700 .82rem -apple-system,system-ui;cursor:pointer}
+.pv-tools button[aria-pressed=true]{background:#0C0C0E;color:#fff}
+.pv-tools button:disabled{opacity:.4}
+.pv-r{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:16px 0 0;background:transparent;--p:100%}
+.pv-r[hidden]{display:none}
+.pv-r::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(#0C0C0E,#0C0C0E) 0/var(--p) 100% no-repeat,#E4E4E7}
+.pv-r::-moz-range-track{height:6px;border-radius:3px;background:#E4E4E7}
+.pv-r::-moz-range-progress{height:6px;border-radius:3px;background:#0C0C0E}
+.pv-r::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 3px 10px rgba(0,0,0,.18);margin-top:-10px}
+.pv-r::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 3px 10px rgba(0,0,0,.18)}
+.pv-tk{display:flex;justify-content:space-between;font-size:.72rem;font-weight:700;color:#A1A1AA;margin-top:2px}
+.pv-in{display:flex;align-items:center;gap:12px;margin-top:10px}
+.pv-st{flex:1;font-size:.9rem;color:#52525B;line-height:1.4}
+.pv-st b{color:#0C0C0E}
+.pv-play{width:44px;height:44px;border-radius:22px;border:0;background:#0C0C0E;color:#fff;display:grid;place-items:center;flex:none;cursor:pointer}
+.pv-play svg{width:18px;height:18px;fill:currentColor}
+.pv-play.on{background:#3F3F46}
+.pv-cam{width:100%;margin-top:14px;height:48px;border:0;border-radius:24px;background:#F4F4F5;color:#0C0C0E;font:700 .92rem -apple-system,system-ui;cursor:pointer}
+.pv-empty{background:#F4F4F5;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.pv-empty b{font-size:1.05rem}.pv-empty span{font-size:.88rem;color:#52525B;line-height:1.45}
+.pv-empty button{margin-top:12px;height:48px;border:0;border-radius:24px;background:#0C0C0E;color:#fff;font:700 .92rem -apple-system,system-ui;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1995,7 +2059,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "85";
+const APP_V = "86";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2642,7 +2706,7 @@ function vUebersicht(){if(!rvShown){const rw=reviewDue();if(rw){rvShown=true;set
   const dateTxt=d.toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"});
   const sub=countdown>0?`Start in ${countdown} ${countdown===1?"Tag":"Tagen"} · Mi, 09.12.`:I.week?`Woche ${I.week} · Phase ${I.ph.n}`:"";
   const rv0=ringVals(d),pcR=[[15,"#FFFFFF",rv0.walk],[10.5,"#EF6414",rv0.prot],[6,"#12C2B0",rv0.kraft]].map(([r,c,f])=>{const C=2*Math.PI*r;return `<circle cx="18" cy="18" r="${r}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3.6"/><circle cx="18" cy="18" r="${r}" fill="none" stroke="${c}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.min(1,f||0))).toFixed(1)}"${f>0?"":' stroke-opacity="0"'}/>`}).join("");
-  const head=PH({eb:esc(dateTxt),title:esc(title),cs:esc(d.toLocaleDateString("de-DE",{day:"numeric",month:"long"}))+(I.week?` · Woche ${I.week}`:""),cq:`<span class="pc-ring" aria-hidden="true"><svg viewBox="0 0 36 36">${pcR}</svg></span>`,sub:sub?esc(sub)+(countdown<=0&&streak()>1?` · <b>${streak()} Tage Serie</b>`:""):"",right:(isT?"":`<button class="ph-pill" data-ov="${key(t)}">Heute</button>`)+`<button class="ph-btn" data-cal="ov" aria-label="Kalender">${PH_CAL}</button>`});
+  const head=PH({eb:esc(dateTxt),title:esc(title),cs:esc(d.toLocaleDateString("de-DE",{day:"numeric",month:"long"}))+(I.week?` · Woche ${I.week}`:""),cq:`<span class="pc-ring" aria-hidden="true"><svg viewBox="0 0 36 36">${pcR}</svg></span>`,sub:sub?esc(sub)+(countdown<=0&&streak()>1?` · <b>${streak()} Tage Serie</b>`:""):"",right:(isT?"":`<button class="ph-pill" data-ov="${key(t)}">Heute</button>`)+(!DEMO&&avatarURL()?`<button class="ph-av" data-avatar aria-label="Deine Fotos"><img src="${avatarURL()}" alt=""></button>`:"")+`<button class="ph-btn" data-cal="ov" aria-label="Kalender">${PH_CAL}</button>`});
   const legend=`<div class="rlegend"><span style="--c:${FCOL.walk}">Gehen</span><span style="--c:${FCOL.prot}">Protein</span><span style="--c:${FCOL.kraft}">Kraft</span></div>`;
   const ca=coachAction();
   const tipCard=isT?`<section class="fcoach"><div><b>${esc(ca.t)}</b><p>${esc(ca.x)}</p></div>${ca.a==="link"?`<a class="fc-go" href="${ca.h}">${esc(ca.l)}</a>`:ca.a?`<button class="fc-go" data-coach="${ca.a}">${esc(ca.l)}</button>`:""}</section>`:"";
@@ -2820,7 +2884,7 @@ async function ghPush(manual){const c=ghCfg();if(!c||!c.token)return false;if(gh
   catch(e){const n=typeof e==="number"?e:0;c.err=n||"net";ghSet(c);ghUi();if(manual)appHint("Sicherung ging nicht",ghErr(n),"warn",5000);return false}
   finally{ghBusy=false;if(ghAgain){ghAgain=false;ghSchedule()}}}
 async function ghPull(c,quiet){const g=await ghFetch(c,"/contents/"+GH_FILE);if(g.status===404)return null;if(!g.ok)throw g.status;
-  const n=bkApply(JSON.parse(b64d((await g.json()).content)));if(!quiet)appHint("Aus GitHub geladen",`${n} Tage`,"ok",3000);return n}
+  const n=bkApply(JSON.parse(b64d((await g.json()).content)));ghPhotosPull(c).then(k=>{if(k&&view==="ich")mountPhotos()});if(!quiet)appHint("Aus GitHub geladen",`${n} Tage`,"ok",3000);return n}
 async function ghConnect(){const repo=(document.getElementById("ghrepo").value||"").trim().replace(/^https?:\/\/github\.com\//,"").replace(/\.git$|\/$/g,""),token=(document.getElementById("ghtok").value||"").trim();
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token){appHint("Fast","Repository als konto/name und Token eintragen","warn",4000);return}
   const c={repo,token};try{const t=await ghFetch(c,"");if(!t.ok)throw t.status;const info=await t.json();
@@ -3263,7 +3327,7 @@ function sheetWeigh(dd){const t=dd||today(),isT=diff(t,today())===0,x=S.days[key
     mountDial(b.querySelector("#wdial"),v=>{b.querySelector("#wv").textContent=fmtN(v);const d=Math.round((v-prev)*10)/10;const c=b.querySelector("#wd");c.textContent=d===0?"wie gestern":(d<0?"−":"+")+fmtN(Math.abs(d))+" kg";c.className="dchip "+(d<0?"good":d>0?"up":"")});
     if(mon)mountDial(b.querySelector("#wadial"),v=>{b.querySelector("#wav").textContent=fmtN(v)});
     b.querySelector("#wsave").onclick=()=>{const v=+b.querySelector("#wdial").dataset.v;const wa=mon?+b.querySelector("#wadial").dataset.v:null;
-      const snap=daySnap(key(t));setDay(key(t),d=>{d.w=v;if(mon)d.waist=wa});closeSheet();const a=avg7(t);undoHint(`${fmtN(v)} kg gespeichert`,a&&a.n>=3?"Schnitt "+fmtN(a.v)+" kg":"Schnitt ab 3 Wiegungen, noch "+(3-(a?a.n:0)),key(t),snap);if(view==="uebersicht"){animateNext="soft";render()}}})}
+      const snap=daySnap(key(t));setDay(key(t),d=>{d.w=v;if(mon)d.waist=wa});closeSheet();const a=avg7(t);undoHint(`${fmtN(v)} kg gespeichert`,a&&a.n>=3?"Schnitt "+fmtN(a.v)+" kg":"Schnitt ab 3 Wiegungen, noch "+(3-(a?a.n:0)),key(t),snap);if(view==="uebersicht"){animateNext="soft";render()}if(mon&&isT&&!DEMO&&!weekHasShot(t))setTimeout(sheetPhotoAsk,700)}})}
 
 /* v71: Abendcheck als echter Tagescheck (Variante A) */
 let SHEET_RET=null;
@@ -3384,6 +3448,7 @@ function coachAction(){const t=today(),I=info(t),x=S.days[key(t)]||{},h=hourNow(
   if(cd>0){const open=SETUP.filter((_,i)=>!S.meta.setup[i]);return open.length?{t:"Vorbereitung",x:open[0][0],l:"Checkliste",a:"link",h:"#ich"}:{t:"Alles vorbereitet",x:"Am 09.12. geht es los. Bis dahin zählt jeder Spaziergang."}}
   const goal=I.kmGoal||10,km=kmOf(x),bk=blockKm(),kd=x.kraft||{};
   if(typeof x.w!=="number"&&h<12)return {t:"Guten Morgen",x:isMon(t)?"Wiegen und Bauch messen, dann frühstücken.":"Erst wiegen, dann frühstücken.",l:"Wiegen",a:"w"};
+  if(isMon(t)&&typeof x.w==="number"&&h<14&&!weekHasShot(t))return {t:"Foto der Woche",x:"Vorne und Seite, dauert eine Minute.",l:"Kamera öffnen",a:"photo"};
   if(!x.evening&&h>=20)return {t:"Abendcheck",x:eveOpen(t)>1?`${eveOpen(t)} Punkte offen, dann ist der Tag zu.`:"Drinks und wie der Tag war, dann ist er zu.",l:"Abschließen",a:"eve"};
   if(I.unit&&!kd.done&&h>=16)return {t:"Heute ist Krafttag",x:I.unit==="G"?"Ganzkörper, ca. 25 Minuten.":`Einheit ${I.unit}, ca. 35 Minuten.`,l:"Training starten",a:"k"};
   if(!mealDone(x,"fr")&&!mealDone(x,"mi")&&h>=11)return {t:"Was gab es heute?",x:"Frühstück und Mittag, je ein Tipp.",l:"Eintragen",a:"food"};
@@ -3396,7 +3461,7 @@ function coachAction(){const t=today(),I=info(t),x=S.days[key(t)]||{},h=hourNow(
 function runCoach(a){switch(a){case "w":sheetWeigh();break;case "eve":sheetEvening();break;case "k":startTraining();break;
   case "eat":case "food":sheetFood(today());break;
   case "walk":sheetWalk(today());break;
-  case "km":sheetKm();break;case "jeans":sheetJeans();break;case "drink":sheetDrinks(today(),true);break}}
+  case "km":sheetKm();break;case "jeans":sheetJeans();break;case "photo":sheetPhotoAsk();break;case "drink":sheetDrinks(today(),true);break}}
 /* Schnelleintrag Drink (v47): ein Tipp zählt ein Getränk für heute */
 /* v81: Plus auf der Übersicht öffnet dasselbe Blatt wie das Plus-Menü, für den gewählten Tag */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fq]");if(!b)return;e.preventDefault();const d=b.dataset.sel?parseKey(b.dataset.sel):today(),q=b.dataset.fq;
@@ -3554,6 +3619,119 @@ function ichPants(){const P=pants();
   <button class="ip-go" data-jopen="">Hosen-Check starten</button>`}
 
 
+/* ---------- Fortschrittsfoto (v86): montags vorne und Seite, immer gleich aufgenommen.
+   Bilder nur auf dem Gerät (IndexedDB fit80-photos) und im privaten Sicherungs-Repository, nie im öffentlichen Code. ---------- */
+const SHOT_W=720,SHOT_H=960,GUIDE={hx:360,hy:200,hr:74,sh:340,nav:560,hip:690};
+let photoDB=null;
+function pdb(){return photoDB||(photoDB=new Promise((res,rej)=>{try{const r=indexedDB.open("fit80-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("shots");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
+async function shotPut(k,url){const db=await pdb();return new Promise((res,rej)=>{const tx=db.transaction("shots","readwrite");tx.objectStore("shots").put(url,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+async function shotGet(k){const db=await pdb();return new Promise(res=>{const r=db.transaction("shots").objectStore("shots").get(k);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
+const shotKey=(d,v)=>d+"_"+v;
+function shotIdx(){return S.meta.shots||{}}
+function shotDates(v){const I=shotIdx();return Object.keys(I).filter(d=>I[d]&&I[d][v]).sort()}
+function weekHasShot(t){const mon=key(add(t,-((t.getDay()+6)%7))),tk=key(t),I=shotIdx();return Object.keys(I).some(d=>d>=mon&&d<=tk&&I[d]&&I[d].front)}
+function avatarURL(){try{return localStorage.getItem("fit.avatar")}catch(e){return null}}
+function makeAvatar(url){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=180,src=GUIDE.hr*3.4;c.width=c.height=s;c.getContext("2d").drawImage(im,GUIDE.hx-src/2,GUIDE.hy-src/2*0.92,src,src,0,0,s,s);try{localStorage.setItem("fit.avatar",c.toDataURL("image/jpeg",.82))}catch(e){}res()};im.onerror=()=>res();im.src=url})}
+
+const PC_GUIDE=`<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><circle cx="${GUIDE.hx}" cy="${GUIDE.hy}" r="${GUIDE.hr}"/><path d="M150 ${GUIDE.sh}h420M150 ${GUIDE.nav}h420" stroke-opacity=".75"/><path d="M220 ${GUIDE.hip}h280" stroke-opacity=".75"/></g>
+ <g fill="#fff" font-family="-apple-system,system-ui" font-size="24" font-weight="700" opacity=".85"><text x="580" y="${GUIDE.sh+8}">Schultern</text><text x="580" y="${GUIDE.nav+8}">Nabel</text><text x="510" y="${GUIDE.hip+8}">Hüfte</text></g>`;
+let CAM=null;
+function camChip(id,ok,txt){const c=document.querySelector(`#pcam [data-c="${id}"]`);if(!c)return;c.hidden=false;c.classList.toggle("w",!ok);c.querySelector("b").textContent=txt}
+function camGhost(){const g=document.querySelector("#pcam .pc-ghost");if(!g)return;const L=shotDates(CAM.view),last=L.filter(d=>d!==key(today())).pop();g.hidden=true;
+ if(!CAM.ghost||!last){camChip("ghost",true,last?"Vorwoche aus":"Erstes Foto");return}
+ shotGet(shotKey(last,CAM.view)).then(u=>{if(!u||!CAM)return;g.src=u;g.hidden=false;camChip("ghost",true,"Vorwoche an")})}
+function camView(v){CAM.view=v;document.querySelectorAll("#pcam .pc-seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+ document.querySelector("#pcam .pc-hint").textContent=v==="front"?"Kopf in den Kreis, Nabel auf die Linie":"Seitlich, Arme locker, Kopf in den Kreis";camGhost()}
+async function openCam(){if(DEMO){appHint("Im Demo-Modus aus","Fotos gehen nur mit deinen echten Daten","info",3500);return}
+ try{if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function")DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}
+ let el=document.getElementById("pcam");if(!el){el=document.createElement("div");el.id="pcam";el.className="pcam";el.setAttribute("role","dialog");el.setAttribute("aria-label","Fortschrittsfoto");document.body.appendChild(el)}
+ CAM={view:"front",shots:{},stream:null,ghost:true,iv:null,tilt:null,busy:false};
+ el.innerHTML=`<div class="pc-stage"><video playsinline muted autoplay></video><img class="pc-ghost" alt="" hidden><svg class="pc-guide" viewBox="0 0 ${SHOT_W} ${SHOT_H}" preserveAspectRatio="xMidYMid slice">${PC_GUIDE}</svg><img class="pc-shot" alt="" hidden><div class="pc-count"></div><div class="pc-err" hidden></div></div>
+  <div class="pc-chips"><span class="pc-chip" data-c="light"><i></i><b>Licht wird geprüft</b></span><span class="pc-chip" data-c="tilt" hidden><i></i><b>Handy gerade</b></span><span class="pc-chip" data-c="ghost"><i></i><b>Vorwoche an</b></span></div>
+  <div class="pc-hint"></div>
+  <div class="pc-seg"><button data-v="front">Vorne</button><button data-v="side">Seite</button></div>
+  <div class="pc-bar"><button class="pc-l" data-pc="x">Abbrechen</button><button class="pc-sh" data-pc="shoot" aria-label="Foto in 5 Sekunden"><b>5 s</b></button><button class="pc-r" data-pc="ghost">Vorwoche</button></div>`;
+ el.hidden=false;requestAnimationFrame(()=>el.classList.add("open"));document.body.classList.add("noscroll");camView("front");
+ el.onclick=camClick;
+ const vid=el.querySelector("video");
+ try{CAM.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1440},height:{ideal:1920}},audio:false});vid.srcObject=CAM.stream;await vid.play().catch(()=>{})}
+ catch(e){const er=el.querySelector(".pc-err");er.hidden=false;er.innerHTML=`<b>Kein Zugriff auf die Kamera</b><span>Erlaube die Kamera für diese App in den iPhone-Einstellungen unter Safari, dann nochmal öffnen.</span>`;return}
+ const cv=document.createElement("canvas");cv.width=24;cv.height=32;const cx=cv.getContext("2d",{willReadFrequently:true});
+ CAM.iv=setInterval(()=>{if(!CAM||!vid.videoWidth)return;try{cx.drawImage(vid,0,0,24,32);const d=cx.getImageData(0,0,24,32).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*.299+d[i+1]*.587+d[i+2]*.114;const L=s/(d.length/4);CAM.light=L;
+  camChip("light",L>=70&&L<=215,L<70?"Zu dunkel, mehr Licht":L>215?"Zu hell, Gegenlicht meiden":"Licht gut")}catch(e){}},600);
+ CAM.ori=e=>{if(e.beta==null)return;const ok=Math.abs(e.gamma||0)<=6&&e.beta>=68&&e.beta<=100;CAM.tilt=ok;camChip("tilt",ok,ok?"Handy gerade":Math.abs(e.gamma||0)>6?"Handy kippt zur Seite":"Handy aufrechter stellen")};
+ window.addEventListener("deviceorientation",CAM.ori)}
+function camStop(){if(!CAM)return;clearInterval(CAM.iv);clearInterval(CAM.cd);if(CAM.ori)window.removeEventListener("deviceorientation",CAM.ori);if(CAM.stream)CAM.stream.getTracks().forEach(t=>t.stop());
+ const el=document.getElementById("pcam");if(el){el.classList.remove("open");setTimeout(()=>{el.hidden=true;el.innerHTML=""},300)}document.body.classList.remove("noscroll");CAM=null}
+function camBeep(f,ms){try{const a=CAM.ac||(CAM.ac=new (window.AudioContext||window.webkitAudioContext)()),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+ms/1000)}catch(e){}}
+function camCapture(){const vid=document.querySelector("#pcam video");const vw=vid.videoWidth,vh=vid.videoHeight;if(!vw)return null;const r=SHOT_W/SHOT_H;let sx=0,sy=0,sw=vw,sh=vh;
+ if(vw/vh>r){sw=vh*r;sx=(vw-sw)/2}else{sh=vw/r;sy=(vh-sh)/2}
+ const c=document.createElement("canvas");c.width=SHOT_W;c.height=SHOT_H;const x=c.getContext("2d");x.translate(SHOT_W,0);x.scale(-1,1);x.drawImage(vid,sx,sy,sw,sh,0,0,SHOT_W,SHOT_H);return c.toDataURL("image/jpeg",.8)}
+function camReview(url){const el=document.getElementById("pcam");const sh=el.querySelector(".pc-shot");sh.src=url;sh.hidden=false;el.classList.add("rev");CAM.pending=url;
+ el.querySelector(".pc-bar").innerHTML=`<button class="pc-l" data-pc="again">Nochmal</button><button class="pc-sh ok" data-pc="keep" aria-label="Behalten"><b>✓</b></button><button class="pc-r" data-pc="keep">Behalten</button>`}
+function camLive(){const el=document.getElementById("pcam");el.classList.remove("rev");el.querySelector(".pc-shot").hidden=true;
+ el.querySelector(".pc-bar").innerHTML=`<button class="pc-l" data-pc="${Object.keys(CAM.shots).length?"done":"x"}">${Object.keys(CAM.shots).length?"Fertig":"Abbrechen"}</button><button class="pc-sh" data-pc="shoot" aria-label="Foto in 5 Sekunden"><b>5 s</b></button><button class="pc-r" data-pc="ghost">Vorwoche</button>`}
+async function camSave(){const S0=CAM.shots,tk=key(today()),views=Object.keys(S0);if(!views.length){camStop();return}
+ try{for(const v of views)await shotPut(shotKey(tk,v),S0[v])}catch(e){appHint("Foto ging nicht","Der Speicher auf dem Gerät ist voll","warn",5000);camStop();return}
+ if(S0.front)await makeAvatar(S0.front);
+ S.meta.shots=S.meta.shots||{};S.meta.shots[tk]=Object.assign({},S.meta.shots[tk]||{});views.forEach(v=>S.meta.shots[tk][v]=1);save("meta/main");
+ views.forEach(v=>ghPhotoPush(shotKey(tk,v),S0[v]));
+ camStop();render();setTimeout(()=>appHint(views.length>1?"Beide Fotos gespeichert":"Foto gespeichert","Den Vergleich findest du auf Ich","ok",3200),350)}
+function camClick(e){const b=e.target.closest("[data-pc],[data-v]");if(!b||!CAM)return;
+ if(b.dataset.v){if(!CAM.cd)camView(b.dataset.v);return}
+ const a=b.dataset.pc;
+ if(a==="x"){camStop();return}
+ if(a==="done"){camSave();return}
+ if(a==="ghost"){CAM.ghost=!CAM.ghost;camGhost();return}
+ if(a==="shoot"){if(CAM.cd)return;let n=5;const c=document.querySelector("#pcam .pc-count");c.textContent=n;c.classList.add("on");camBeep(660,90);
+  CAM.cd=setInterval(()=>{n--;if(n>0){c.textContent=n;camBeep(660,90);return}clearInterval(CAM.cd);CAM.cd=null;c.classList.remove("on");c.textContent="";camBeep(990,180);
+   const u=camCapture();if(!u)return;const fl=document.querySelector("#pcam .pc-stage");fl.classList.remove("flash");void fl.offsetWidth;fl.classList.add("flash");camReview(u)},1000);return}
+ if(a==="again"){CAM.pending=null;camLive();return}
+ if(a==="keep"){CAM.shots[CAM.view]=CAM.pending;CAM.pending=null;
+  if(CAM.view==="front"&&!CAM.shots.side){camLive();camView("side");appHint("Jetzt die Seite","Dreh dich nach links, Schulter zur Kamera","info",3200);return}
+  if(!CAM.shots.front){camLive();camView("front");return}
+  camSave()}}
+function sheetPhotoAsk(){openSheet(`<div class="sh-h"><h2>Foto der Woche</h2><p>Lehn das Handy auf Hüfthöhe an, etwa zwei Meter vor dir. Vorne und Seite, jeweils mit 5 Sekunden Selbstauslöser.</p></div>
+  <button class="sh-go" data-pask="go">Kamera öffnen</button><button class="jn-del" style="color:#71717A" data-pask="no">Heute nicht</button>`,b=>{b.addEventListener("click",e=>{const t=e.target.closest("[data-pask]");if(!t)return;closeSheet();if(t.dataset.pask==="go")setTimeout(openCam,350)})})}
+
+/* GitHub: Fotos als einzelne Bilder im privaten Repository */
+async function ghPhotoPush(k,url){const c=ghCfg();if(!c||!c.token||!url)return;try{const p="/contents/photos/"+k+".jpg";let sha;const g=await ghFetch(c,p);if(g.status===200)sha=(await g.json()).sha;
+ await ghFetch(c,p,{method:"PUT",body:JSON.stringify({message:"Foto "+k,content:url.split(",")[1],sha})})}catch(e){}}
+async function ghPhotosPull(c){try{const r=await ghFetch(c,"/contents/photos");if(!r.ok)return 0;const L=await r.json();let n=0;
+ for(const f of L){const k=f.name.replace(/\.jpg$/,"");if(await shotGet(k))continue;const g=await ghFetch(c,"/contents/photos/"+f.name);if(!g.ok)continue;const j=await g.json();if(!j.content)continue;await shotPut(k,"data:image/jpeg;base64,"+j.content.replace(/\s/g,""));n++}
+ return n}catch(e){return 0}}
+
+/* Vergleich auf "Ich" */
+let PV={view:"front",mode:"one",i:null,play:null};
+function ichPhotosHTML(){return `<h2 class="ich-big">Fotos</h2><div id="ichph" class="pv"></div>`}
+async function mountPhotos(){const el=document.getElementById("ichph");if(!el)return;clearInterval(PV.play);PV.play=null;
+ const D=shotDates(PV.view);
+ if(!D.length){const any=shotDates("front").length||shotDates("side").length;
+  if(any&&PV.view!=="front"){PV.view="front";return mountPhotos()}
+  el.innerHTML=`<div class="pv-empty"><b>Noch kein Foto</b><span>Montags nach dem Bauchmessen. Dein erstes Foto zeigt dir in ein paar Monaten, wie weit du gekommen bist.</span><button data-pvcam>Erstes Foto aufnehmen</button></div>`;return}
+ if(PV.i==null||PV.i>=D.length)PV.i=D.length-1;
+ const urls=await Promise.all(D.map(d=>shotGet(shotKey(d,PV.view))));
+ const first=urls[0];
+ const info2=i=>{const d=parseKey(D[i]),a=avg7(d),w=lastWaist(d),I=info(d);return {wk:I.week,kg:a?a.v:weightOn(d),cm:w?w.v:null}};
+ const draw=()=>{const i=PV.i,f=info2(i),f0=info2(0),dk=f.kg!=null&&f0.kg!=null?f0.kg-f.kg:null,dc=f.cm!=null&&f0.cm!=null?f0.cm-f.cm:null;
+  const fr=el.querySelector(".pv-fr");
+  fr.className="pv-fr "+PV.mode;
+  fr.innerHTML=PV.mode==="sbs"?`<img src="${first}" alt=""><img src="${urls[i]}" alt=""><span class="pv-tag">Woche ${f0.wk||1} · Woche ${f.wk||"?"}</span>`
+   :`<img src="${urls[i]}" alt="" style="${PV.mode==="zoom"?`transform-origin:50% ${(GUIDE.nav/SHOT_H*100).toFixed(1)}%`:""}"><span class="pv-tag">Woche ${f.wk||"?"}${f.kg!=null?" · "+fmtN(f.kg)+" kg":""}${f.cm!=null?" · "+fmtN(f.cm)+" cm":""}</span>${PV.mode==="zoom"?`<span class="pv-zm">Bauch 2×</span>`:""}`;
+  el.querySelector(".pv-st").innerHTML=i===0?`Dein Startfoto vom ${fmtD(parseKey(D[0]))}`:`${dk!=null?`<b>${dk>=0?"−":"+"}${fmtN(Math.abs(dk))} kg</b>`:""}${dk!=null&&dc!=null?" und ":""}${dc!=null?`<b>${dc>=0?"−":"+"}${fmtN(Math.abs(dc))} cm</b>`:""} seit Woche ${f0.wk||1}`;
+  const r=el.querySelector(".pv-r");r.value=i;r.style.setProperty("--p",(D.length>1?i/(D.length-1)*100:100)+"%")};
+ el.innerHTML=`<div class="pv-fr"></div>
+  <div class="pv-tools">${[["front","Vorne"],["side","Seite"]].map(([v,t])=>`<button data-pvv="${v}" aria-pressed="${PV.view===v}" ${shotDates(v).length?"":"disabled"}>${t}</button>`).join("")}<button data-pvm="zoom" aria-pressed="${PV.mode==="zoom"}">Bauch</button><button data-pvm="sbs" aria-pressed="${PV.mode==="sbs"}">Nebeneinander</button></div>
+  ${D.length>1?`<input class="pv-r" type="range" min="0" max="${D.length-1}" step="1" value="${PV.i}" aria-label="Woche wählen"><div class="pv-tk"><span>W${info2(0).wk||1}</span><span>W${info2(D.length-1).wk||""}</span></div>`:`<input class="pv-r" type="range" hidden>`}
+  <div class="pv-in"><div class="pv-st"></div>${D.length>1?`<button class="pv-play" aria-label="Zeitraffer abspielen"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>`:""}</div>
+  <button class="pv-cam" data-pvcam>${weekHasShot(today())?"Foto dieser Woche ersetzen":"Foto aufnehmen"}</button>`;
+ draw();
+ el.querySelector(".pv-r").addEventListener("input",e=>{PV.i=+e.target.value;draw()});
+ const pl=el.querySelector(".pv-play");if(pl)pl.onclick=()=>{if(PV.play){clearInterval(PV.play);PV.play=null;pl.classList.remove("on");return}pl.classList.add("on");PV.i=0;draw();PV.play=setInterval(()=>{if(PV.i>=D.length-1){clearInterval(PV.play);PV.play=null;pl.classList.remove("on");return}PV.i++;draw()},Math.max(180,Math.min(450,3000/D.length)))};
+ el.querySelectorAll("[data-pvv]").forEach(b=>b.onclick=()=>{PV.view=b.dataset.pvv;PV.i=null;mountPhotos()});
+ el.querySelectorAll("[data-pvm]").forEach(b=>b.onclick=()=>{PV.mode=PV.mode===b.dataset.pvm?"one":b.dataset.pvm;el.querySelectorAll("[data-pvm]").forEach(z=>z.setAttribute("aria-pressed",PV.mode===z.dataset.pvm));draw()})}
+document.addEventListener("click",e=>{if(e.target.closest("[data-pvcam]")){openCam();return}if(e.target.closest("[data-avatar]")){location.hash="ich";setTimeout(()=>{const p=document.getElementById("ichph");if(p)p.scrollIntoView({block:"center",behavior:"smooth"})},700)}});
+
 /* ---------- Ich (v44): Dreifachring, Vorher und jetzt, Dein Weg ---------- */
 let ichWas=false;
 const ICH_IC={
@@ -3669,6 +3847,7 @@ function vIch(I){const anim=!ichWas,st=ichState(),wk=info(today()).week;
  return `<div class="fit ich2">${PH({eb:wk?`Woche ${wk}`:"",title:"Ich",sub:esc(sub.replace(/^Woche \d+ · /,"")),right:`<a class="ph-btn" href="#plan" aria-label="Ziele und Plan">${ICH_IC.gear}</a>`})}<div class="ich-hero">
   <div class="ich-stage">${ichRing(st,anim)}</div></div>
   <h2 class="ich-big">Vorher und jetzt</h2>${ichCardsHTML()}
+  ${ichPhotosHTML()}
   <h2 class="ich-big">Dein Weg</h2>${ichWeg(st)}
   ${ichAwards()}
   ${ichPants()}
@@ -3680,7 +3859,7 @@ function vIch(I){const anim=!ichWas,st=ichState(),wk=info(today()).week;
    ${row('href="#" data-waisthelp=""',ICH_IC.tape,"Messhilfe Bauchumfang","So misst du jeden Montag gleich")}
    ${row('href="#" data-demo="start"',ICH_IC.spark,"Effekte-Labor","Beispieltag durchspielen, deine Daten bleiben unberührt")}
   </div></div>`}
-function ichAfter(){if(!document.querySelector(".ich2"))return;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+function ichAfter(){if(!document.querySelector(".ich2"))return;mountPhotos();if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  document.querySelectorAll(".ich2 [data-cu]").forEach(el=>{const to=+el.dataset.cu,t0=performance.now();const stp=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent="−"+fmtN(to*e);if(k<1)requestAnimationFrame(stp)};requestAnimationFrame(stp)})}
 
 document.addEventListener("click",e=>{const a=e.target.closest("[data-sg]");if(a){sheetSeal(a.dataset.sg);return}
@@ -4083,7 +4262,7 @@ function demoData(){const D=add(PLAN_START,33),days={};const n=diff(D,PLAN_START
     days[k]=x}
   return {D,days}}
 function startDemo(){if(DEMO)return;document.body.classList.add("demo");const {D,days}=demoData();REAL=S;
-  const meta=JSON.parse(JSON.stringify(REAL.meta||{}));meta.awards={};meta.awn={};meta.awDay=null;meta.reviews={};meta.jeans={};meta.pants=null;meta.pchk={};meta.setup={};
+  const meta=JSON.parse(JSON.stringify(REAL.meta||{}));meta.awards={};meta.awn={};meta.awDay=null;meta.reviews={};meta.jeans={};meta.pants=null;meta.pchk={};meta.shots={};meta.setup={};
   S={days,meta};DEMO=true;DEMO_DAY=D;DEMO_H=8;
   const a=avg7(add(D,-1));S.meta.startW=a.v+0.96;
   sealDefs().forEach(x=>{if(x.ok){S.meta.awards[x.id]="2027-01-01";if(x.rep){S.meta.awn=S.meta.awn||{};S.meta.awn[x.id]=x.c}}});
