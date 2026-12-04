@@ -1,5 +1,5 @@
 // Offline-Cache: App-Hülle zuerst aus dem Netz, sonst aus dem Cache
-const C="fit80-v27";
+const C="fit80-v28";
 const FILES=["./","./index.html","./manifest.webmanifest","./icons/apple-touch-icon-180.png","./icons/fit80-icon-192.png","./icons/fit80-icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

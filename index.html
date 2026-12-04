@@ -1569,8 +1569,9 @@ html,body{overflow-x:clip;overscroll-behavior:none}
 /* Drinks-Blatt: Kein Alkohol */
 .dk-no{margin-top:12px;width:100%;height:48px;border:0;border-radius:24px;background:#F4F4F5;color:#0C0C0E;font:700 .95rem -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;cursor:pointer}
 .dk-no[aria-pressed="true"]{background:#E0F6F3;color:#0B8E82}
-/* Kompakter Kopf beim Scrollen: die Kopffarbe endet sauber statt weich über dem Inhalt */
-#phbar{position:fixed;left:0;right:0;top:0;z-index:9;height:calc(env(safe-area-inset-top,0px) + 44px);padding-top:env(safe-area-inset-top,0px);background:var(--hc);color:#fff;display:flex;align-items:center;justify-content:center;font:700 17px -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;letter-spacing:-.01em;transform:translateY(-100%);transition:transform .25s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+/* Kompakter Kopf beim Scrollen (v76): reine Farbfläche ohne Schrift, damit die iOS-Überblendung nichts unscharf machen kann. Unten beginnt das weiße Blatt mit runden Ecken, der Inhalt gleitet darunter. */
+#phbar{position:fixed;left:0;right:0;top:0;z-index:9;height:calc(env(safe-area-inset-top,0px) + 64px);background:var(--hc);transform:translateY(-100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+#phbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:#fff;border-radius:30px 30px 0 0}
 #phbar.on{transform:none}
 </style>
 </head>
@@ -1785,7 +1786,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "75";
+const APP_V = "76";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){return `<header class="ph-hd"><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -3446,7 +3447,7 @@ function setNoDrink(d){const k=key(d),snap=daySnap(k);setDay(k,z=>{z.drinks={}})
 function delWalkBlock(d,id){const k=key(d),snap=daySnap(k),x=S.days[k]||{};let v=0;
   setDay(k,z=>{if(id==="am"||id==="pm"||id==="extra"){v=z[id]||0;delete z[id]}else{const i=+id;z.wb=(z.wb||[]).slice();v=(z.wb[i]||{}).km||0;z.wb.splice(i,1)}});
   hPop="walk";undoHint(`${fmtN(v,1)} km gelöscht`,`${hIsT(d)?"heute":"an diesem Tag"} ${fmtN(kmOf(S.days[k]),1)} km`,k,snap)}
-function phbarSync(){const bar=document.getElementById("phbar");if(!bar)return;const h=document.querySelector("#view .ph-hd"),t=h&&h.querySelector(".ph-t");bar.textContent=t?t.textContent:"";const on=!!h&&h.getBoundingClientRect().bottom<parseFloat(getComputedStyle(bar).paddingTop||0)+44;bar.classList.toggle("on",on)}
+function phbarSync(){const bar=document.getElementById("phbar");if(!bar)return;const h=document.querySelector("#view .ph-hd"),t=h&&h.querySelector(".ph-t");const on=!!h&&h.getBoundingClientRect().bottom<bar.offsetHeight;bar.classList.toggle("on",on)}
 window.addEventListener("scroll",()=>{phbarSync()},{passive:true});
 function vTag(I){const d=sel,k=key(d),x=S.days[k]||{},t=today(),isT=hIsT(d),fut=d>t,m=x.meals||{},ms=mealSum(x),g=I.kmGoal||10,km=kmOf(x),P=hPop;hPop=null;
   const L=hStations(d),dn=L.filter(s=>s.done).length,cd=diff(PLAN_START,d);
