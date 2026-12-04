@@ -796,6 +796,35 @@ body.noscroll{overflow:hidden}
 .ev-chip.on{background:#18181B;color:#fff}.ev-chip.on::before{content:"✓ "}
 .ev-reset{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:.85rem;color:#71717A}
 .ev-reset button{border:0;background:#F4F4F5;border-radius:14px;padding:9px 14px;font:600 .85rem -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;color:#18181B;cursor:pointer}
+.es-pbar{height:6px;border-radius:3px;background:#F1E4DB;margin:0 4px 6px;overflow:hidden}.es-pbar i{display:block;height:100%;background:#EF6414;border-radius:3px;transition:width .6s}
+.es .zp-sec span{text-transform:none;letter-spacing:0;font-size:.82rem;color:#18181B}.es .zp-sec span b{color:#EF6414}
+.es-ml{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:0 10px;align-items:start;padding:11px 12px;border-radius:18px}
+.es-ml .ck{width:24px;height:24px;border-radius:12px;border:2px solid #D4D4D8;display:grid;place-items:center;margin-top:1px;box-sizing:border-box}
+.es-ml.done .ck{background:#18181B;border-color:#18181B}
+.es-ml.done .ck::after{content:"";width:9px;height:5px;border:2.4px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.es-ml.skip .ck{background:#D4D4D8;border-color:#D4D4D8}.es-ml.skip .ck::after{content:"";width:10px;height:2.4px;border:0;background:#fff;transform:none}
+.es-ml b{display:block;font-size:.98rem;color:#18181B}.es-ml small{display:block;font-size:.82rem;color:#71717A;line-height:1.35;margin-top:1px}
+.es-ml .v{text-align:right;font-weight:800;font-size:.95rem;white-space:nowrap;color:#18181B}.es-ml .v small{color:#C2500A;font-weight:700;text-align:right}
+.es-ml.done b,.es-ml.done .v{color:#71717A}
+.es-ml.now{background:#F4F4F5}.es-ml.now .ck{border-color:#EF6414}
+.es-ml .tip{grid-column:2/4;margin:10px 0 0;font-size:.86rem;line-height:1.4;color:#3F3F46}
+.es-go{grid-column:2/4;margin-top:10px;height:44px;border:0;border-radius:22px;background:#18181B;color:#fff;font:700 .92rem -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.es-plate{grid-column:2/4;display:flex;gap:12px;align-items:center;margin-top:10px}.es-plate svg{width:74px;height:74px;flex:none}
+.es-plate p{margin:0;font-size:.84rem;line-height:1.4;color:#3F3F46}
+.es-sn{background:#F4F4F5;border-radius:22px;padding:6px 16px 14px}
+.es-sn h4{margin:12px 0 2px;font-size:.8rem;color:#71717A;font-weight:700}
+.es-sr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid #E4E4E7}.es-sn h4+.es-sr{border-top:0}
+.es-sr b{font-size:.92rem;color:#18181B}.es-sr .k{font-weight:800;font-size:.92rem;text-align:right;white-space:nowrap;color:#18181B}
+.es-sr .m{grid-column:1/3;display:flex;align-items:center;gap:8px;font-size:.78rem;color:#71717A}
+.es-sr .m i{flex:0 0 64px;height:6px;border-radius:3px;background:#E4E4E7;overflow:hidden;display:block}.es-sr .m i u{display:block;height:100%;background:#18181B}
+.es-sr.good .k{color:#C2500A}.es-sr.good .m{color:#3F3F46}
+.es-sn .fn{font-size:.74rem;color:#71717A;margin:8px 0 0;line-height:1.35}
+.es-alc{background:#F4F4F5;border-radius:22px;padding:16px}
+.es-alc .row{display:flex;align-items:center;gap:12px}.es-alc .dots{display:flex;gap:6px}
+.es-alc .dots i{width:22px;height:22px;border-radius:11px;border:2px solid #D4D4D8;box-sizing:border-box}.es-alc .dots i.on{background:#18181B;border-color:#18181B}
+.es-alc.over .dots i.on{background:#DC2626;border-color:#DC2626}.es-alc.over b{color:#DC2626}
+.es-alc b{font-size:.98rem;color:#18181B}.es-alc p{margin:8px 0 0;font-size:.84rem;line-height:1.4;color:#71717A}
+.es-foot{margin:18px 4px 0;font-size:.84rem;color:#71717A;line-height:1.4}
 .zp-bk{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#E4E4E7}
 .zp-ver{text-align:center;font-size:.75rem;color:#A1A1AA;margin:28px 0 8px}
 .zp-bk3{grid-template-columns:1fr 1fr 1fr;border-top:1px solid #E4E4E7}
@@ -2123,7 +2152,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "90";
+const APP_V = "91";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2881,33 +2910,56 @@ function vVerlauf(I){
   <div class="zp-sec">Notiz zu Woche ${cur}</div>
   <input id="wnote" class="ev-note" data-act="wnote" data-w="${cur}" value="${esc(S.meta.weekNotes[cur]||"")}" placeholder="z. B. Weihnachtsfeier, Knie zwickt"></div>`;
 }
-/* Essen (v56, Variante A): Tagesrahmen mit Verteilung, Mahlzeiten, Regeln zum Wischen, Einkauf als Chips */
-const EV_RULES=[["Ein Teller, kein Nachschlag","Halber Teller Gemüse, ein Viertel Eiweiß, ein Viertel Beilage. Erst das Gemüse essen."],
-  ["Protein-Joker","Gibt es abends Pasta, Pizza oder Brotzeit, danach einen Shake: 30 g Whey mit Wasser, ca. 115 kcal und 24 g Protein."],
-  ["Heißhunger einplanen","Er kommt meist am Nachmittag. Den Pudding fest um 15 Uhr essen statt spontan zu snacken. Wenn doch: Gurke, Paprika, Skyr."],
-  ["Nur der Schnitt zählt","Täglich morgens wiegen, nur den 7-Tage-Schnitt bewerten. Zwei Wochen über dem Korridor: erst Alkohol und Snacks prüfen."],
-  ["Kein Ausgleichs-Hungern","Nach einem schlechten Tag einfach normal weitermachen."]];
+/* Essen (v91, Variante A "Dein Tag, live"): Kopf bleibt, darunter der heutige Tag, Snacks mit ihrem Preis, Alkohol der Woche.
+   Bausteine esSnacks/esAlc/esPlate sind eigenständig, damit eine Nachschlage-Variante sie wiederverwenden kann. */
+const ES_BAD=[["Kinder Riegel, groß",118],["Snickers",245],["Handvoll Gummibärchen",170],["Tüte Chips, 175 g",940]];
+const ES_GOOD=[["Skyr, 150 g",95,"16 g Protein, macht lange satt"],["Protein-Pudding",150,"20 g Protein"],["Gurke oder Paprika",25,"fast nichts, viel zu kauen"]];
+const ES_TIP={fr:"Der Shake bringt gleich ein Drittel deines Proteins.",mi:"Rohkost zuerst, sie füllt den Magen.",
+  sn:"Fest einplanen, bevor der Heißhunger kommt. Was ein Riegel dagegen kostet, steht unten bei Snacks.",
+  jo:"Das Abendessen hatte wenig Protein. Ein Shake mit Wasser holt es nach."};
+function esDef(){return Math.max(200,Math.round(planRate()*1100/50)*50)}
+function esKmK(){return .5*lastWeightBefore(add(today(),1))}
+function esPlate(){return `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#fff" stroke="#E4E4E7" stroke-width="2"/><path d="M40 6A34 34 0 0 0 40 74Z" fill="#D4D4D8"/><path d="M40 40V6A34 34 0 0 1 74 40Z" fill="#EF6414"/><path d="M40 40H74A34 34 0 0 1 40 74Z" fill="#71717A"/><text x="22" y="44" font-size="8" font-weight="700" fill="#0C0C0E" text-anchor="middle" font-family="system-ui">½</text></svg>`}
+function esSnacks(){const def=esDef(),kk=esKmK();
+  const km=k=>{const v=k/kk;return `${fmtN(v,v<10?1:0)} km Gehen`};
+  return `<div class="zp-sec">Snacks<span>was sie anrichten</span></div><div class="es-sn">
+  <h4>Kostet dich</h4>${ES_BAD.map(([n,k])=>{const p=Math.round(k/def*100);return `<div class="es-sr"><b>${esc(n)}</b><span class="k tnum">${fmtN(k,0)} kcal</span><div class="m"><i><u style="width:${Math.min(100,p)}%"></u></i>${p} % deines Tagesdefizits · ${km(k)}</div></div>`}).join("")}
+  <h4>Besser bei Heißhunger</h4>${ES_GOOD.map(([n,k,m])=>`<div class="es-sr good"><b>${esc(n)}</b><span class="k tnum">${fmtN(k,0)} kcal</span><div class="m">${esc(m)}</div></div>`).join("")}
+  <p class="fn">Werte ca. laut Packung. Dein Defizit liegt bei etwa ${fmtN(def,0)} kcal am Tag, 1 km Gehen verbrennt bei dir etwa ${fmtN(kk,0)} kcal.</p></div>`}
+function esAlc(I){const st=weekStats(Math.max(1,I.week||1)),n=st.drinkDays,over=n>2,def=esDef();
+  const t=n===0?"Noch kein Abend diese Woche":over?`${n} Abende, über dem Rahmen`:`${n} von 2 Abenden`;
+  return `<div class="zp-sec">Alkohol diese Woche</div><div class="es-alc${over?" over":""}"><div class="row"><div class="dots">${[...Array(Math.max(2,n))].map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div><b>${t}</b></div>
+   <p>3 Bier sind 630 kcal, ${630>=def?"also dein ganzes Defizit eines Tages":`gut ${Math.round(630/def*100)} % deines Tagesdefizits`}. Kein Vorrat im Haus.</p></div>`}
+function esMealP(x,m){const fd=((x&&x.food)||[]).filter(f=>f.m===m);if(fd.length)return fd.reduce((s,f)=>s+(f.p||0),0);if(((x&&x.meals)||{})[m]){const M=MEALS.find(z=>z.k===m);return M?M.p:0}if(m==="ab"&&x&&x.dinnerP)return DINNER_P[x.dinnerP].p;return 0}
+function esMealTxt(x,m,dflt){const fd=((x&&x.food)||[]).filter(f=>f.m===m&&f.t!=="Ausgelassen");if(fd.length)return fd.map(f=>f.t).join(", ");if(m==="ab"&&x&&x.dinnerP)return "Abendessen, "+DINNER_P[x.dinnerP].t.replace(/\s*\(.*\)/,"");return dflt}
 function vEssen(I){
-  const [lo,hi]=I.kcal,fix=MEALS.slice(0,3),fixK=fix.reduce((s,m)=>s+m.kcal,0),eve=Math.max(0,hi-fixK);
-  const items=SHOP.flatMap(([_,it])=>it),done=items.filter(it=>S.meta.shop[it[0]]).length,def=Math.round(planRate()*1100/50)*50;
-  const short=t=>t.replace(/\s*\(.*?\)\s*/g," ").trim();
-  return `<div class="fit zp ev">
-  ${PH({back:"#ich",title:"Essen",sub:`${protG()} g Protein am Tag`})}
+  const [lo,hi]=I.kcal,fix=MEALS.slice(0,3),fixK=fix.reduce((s,m)=>s+m.kcal,0),eve=Math.max(0,hi-fixK),eveR=Math.round(eve/5)*5;
+  const t=today(),x=S.days[key(t)]||{},h=hourNow(),ms=mealSum(x),pg=protG();
+  const R=[{m:"fr",t:"Morgens",d:"Shake mit Milch",k:fix[0].kcal,p:fix[0].p,till:11},
+    {m:"mi",t:"Mittags",d:"Leicht & Cross",k:fix[1].kcal,p:fix[1].p,till:14.5},
+    {m:"sn",t:"Snack um 15 Uhr",d:"Pudding oder Riegel",k:fix[2].kcal,p:fix[2].p,till:17},
+    {m:"ab",t:"Abends",d:`ca. ${fmtN(eveR,0)} kcal, normal essen`,k:eveR,p:"40–60",till:24}];
+  const abLow=mealDone(x,"ab")&&esMealP(x,"ab")<=30&&!((x.food||[]).some(f=>f.m==="sn"&&/Joker/.test(f.t)))&&!((x.meals||{}).jo);
+  if(abLow)R.push({m:"jo",t:"Protein-Joker",d:"30 g Whey mit Wasser",k:115,p:24,till:24,fm:"sn"});
+  const nowI=R.findIndex(r=>r.m==="jo"||(!mealDone(x,r.m)&&h<r.till));
+  const row=(r,i)=>{const done=r.m!=="jo"&&mealDone(x,r.m),skip=done&&mealSkipped(x,r.m),now=i===nowI;
+    const p=done?esMealP(x,r.m):r.p,sub=skip?"Ausgelassen":done?esMealTxt(x,r.m,r.d):r.d;
+    let extra="";if(now){if(r.m==="ab")extra=`<div class="es-plate">${esPlate()}<p>Ein Teller: halb Gemüse, ein Viertel Eiweiß, ein Viertel Beilage. Kein Nachschlag. Wenig Protein dabei? Dann danach der Protein-Joker.</p></div>`;
+      else extra=`<p class="tip">${ES_TIP[r.m]}</p>`;extra+=`<button class="es-go" data-fq="food" data-fm="${r.fm||r.m}">Eintragen</button>`}
+    return `<div class="es-ml${done?" done":""}${skip?" skip":""}${now?" now":""}"><span class="ck"></span><div><b>${esc(r.t)}</b><small>${esc(sub)}</small></div><div class="v tnum">${skip?"–":fmtN(r.k,0)}<small>${skip?"":p+" g"}</small></div>${extra}</div>`};
+  return `<div class="fit zp ev es">
+  ${PH({back:"#ich",title:"Essen",sub:`${pg} g Protein am Tag`})}
   <div class="zp-focus"><div class="zp-k">Dein Tagesrahmen</div>
    <div class="zp-kc tnum">${fmtN(lo,0)}–${fmtN(hi,0)}<small>kcal</small></div>
    <div class="ev-bar" aria-hidden="true">${fix.map((m,i)=>`<i style="flex:${m.kcal};background:${["#fff","#D4D4D8","#71717A"][i]}"></i>`).join("")}<i style="flex:${eve};background:#FF9A5C"></i></div>
-   <div class="ev-bl"><span>Morgens · Mittags · Snack</span><span style="color:#FF9A5C">Abends ca. ${fmtN(Math.round(eve/5)*5,0)}</span></div>
-   <div class="zp-fx"><div><b class="tnum" style="color:#FF9A5C">${protG()} g</b><span>Protein</span></div><div><b class="tnum">60 g</b><span>Fett, mindestens</span></div></div></div>
-  <div class="zp-sec">Dein Tag</div>
-  <div class="zp-grp">${fix.map(m=>`<div class="ev-meal"><b>${m.t}</b><span class="n tnum">${fmtN(m.kcal,0)}<small>${m.p} g</small></span><span class="d">${esc(m.d)}</span></div>`).join("")}
-   <div class="ev-meal on"><b>Abends</b><span class="n tnum">${fmtN(Math.round(eve/5)*5,0)}<small>40–60 g</small></span><span class="d">Normal essen. Ein Teller, halb Gemüse.</span></div></div>
-  <div class="zp-sec">Regeln</div>
-  ${gsHTML("ev-rules",EV_RULES.map(([t,d],i)=>gsCard("prot",String(i+1),t,`${i+1} von ${EV_RULES.length}`,`<p class="gr-p">${d}</p>`)))}
-  <div class="zp-sec">Alkohol</div>
-  <div class="zp-grp ev-alc"><span class="v tnum">630<small>kcal</small></span><b>3 Bier löschen einen ganzen Tag</b><span>Dein Defizit liegt bei ca. ${fmtN(def,0)} kcal. Höchstens 2 Abende, kein Vorrat.</span></div>
-  <div class="zp-sec">Einkauf<span class="tnum">${done} von ${items.length}</span></div>
-  <div class="ev-shop">${items.map(([k,t,d])=>`<button class="ev-chip ${S.meta.shop[k]?"on":""}" data-act="shopt" data-k="${k}" title="${esc(d)}" aria-pressed="${!!S.meta.shop[k]}">${esc(short(t))}</button>`).join("")}</div>
-  ${done?`<div class="ev-reset">${resetArmed?`<span>Alle Haken entfernen?</span><button data-act="shopreset">Ja, neue Woche</button><button data-act="shopcancel">Abbrechen</button>`:`<button data-act="shoparm">Neue Woche</button>`}</div>`:""}
+   <div class="ev-bl"><span>Morgens · Mittags · Snack</span><span style="color:#FF9A5C">Abends ca. ${fmtN(eveR,0)}</span></div>
+   <div class="zp-fx"><div><b class="tnum" style="color:#FF9A5C">${pg} g</b><span>Protein</span></div><div><b class="tnum">60 g</b><span>Fett, mindestens</span></div></div></div>
+  <div class="zp-sec">Heute<span><b class="tnum">${fmtN(ms.p,0)}</b> von ${pg} g Protein</span></div>
+  <div class="es-pbar"><i style="width:${Math.min(100,ms.p/pg*100)}%"></i></div>
+  <div class="es-day">${R.map(row).join("")}</div>
+  ${esSnacks()}
+  ${esAlc(I)}
+  <p class="es-foot">Schlechter Tag gewesen? Nicht hungern, morgen einfach normal weiter.</p>
   </div>`;
 }
 let resetArmed=false;
@@ -3553,7 +3605,7 @@ function runCoach(a){switch(a){case "w":sheetWeigh();break;case "eve":sheetEveni
 /* Schnelleintrag Drink (v47): ein Tipp zählt ein Getränk für heute */
 /* v81: Plus auf der Übersicht öffnet dasselbe Blatt wie das Plus-Menü, für den gewählten Tag */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fq]");if(!b)return;e.preventDefault();const d=b.dataset.sel?parseKey(b.dataset.sel):today(),q=b.dataset.fq;
-  if(q==="walk")sheetWalk(d);else if(q==="food")sheetFood(d);else if(q==="w")sheetWeigh(d);else if(q==="drink")sheetDrinks(d,true);else if(q==="k"){if(diff(d,today())===0)startTraining();else{sel=d;location.hash="kraft"}}});
+  if(q==="walk")sheetWalk(d);else if(q==="food")sheetFood(d,b.dataset.fm);else if(q==="w")sheetWeigh(d);else if(q==="drink")sheetDrinks(d,true);else if(q==="k"){if(diff(d,today())===0)startTraining();else{sel=d;location.hash="kraft"}}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-coach]");if(!b)return;e.preventDefault();runCoach(b.dataset.coach)});
 
 /* ---------- Trainingsmodus ---------- */
@@ -3962,7 +4014,7 @@ function vIch(I){const anim=!ichWas,st=ichState(),wk=info(today()).week;
   ${rv.length?`<div class="lt-sec ich-h">Wochenrückblicke</div><div class="rvl">${rv.map(w=>`<button data-rvopen="${w}">Woche ${w}</button>`).join("")}</div>`:""}
   <div class="lt-sec ich-h">Mehr</div><div class="ich-list">
    ${row('href="#plan"',ICH_IC.book,"Ziele & Plan","Gewicht, Gehen, Protein, Kraft")}
-   ${row('href="#essen"',ICH_IC.food,"Essensplan und Einkaufsliste","")}
+   ${row('href="#essen"',ICH_IC.food,"Essen","Dein Tag, Snacks, Alkohol")}
    ${row('href="#verlauf"',ICH_IC.chart,"Verlauf und Wochen","Alle Tage im Detail")}
    ${row('href="#" data-waisthelp=""',ICH_IC.tape,"Messhilfe Bauchumfang","So misst du jeden Montag gleich")}
    ${row('href="#" data-demo="start"',ICH_IC.spark,"Effekte-Labor","Beispieltag durchspielen, deine Daten bleiben unberührt")}
@@ -4137,7 +4189,7 @@ function vTag(I){const d=sel,k=key(d),x=S.days[k]||{},t=today(),isT=hIsT(d),fut=
   const a=avg7(d),a14=avg7(add(d,-14));let hint="";
   if(isT&&I.inPlan&&a&&a14&&a.n>=4&&a14.n>=4&&a.v>=a14.v-0.05&&I.idx>=20&&hintDay!==k){hintDay=k;setTimeout(()=>appHint(`Schnitt seit 14 Tagen bei ${fmtN(a.v)} kg`,"Prüf Drinks und Abendportionen.","warn",6000),900)}
   const waistRow=`<button class="hrow" data-waisthelp="${isMon(d)?k:""}">${icn("tape","accent")}<div><b>Bauchumfang messen</b><span class="s">So geht es, Schritt für Schritt</span></div>${HI.chev}</button>`;
-  const note=waistRow+`<button class="hrow" data-hd="note">${icn("note","accent")}<div><b>Notiz</b><span class="s">${x.note?esc(x.note):"Schlaf, Stimmung, Beschwerden"}</span></div>${HI.chev}</button><a class="hrow" href="#essen" style="text-decoration:none">${icn("food","walk")}<div><b>Essensplan und Einkaufsliste</b><span class="s">Was es gibt und was fehlt</span></div>${HI.chev}</a>`;
+  const note=waistRow+`<button class="hrow" data-hd="note">${icn("note","accent")}<div><b>Notiz</b><span class="s">${x.note?esc(x.note):"Schlaf, Stimmung, Beschwerden"}</span></div>${HI.chev}</button><a class="hrow" href="#essen" style="text-decoration:none">${icn("food","walk")}<div><b>Essen</b><span class="s">Dein Tag, Snacks, Alkohol</span></div>${HI.chev}</a>`;
   return `<div class="hday">${head}${fstack}<div class="hlbl">${isT?"Dein Tag":"Dieser Tag"}</div><div class="tc-list">${tiles}</div>${hint}${note}</div>`}
 function sheetKmF(f,d){const x=S.days[key(d)]||{},v=x[f]||0;
   openSheet(`<div class="sh-h"><h2>${f==="am"?"Gehen am Morgen":"Gehen am Nachmittag"}</h2><p>Bisher ${fmtN(v,v%1?1:0)} km</p></div><div class="kmchips">${[1,2.5,5].map(q=>`<button data-km="${q}">+${fmtN(q,q%1?1:0)}<small>km</small></button>`).join("")}<button class="zero" data-km="0">0<small>zurück</small></button></div>`,b=>{
