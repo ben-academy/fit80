@@ -1,7 +1,16 @@
-// Offline-Cache: App-Hülle zuerst aus dem Netz, sonst aus dem Cache
-const C="fit80-v45";
+// Offline-Cache (v94): App sofort aus dem Cache starten, im Hintergrund die neue Fassung holen.
+// Hat sich index.html geändert, bekommt die offene Seite eine Nachricht und lädt neu, solange sie noch startet.
+const C="fit80-v46";
 const FILES=["./","./index.html","./manifest.webmanifest","./icons/apple-touch-icon-180.png","./icons/fit80-icon-192.png","./icons/fit80-icon-512.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"no-cache"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;
-  e.respondWith(fetch(e.request.url,{cache:"no-cache"}).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(m=>m||caches.match("./index.html"))))});
+const tag=r=>r&&(r.headers.get("etag")||r.headers.get("last-modified")||"");
+self.addEventListener("fetch",e=>{const rq=e.request;if(rq.method!=="GET"||new URL(rq.url).origin!==location.origin)return;
+  const nav=rq.mode==="navigate";const key=nav?"./index.html":rq;
+  e.respondWith(caches.open(C).then(c=>c.match(key,{ignoreSearch:true}).then(hit=>{
+    const net=fetch(nav?"./index.html":rq.url,{cache:"no-cache"}).then(r=>{if(r.ok){const cp=r.clone();
+        e.waitUntil(c.put(key,cp).then(()=>{if(nav&&hit&&tag(hit)!==tag(r))return self.clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>cs.forEach(cl=>cl.postMessage({t:"fit80-update"})))}))}
+      return r});
+    if(hit){e.waitUntil(net.catch(()=>{}));return hit}
+    return net.catch(()=>c.match("./index.html"));
+  })))});

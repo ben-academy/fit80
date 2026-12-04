@@ -14,8 +14,6 @@
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Fitness 2027</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Light-only by choice . Layout: iPhone-first app shell. Summary dashboard on top, colour-coded by area (weight blue, walking orange, strength green, alcohol amber); bottom tab bar on phones, side rail on desktop. */
 :root{
@@ -2155,7 +2153,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "93";
+const APP_V = "94";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -4491,7 +4489,10 @@ setTimeout(()=>{try{sealCheck()}catch(e){}},2500);
 </script>
 
 <script>
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{})})}
+if("serviceWorker" in navigator){const T0=Date.now();let touched=false;addEventListener("pointerdown",()=>{touched=true},{once:true,capture:true});
+ navigator.serviceWorker.addEventListener("message",e=>{if(!e.data||e.data.t!=="fit80-update")return;let rl=null;try{rl=sessionStorage.getItem("fit80.rl")}catch(x){}
+  if(!touched&&Date.now()-T0<8000&&!rl){try{sessionStorage.setItem("fit80.rl","1")}catch(x){}location.reload()}else if(typeof appHint==="function")appHint("Neue Version geladen","Beim nächsten Start ist sie da","info",3500)});
+ window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{})})}
 /* Erster Start: eigene Werte eintragen lassen */
 window.addEventListener("load",()=>setTimeout(()=>{try{if(localStorage.getItem("fit.firstRun"))return;localStorage.setItem("fit.firstRun","1");
  if(typeof S!=="undefined"&&S.meta&&typeof S.meta.startW==="number")return;location.hash="#plan";
