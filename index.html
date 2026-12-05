@@ -2084,8 +2084,8 @@ function poseAt(X,v){if(X.keys){const n=X.keys.length-1,i=Math.min(n-1,Math.max(
  return mixPose({...X.a,far:X.far},{...X.b,far:X.far},v)}
 const vMax=X=>X.keys?X.keys.length-1:1;
 // Zeitablauf einer Wiederholung: [Name, Dauer s, von, nach]
-function phaseAt(X,sec){const T=X.tempo.reduce((s,p)=>s+p[1],0);let t=sec%T;for(const p of X.tempo){if(t<p[1]){const q=t/p[1];const pose=lerp(p[2],p[3],ee(q));let ten;if(X.keys)ten=p[2]===p[3]?.6:.45+.5*Math.sin(Math.PI*q);else if(X.tension==="hold")ten=.55+.45*(p[2]<p[3]?ee(q):1-ee(q));else{const up=p[2]>p[3];ten=up?Math.max(pose,.55+.45*Math.sin(Math.PI*q)):pose*.85}
- return {pose,label:p[0],q,dur:p[1],ten}}t-=p[1]}return {pose:0,label:"",q:0,ten:0}}
+function phaseAt(X,sec){const T=X.tempo.reduce((s,p)=>s+p[1],0);let t=sec%T,side=0;for(const p of X.tempo){if(t<p[1]){const q=t/p[1];if(p[4]==="flip")return {pose:p[2],label:p[0],q,dur:p[1],ten:0,side:side^(q>=.5?1:0),op:Math.abs(Math.cos(Math.PI*q))};const pose=lerp(p[2],p[3],ee(q));let ten;if(X.keys)ten=p[2]===p[3]?.6:.45+.5*Math.sin(Math.PI*q);else if(X.tension==="hold")ten=.55+.45*(p[2]<p[3]?ee(q):1-ee(q));else{const up=p[2]>p[3];ten=up?Math.max(pose,.55+.45*Math.sin(Math.PI*q)):pose*.85}
+ return {pose,label:p[0],q,dur:p[1],ten,side}}if(p[4]==="flip")side^=1;t-=p[1]}return {pose:0,label:"",q:0,ten:0}}
 
 const EXS={
  squat:{n:"Goblet Squat",props:[],
@@ -2113,8 +2113,10 @@ const EXS={
   b:{pivot:[38.0,99.4],hip:[78.99,97.11],sh:[117.88,94.93],head:-4,legN:{at:[38.0,99.4],bend:-1,foot:70},armN:{at:[104.20,106.50],bend:1}},
   track:"sh",mus:[["armN","up"],["torso",0,.4]],tempo:[["Bereit",.6,0,0],["Absenken · einatmen",2.4,0,1],["Kurz halten",.4,1,1],["Wegdrücken · ausatmen",1,1,0]]},
  lunge:{n:"Ausfallschritte nach hinten",props:[],both:1,halo:1,far:[0,0],
-  keys:[{hip:[77.5,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1,foot:0},legF:{at:[78,106],bend:-1,foot:0},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},{hip:[71,71.5],sh:[72.2,35.5],head:0,legN:{at:[79.5,106],bend:-1,foot:0},legF:{at:[57,99.5],bend:-1,foot:25},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},{hip:[63.5,81.5],sh:[65.3,46],head:0,legN:{at:[80,106],bend:-1,foot:0},legF:{at:[43,101.5],bend:-1,foot:40},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}}],
-  track:"hip",mus:[["legN","up"]],tempo:[["Bereit",.6,0,0],["Schritt zurück · einatmen",2.2,0,2],["Unten halten",.4,2,2],["Hochdrücken · ausatmen",1.4,2,0]]},
+  /* v102: abwechselnd. 0/1 Bein N hinten, 2 Stand, 3/4 Bein F hinten; Muskel leuchtet am vorderen Bein */
+  keys:[{hip:[63.5,81.5],sh:[65.3,46],head:0,legF:{at:[80,106],bend:-1,foot:0},legN:{at:[43,101.5],bend:-1,foot:40},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},{hip:[71,71.5],sh:[72.2,35.5],head:0,legF:{at:[79.5,106],bend:-1,foot:0},legN:{at:[57,99.5],bend:-1,foot:25},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},{hip:[77.5,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1,foot:0},legF:{at:[78,106],bend:-1,foot:0},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},{hip:[71,71.5],sh:[72.2,35.5],head:0,legN:{at:[79.5,106],bend:-1,foot:0},legF:{at:[57,99.5],bend:-1,foot:25},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},{hip:[63.5,81.5],sh:[65.3,46],head:0,legN:{at:[80,106],bend:-1,foot:0},legF:{at:[43,101.5],bend:-1,foot:40},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}}],
+  musK:v=>v<2?[["legF","up"]]:[["legN","up"]],
+  track:"hip",mus:[["legN","up"]],tempo:[["Bereit",.6,2,2],["Schritt zurück · einatmen",2.2,2,4],["Unten halten",.4,4,4],["Hochdrücken · ausatmen",1.4,4,2],["Bein wechseln",.6,2,2],["Schritt zurück · einatmen",2.2,2,0],["Unten halten",.4,0,0],["Hochdrücken · ausatmen",1.4,0,2]]},
  press:{n:"Schulterdrücken",props:[],halo:1,vb:"2 -8 156 116",
   keys:[{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[10.3,2.9],bend:1,db:"end"}},{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[9.6,12],bend:1,db:"end"}},{hip:[78,66.2],sh:[78.5,30],head:-4,legN:{at:[79,106],bend:-1},armN:{rel:[7.4,21],bend:1,db:"end"}},{hip:[78,66.2],sh:[78.5,30],head:-8,legN:{at:[79,106],bend:-1},armN:{rel:[4.2,27.4],bend:1,db:"end"}},{hip:[78,66.2],sh:[78.5,30],head:-10,legN:{at:[79,106],bend:-1},armN:{rel:[1.5,29.9],bend:1,db:"end"}}],
   track:"armN",mus:[["armN","up"]],tempo:[["Bereit",.5,0,0],["Hochdrücken · ausatmen",1.2,0,4],["Oben kurz halten",.4,4,4],["Absenken · einatmen",2.2,4,0]]},
@@ -2141,9 +2143,11 @@ const EXS={
   keys:[{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[1.5,-29.8],bend:1,db:"perp"}},{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[13.6,-22.8],bend:1,db:"perp"}},{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[15.5,-15.5],bend:1,db:"perp"}},{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[10.3,-4.4],bend:1,db:"perp"}},{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[1.5,29.6],bend:1,db:"perp"}},{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[-6,2],bend:1,db:"perp"}}],
   mus:[["armN","up"]],tempo:[["Bereit",.5,0,0],["Curl · ausatmen",1.2,0,3],["Absenken · einatmen",2,3,0],["Hoch",1.6,0,4],["Beugen · einatmen",1.8,4,5],["Strecken · ausatmen",1.1,5,4],["Ab",1.6,4,0]]},
  deadbug:{n:"Dead Bug",props:[],both:1,far:[0,0],
-  a:{hip:[58,106.8],sh:[87,106.8],head:-16,legN:{at:[38,85.8],bend:1,foot:-90},legF:{at:[38,85.8],bend:1,foot:-90},armN:{at:[87,76.81],bend:1},armF:{at:[87,76.81],bend:1}},
-  b:{hip:[58,106.8],sh:[87,106.8],head:-16,legN:{at:[38,85.8],bend:1,foot:-90},legF:{at:[17.6,99.7],bend:1,foot:-100},armN:{at:[105,82.5],bend:1},armF:{at:[87,76.81],bend:1}},
-  mus:[["torso",.15,.85]],tempo:[["Bereit",.5,0,0],["Strecken · ausatmen",2,0,1],["Kurz halten",.4,1,1],["Zurück · einatmen",1.5,1,0]]}};
+  /* v102: abwechselnd. 0 nahes Bein + fernen Arm gestreckt, 1 Start, 2 fernes Bein + nahen Arm gestreckt */
+  keys:[{hip:[58,106.8],sh:[87,106.8],head:-16,legN:{at:[17.6,99.7],bend:1,foot:-100},legF:{at:[38,85.8],bend:1,foot:-90},armN:{at:[87,76.81],bend:1},armF:{at:[105,82.5],bend:1}},
+   {hip:[58,106.8],sh:[87,106.8],head:-16,legN:{at:[38,85.8],bend:1,foot:-90},legF:{at:[38,85.8],bend:1,foot:-90},armN:{at:[87,76.81],bend:1},armF:{at:[87,76.81],bend:1}},
+   {hip:[58,106.8],sh:[87,106.8],head:-16,legN:{at:[38,85.8],bend:1,foot:-90},legF:{at:[17.6,99.7],bend:1,foot:-100},armN:{at:[105,82.5],bend:1},armF:{at:[87,76.81],bend:1}}],
+  mus:[["torso",.15,.85]],tempo:[["Bereit",.5,1,1],["Strecken · ausatmen",2,1,2],["Kurz halten",.4,2,2],["Zurück · einatmen",1.5,2,1],["Andere Seite · ausatmen",2,1,0],["Kurz halten",.4,0,0],["Zurück · einatmen",1.5,0,1]]}};
 
 const COL={light:{near:"#18181B",far:"#B4B4BB",skin:"#18181B",prop:"#F4F4F5",propL:"#D4D4D8",floor:"#E4E4E7",sh:"rgba(0,0,0,.07)",db:"#12C2B0",dbD:"#0B8E82",ghost:"#18181B"},
  dark:{bg:"#18181B",floorS:"#3F3F46",near:"#FFFFFF",far:"#71717A",skin:"#FFFFFF",prop:"#27272A",propL:"#3F3F46",floor:"#3F3F46",sh:"rgba(255,255,255,.06)",db:"#12C2B0",dbD:"#5FE6D6",ghost:"#FFFFFF"}};
@@ -2190,6 +2194,7 @@ function exSVG(key,sec,opt={}){const X=EXS[key],C=COL[opt.theme||"light"],ph=pha
   const e0=pts[0],e1=pts[16];g+=`<circle cx="${e0[0].toFixed(1)}" cy="${e0[1].toFixed(1)}" r="1.4" fill="${C.db}" opacity=".6"/><circle cx="${e1[0].toFixed(1)}" cy="${e1[1].toFixed(1)}" r="1.4" fill="${C.db}" opacity=".6"/>`;return g})
  if(opt.ghost)g+=cached(key+"|ghost|"+(opt.theme||"light"),()=>{const G=solve(poseAt(X,1));return `<g opacity=".08">${figure(G,{...C,far:C.ghost,near:C.ghost,skin:C.ghost,db:C.ghost,dbD:C.ghost},X)}</g>`});
  g+=figure(S,C,X.musK?{...X,mus:X.musK(ph.pose)}:X,null,opt.muscle===false?null:ph.ten);
+ if(ph.side)g=`<g transform="translate(160 0) scale(-1 1)">${g}</g>`;if(ph.op!=null&&ph.op<1)g=`<g opacity="${ph.op.toFixed(3)}">${g}</g>`;
  const vb0=opt.crop||X.vb||"14 16 132 98";
  const vb=vb0;return {svg:`<svg viewBox="${vb}" aria-hidden="true">${g}</svg>`,label:ph.label,q:ph.q,dur:ph.dur}}
 
@@ -2197,7 +2202,7 @@ return {exSVG,exPhase,EXS}})();
 let figT0=performance.now();
 // Tempo-Leiste: alle Abschnitte einer Wiederholung nebeneinander, ein Punkt wandert hindurch
 function kxTmp(el,sec){const X=FIG.EXS[el.dataset.ftmp],T=X.tempo.reduce((a,p)=>a+p[1],0),tt=sec%T;
- if(!el._b){el._b=1;let a=0;el.innerHTML=`<div class="kb-tr">${X.tempo.map(p=>{const w=p[1]/T*100,mv=p[2]!==p[3];const lab=mv&&!X.timer?`<span${a+w>75?' style="left:auto;right:0"':""}>${esc(p[0].split(" · ")[0])}</span>`:"";a+=w;return `<div class="kb-s ${mv?"mv":"h"}" style="width:${w}%"><i></i>${lab}</div>`}).join("")}<b class="kb-ph"></b></div>${X.timer?`<div class="kb-cap">Ruhig halten, gleichmäßig atmen</div>`:""}`;el._ss=[...el.querySelectorAll(".kb-s")];el._ph=el.querySelector(".kb-ph");requestAnimationFrame(()=>{let last=-1e9;[...el.querySelectorAll("span")].forEach(sp=>{const r=sp.getBoundingClientRect();if(r.left<last+6)sp.style.visibility="hidden";else last=r.right})});}
+ if(!el._b){el._b=1;let a=0;el.innerHTML=`<div class="kb-tr">${X.tempo.map(p=>{const w=p[1]/T*100,mv=p[2]!==p[3];const lab=(mv||p[4]==="flip")&&!X.timer?`<span${a+w>75?' style="left:auto;right:0"':""}>${esc(p[0].split(" · ")[0])}</span>`:"";a+=w;return `<div class="kb-s ${mv?"mv":"h"}" style="width:${w}%"><i></i>${lab}</div>`}).join("")}<b class="kb-ph"></b></div>${X.timer?`<div class="kb-cap">Ruhig halten, gleichmäßig atmen</div>`:""}`;el._ss=[...el.querySelectorAll(".kb-s")];el._ph=el.querySelector(".kb-ph");requestAnimationFrame(()=>{let last=-1e9;[...el.querySelectorAll("span")].forEach(sp=>{const r=sp.getBoundingClientRect();if(r.left<last+6)sp.style.visibility="hidden";else last=r.right})});}
  el._ph.style.left=(tt/T*100).toFixed(2)+"%";let a=0;X.tempo.forEach((p,i)=>{const on=tt>=a&&tt<a+p[1],s2=el._ss[i];if(s2._on!==on){s2._on=on;s2.classList.toggle("on",on)}a+=p[1]})}
 function figLoop(T){const sec=(T-figT0)/1000,H=innerHeight,Wd=innerWidth;
  document.querySelectorAll("[data-fig]").forEach(el=>{const r=el.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>H||r.right<0||r.left>Wd)return;const o=FIG.exSVG(el.dataset.fig,sec,{theme:el.dataset.theme});if(el._s!==o.svg){el.innerHTML=o.svg;el._s=o.svg}});
@@ -2223,7 +2228,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "101";
+const APP_V = "102";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
