@@ -1321,6 +1321,8 @@ html,body{overflow-x:clip;overscroll-behavior:none}
 .train .tm-ring b{color:#fff}
 .tm-nx{display:flex;align-items:center;gap:12px;background:#1A1A1E;border-radius:20px;padding:10px 14px;width:100%;text-align:left;margin-top:auto}
 .tm-nxf{width:64px;height:48px;flex:none}
+.tm-rest{width:min(70vw,240px);aspect-ratio:132/98;margin:2px 0 -10px}.tm-rest svg{display:block;width:100%;height:100%}
+@media(max-height:740px){.tm-rest{display:none}}
 .tm-nxf svg{width:100%;height:100%}
 .tm-nx small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8E8E96}
 .tm-nx b{display:block;font-size:.98rem;color:#fff}
@@ -2129,7 +2131,7 @@ function solve(P){const hip=P.hip,dirT=sub(P.sh,hip),u=mul(dirT,1/len(dirT)),sh=
  const hr=(P.head||0)*Math.PI/180,hu=[u[0]*Math.cos(hr)-u[1]*Math.sin(hr),u[0]*Math.sin(hr)+u[1]*Math.cos(hr)],head=add(sh,mul(hu,RIG.neck));
  const tgt=t=>t.at;
  const out={hip,sh,head,u,limbs:{}};
- ["legF","legN"].forEach(k=>{const L=P[k];if(!L)return;const off=k==="legF"?(P.far||[2.5,-1]):[0,0];const h=add(hip,off);const [K,F]=ik(h,L.at,RIG.thigh,RIG.shin,L.bend);
+ ["legF","legN"].forEach(k=>{const L=P[k];if(!L)return;const off=k==="legF"?(P.farL||P.far||[2.5,-1]):[0,0];const h=add(hip,off);const [K,F]=ik(h,L.at,RIG.thigh,RIG.shin,L.bend);
   const fa=(L.foot||0)*Math.PI/180;out.limbs[k]={a:h,j:K,e:F,toe:add(F,[RIG.foot*Math.cos(fa),RIG.foot*Math.sin(fa)])}});
  ["armF","armN"].forEach(k=>{const L=P[k];if(!L)return;const off=k==="armF"?(P.far||[2.5,-1]):[0,0];const s=add(sh,off);const T=add(tgt(L),off);const [E,H]=ik(s,T,RIG.up,RIG.fore,L.bend);out.limbs[k]={a:s,j:E,e:H,db:L.db}});
  return out}
@@ -2245,7 +2247,7 @@ function propsSVG(X,C){return X.props.map(p=>{if(p[0]==="bench")return `<rect x=
 const _cache={};function cached(k,f){return _cache[k]!==undefined?_cache[k]:(_cache[k]=f())}
 let FLOOR="short";
 function exPhase(key,sec){return phaseAt(EXS[key],sec)}
-function exSVG(key,sec,opt={}){const X=EXS[key],C=COL[opt.theme||"light"],ph=phaseAt(X,sec);
+function exSVGold(key,sec,opt={}){const X=EXS[key],C=COL[opt.theme||"light"],ph=phaseAt(X,sec);
  const P=poseAt(X,ph.pose),S=solve(P);
  const xs=[S.hip[0],S.sh[0],S.head[0]];const cx=(Math.min(...xs,S.limbs.legN?S.limbs.legN.toe[0]:80)+Math.max(...xs))/2;
  let g="";const fl=opt.floor||FLOOR;
@@ -2263,14 +2265,151 @@ function exSVG(key,sec,opt={}){const X=EXS[key],C=COL[opt.theme||"light"],ph=pha
  const vb0=opt.crop||X.vb||"14 16 132 98";
  const vb=vb0;return {svg:`<svg viewBox="${vb}" aria-hidden="true">${g}</svg>`,label:ph.label,q:ph.q,dur:ph.dur}}
 
-return {exSVG,exPhase,EXS}})();
+
+/* ===== Figuren mit Gesicht (v108) =====
+   Großer offener Kopf direkt auf den Schultern, beide Arme und Beine, dünne Linien, weiche Knie,
+   Füße "Nur Spitze", Hände "Flache Finger". Gesicht folgt den Abschnitten: einatmen = konzentriert,
+   halten = angestrengt, ausatmen = Zähne zusammen, danach Erleichterung. */
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),sm=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
+const f2=n=>n.toFixed(2);
+// Phase für Gesicht und Bewegung. nat=natürlichere Bewegung (Stufe B/C)
+// Rollen je Abschnitt aus dem Text: Anstrengung (ausatmen), leicht (einatmen), halten, bereit/wechseln
+function roles(X){if(X._roles)return X._roles;const n=X.tempo.length;const R=X.tempo.map(p=>{const mv=p[2]!==p[3];if(/Bereit|wechseln|^Hoch$|^Ab$/.test(p[0]))return "ready";if(!mv)return "hold";return /ausatmen/.test(p[0])?"eff":"easy"});
+ // Anstrengung zuerst (Ziehen, Drücken, danach halten) oder zuletzt (Liegestütz, Kniebeuge)
+ const first=R.map((r,i)=>r==="eff"&&R[(i+1)%n]==="hold");return X._roles={R,first}}
+function fphase(X,sec,nat,o={}){const {R,first}=roles(X),n=R.length;const easyPrevRelief=i=>{const a=(i+n-1)%n,b=(a+n-1)%n,c=(b+n-1)%n;return R[b]==="hold"&&R[c]==="eff"&&first[c]};const tempo=X.tempo.map((p,i)=>R[i]==="eff"&&o.slow?[p[0],p[1]*o.slow,p[2],p[3]]:p);
+ const T=tempo.reduce((s,p)=>s+p[1],0);let t=sec%T;
+ for(let i=0;i<n;i++){const p=tempo[i];if(t<p[1]){const q=t/p[1],ro=R[i],prv=(i+n-1)%n,ex=/ausatmen/.test(p[0]);
+   let e=ee(q);if(nat&&ro==="eff")e=ee(Math.pow(q,1.45));
+   let pose=lerp(p[2],p[3],e);let s=0,r=0,puff=0,trem=0;
+   const effFirstHere=ro==="eff"&&first[i],holdAfterEff=ro==="hold"&&R[prv]==="eff"&&first[prv],easyAfterHold=ro==="easy"&&R[prv]==="hold"&&R[(prv+n-1)%n]==="eff"&&first[(prv+n-1)%n];
+   if(X.timer){s=.86+.08*Math.sin(Math.PI*q);puff=ex?sm(.2,.6,q)*(1-sm(.75,1,q)):0;trem=nat?.5:0}
+   else if(ro==="ready"){if(R[prv]==="eff"&&!first[prv]){r=1-sm(0,1,q);puff=1-sm(0,.8,q)}else if(R[prv]==="easy"&&!easyPrevRelief(i)){s=.58*(1-sm(0,.6,q))}}
+   else if(effFirstHere){s=sm(0,.6,q);puff=ex?sm(.3,.8,q):0;trem=nat?sm(.5,1,q)*.6:0}
+   else if(holdAfterEff){s=1;puff=1-sm(0,.45,q);trem=nat?(.6+.4*sm(0,.3,q))*(1-sm(.75,1,q)):0}
+   else if(easyAfterHold){s=1-sm(0,.45,q);r=sm(.1,.45,q)*(1-sm(.7,1,q))}
+   else if(ro==="easy"){s=.18*sm(0,.25,q)+.4*q;if(R[prv]==="eff"&&!first[prv]){r=1-sm(0,.6,q);puff=1-sm(0,.5,q);s*=sm(.3,.8,q)}}
+   else if(ro==="hold"){s=.6+.4*q;trem=nat?q:0}
+   else{const s0=R[prv]==="hold"?1:R[prv]==="easy"?.58:0;s=(q<.55?1:1-sm(.55,.85,q))*lerp(s0,1,sm(0,.3,q));r=sm(.62,.95,q);puff=sm(.5,.8,q);trem=nat?(1-sm(.2,.55,q)):0}
+   trem*=(o.trem||1);
+   if(trem&&!X.timer)pose=cl(pose+.022*trem*Math.sin(sec*2*Math.PI*13),0,vMax(X));
+   let ten;if(X.keys)ten=p[2]===p[3]?.6:.45+.5*Math.sin(Math.PI*q);else if(X.tension==="hold")ten=.55+.45*(p[2]<p[3]?ee(q):1-ee(q));else{const up=p[2]>p[3];ten=up?Math.max(pose,.55+.45*Math.sin(Math.PI*q)):pose*.85}
+   return {pose,label:p[0],s,r,puff,ten,trem}}t-=p[1]}return {pose:0,label:"",s:0,r:0,puff:0,ten:0,trem:0}}
+// Blinzeln alle ~3,4 s (nur wenn entspannt)
+const blinkAt=sec=>{const t=(sec+.7)%3.4;return t<.14?Math.sin(Math.PI*t/.14):0};
+function faceSVG(Hc,R,F,C,o={}){const k=R/8.2,ox=Hc[0]+(o.cx!=null?o.cx:1.1)*k,oy=Hc[1]+.5*k,P=(x,y)=>f2(ox+x*k)+" "+f2(oy+y*k);
+ const ink=C.near,sw=f2(1.0*k*(o.bold||1));let g="";const s=F.s,r=F.r;
+ // Augen
+ [-1,1].forEach(sd=>{const ex=2.65*sd,ey=-.6;
+  if(r>.5)g+=`<path d="M${P(ex-1.25,ey+.45)} Q${P(ex,ey-1.15)} ${P(ex+1.25,ey+.45)}" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linecap="round"/>`;
+ else if(false){}
+  else{const ry=Math.max(.14,1.05*(1-(F.blink||0))*(1-.3*s));g+=`<ellipse cx="${f2(ox+ex*k)}" cy="${f2(oy+ey*k)}" rx="${f2(1.0*k)}" ry="${f2(ry*k)}" fill="${ink}"/>`}
+  // Brauen
+  if(!o.noBrow){const yi=-3.55+2.15*s-.45*r,yo=-3.45-.4*s-.75*r;g+=`<path d="M${P(4.25*sd,yo)} L${P(1.35*sd,yi)}" stroke="${ink}" stroke-width="${sw}" stroke-linecap="round"/>`}});
+ // Mund
+ const my=3.05,gr=sm(.7,.8,s);
+ if(gr<1){const c=.35+.8*r-.5*s,w=1.9+.5*r-.3*s;g+=`<path d="M${P(-w,my)} Q${P(0,my+1.8*c)} ${P(w,my)}" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linecap="round" opacity="${f2(1-gr)}"/>`}
+ if(gr>0){const x0=ox-2.3*k,y0=oy+1.95*k,w=4.6*k,h=2.2*k;g+=`<g opacity="${f2(gr)}"><rect x="${f2(x0)}" y="${f2(y0)}" width="${f2(w)}" height="${f2(h)}" rx="${f2(.8*k)}" fill="${C.bg||"#fff"}" stroke="${ink}" stroke-width="${f2(.62*k*(o.bold||1))}"/><path d="M${f2(x0+.4*k)} ${f2(y0+h/2)} H${f2(x0+w-.4*k)} M${f2(x0+w/3)} ${f2(y0+.25*k)} V${f2(y0+h-.25*k)} M${f2(x0+2*w/3)} ${f2(y0+.25*k)} V${f2(y0+h-.25*k)}" stroke="${ink}" stroke-width="${f2(.42*k*(o.bold||1))}"/></g>`}
+ // Ausatmen: drei kurze Striche vor dem Mund, außerhalb des Kopfes
+ if(F.puff>.02&&!o.noPuff){const a=F.puff;g+=`<g opacity="${f2(a*.55)}" stroke="${ink}" stroke-width="${f2(.95*k)}" stroke-linecap="round">`;
+  [[-.35,0],[0,1],[.35,.5]].forEach(([dy,d])=>{const x1=Hc[0]+(R+1.6+d*.6)*1+ (1-a)*1.5,y1=oy+(my+dy*4)*k;g+=`<path d="M${f2(x1)} ${f2(y1)} l${f2(2.4*k)} ${f2(dy*1.6*k)}"/>`});g+=`</g>`}
+ // Schweißtropfen bei voller Anstrengung (nur Stufe B/C)
+ if(o.sweat&&F.s>.85){const a=sm(.85,1,F.s),dx=-R*.95-(1-a)*.5,dy=-R*.25+(1-a)*1.2;const x=Hc[0]+dx,y=Hc[1]+dy;
+  g+=`<path d="M${f2(x)} ${f2(y-2.2*k)} C${f2(x-1.5*k)} ${f2(y-.2*k)} ${f2(x-1.4*k)} ${f2(y+1.2*k)} ${f2(x)} ${f2(y+1.2*k)} C${f2(x+1.4*k)} ${f2(y+1.2*k)} ${f2(x+1.5*k)} ${f2(y-.2*k)} ${f2(x)} ${f2(y-2.2*k)} Z" fill="${C.bg||"#fff"}" stroke="${ink}" stroke-width="${f2(.9*k)}" stroke-linejoin="round" opacity="${f2(a)}"/>`}
+ return g}
+// Weiche Linie durch Punkte (Catmull-Rom als Bezier)
+function smoothD(p){let d=`M${f2(p[0][0])} ${f2(p[0][1])}`;for(let i=0;i<p.length-1;i++){const p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=` C${f2(c1[0])} ${f2(c1[1])} ${f2(c2[0])} ${f2(c2[1])} ${f2(p2[0])} ${f2(p2[1])}`}return d}
+const spath=(p,w,c)=>`<path d="${smoothD(p)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// Knie: Ecke wird stetig mit der Beugung gerundet (kein Umschalten)
+function kneeP(a,j,e,w,col){const u1=sub(j,a),u2=sub(e,j),l1=len(u1),l2=len(u2),n1=mul(u1,1/l1),n2=mul(u2,1/l2);let an=Math.acos(Math.max(-1,Math.min(1,n1[0]*n2[0]+n1[1]*n2[1])));
+ const rr=Math.min(5.5,an*6,l1*.4,l2*.4),p1=sub(j,mul(n1,rr)),p2=add(j,mul(n2,rr));
+ return `<path d="M${f2(a[0])} ${f2(a[1])} L${f2(p1[0])} ${f2(p1[1])} Q${f2(j[0])} ${f2(j[1])} ${f2(p2[0])} ${f2(p2[1])} L${f2(e[0])} ${f2(e[1])}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`}
+// Fuß: vom Knöchel weich nach unten, Zehen liegen flach und zeigen nach vorn (zum Kopf)
+function footPts(L){const d=sub(L.toe,L.e),n=len(d),u=mul(d,1/n);const mid=add(L.e,mul(u,n*.55));const tip=[L.toe[0]+1.7,Math.min(107.4,L.toe[1]+.9)];return [mid,tip]}
+// Figur mit offenem Kopf und Gesicht
+function figFace(S,C,X,ten,R,F,o){let g="";const sw=o.both?2.1:SW.near,swT=o.both?2.2:SW.torso;const neckVis=o.org?.6:5.2;
+ const limb=(k,isLeg,w,col)=>{const L=S.limbs[k];if(!L)return "";col=col||C.near;
+  if(o.org){if(isLeg){const lying=!!X.lie;
+    if(!lying){const fa=Math.atan2(L.toe[1]-L.e[1],L.toe[0]-L.e[0]),tip=add(L.e,[6.2*Math.cos(fa),6.2*Math.sin(fa)]);return (X.stance?pl([L.a,L.e],w,col):kneeP(L.a,L.j,L.e,w,col))+pl([L.e,tip],w,col)}
+    const fe=k==="legF"?add(L.e,[6.5,0]):L.e;const fdy=Math.max(2.2,106.9-fe[1]),ball=[fe[0]+fdy*.533,fe[1]+fdy],ft=o.foot||"spitze";
+    if(ft==="spitze")return pl([L.a,fe,ball],w,col);
+    if(ft==="ballen")return pl([L.a,fe,ball],w,col)+`<ellipse cx="${f2(ball[0]+.6)}" cy="${f2(ball[1]+.2)}" rx="2.1" ry="1.15" fill="${col}"/>`;
+    if(ft==="lang")return pl([L.a,fe,ball,[ball[0]+3.4,107.3]],w,col);
+    return pl([L.a,fe,ball,[ball[0]+1.6,107.3]],w,col)}
+   const hd=o.hand||"flach",onF=!L.db&&(L.e[1]>104||X.props.some(pp=>L.e[0]>=pp[1]-2&&L.e[0]<=pp[3]+2&&Math.abs(L.e[1]-pp[2])<3));let hand="";
+   if(onF&&hd==="oval")hand=`<ellipse cx="${f2(L.e[0]-.4)}" cy="${f2(Math.min(108.3,L.e[1]+1.4))}" rx="2.7" ry="1.35" fill="${col}"/>`;
+   if(onF&&hd==="flach")hand=pl([L.e,[L.e[0]+3.4,Math.min(107.6,L.e[1]+.9)]],w,col);
+   if(onF&&hd==="punkt")hand=`<circle cx="${f2(L.e[0])}" cy="${f2(L.e[1]+.4)}" r="1.75" fill="${col}"/>`;
+   return spath([L.a,L.j,L.e],w,col)+hand}
+  return isLeg?pl([L.a,L.j,L.e,L.toe],w,col):pl([L.a,L.j,L.e],w,col)};
+ const dumb=k=>{const L=S.limbs[k];if(!L||!L.db)return "";
+  if(L.db==="perp"){const d=sub(L.e,L.j);return dbIcon(L.e,Math.atan2(d[1],d[0])*180/Math.PI+90,C)}
+  if(L.db==="goblet"&&X.gob&&X.gob.arm){const d=sub(L.e,L.j),ang=Math.atan2(d[1],d[0])*180/Math.PI+X.gob.rot;return dbIcon(add(L.e,mul(d,X.gob.out/len(d))),ang,C)}
+  return dbIcon(L.e,0,C)};
+ let hu=sub(S.head,S.sh),hn=mul(hu,1/len(hu)),Hc=add(S.sh,mul(hn,neckVis+R));
+ if(X.supine){Hc=[Hc[0],Math.min(Hc[1],108.9-R)];const d=sub(Hc,S.sh);hn=mul(d,1/len(d));Hc=add(S.sh,mul(hn,neckVis+R));Hc[1]=Math.min(Hc[1],108.9-R)}
+ if(o.both)g+=limb("legF",1,sw)+limb("armF",0,sw)+dumb("armF");
+ g+=pl([S.hip,S.sh,add(S.sh,mul(hn,neckVis+.5))],swT,C.near);
+ g+=limb("legN",1,sw);if(ten!=null)g+=musSVG(S,C,X,ten,true);
+ const armG=()=>(X.halo?limb("armN",0,sw+2.4,C.bg||"#fff"):"")+limb("armN",0,sw)+(ten!=null?musSVG(S,C,X,ten,false):"")+dumb("armN");const late=false;
+ if(!late)g+=armG();
+ const hw=o.headW||(o.both?1.8:3.1);g+=`<circle cx="${f2(Hc[0])}" cy="${f2(Hc[1])}" r="${f2(R-hw/2+.2)}" fill="${C.bg||"#fff"}" stroke="${C.near}" stroke-width="${hw}"/>`;
+ if(!o.noFace)g+=faceSVG(Hc,R-hw/2+.2,F,C,o);if(late)g+=armG();return g}
+const LIE={pivot:[38.0,99.4],hip:[79.6,104.2],sh:[118.4,105.6],head:-34,legN:{at:[38.0,99.4],bend:-1,foot:70},armN:{at:[139.6,107.6],bend:1}};
+function withFar(P,far,X){if(X&&X.stance&&P.legN&&!P.legF){P={...P,legN:{...P.legN,at:add(P.legN.at,[X.stance[0],0])},legF:{...P.legN,at:add(P.legN.at,[X.stance[1],0])}}}if(X&&X.both)return {...P,far:X.far||[0,0]};const stand=P.legN&&P.legN.at[1]>104.5&&Math.abs((P.legN.foot||0))<30;far=stand?[-1.4,0]:far;const Q={...P,far,farL:stand&&!(X&&X.stance)?[-1.2,0]:[0,0]};if(P.legN&&!P.legF)Q.legF={...P.legN,at:stand?add(P.legN.at,[-2.4,0]):P.legN.at};if(P.armF){}else if(P.armN&&P.armN.at)Q.armF={...P.armN,db:0,at:P.armN.db==="goblet"?sub(P.armN.at,far):add(P.armN.at,[-2.6,0])};else if(P.armN)Q.armF={...P.armN};return Q}
+// v: "a" nur Gesicht, "b" Gesicht + Bewegung, "c" wie Vorbild, "set" Satzende
+EXS.push.fcrop="34 38 112 76";EXS.squat.fcrop="34 14 92 100";EXS.row.eff="inc";EXS.row.fcrop="24 30 104 84";EXS.rdl.fcrop="34 14 100 100";EXS.fpress.supine=EXS.deadbug.supine=1;EXS.fpress.fcrop="14 54 124 60";EXS.deadbug.fcrop="4 54 128 60";EXS.bentrow.fcrop="34 14 104 100";EXS.curl.fcrop="30 -8 100 122";EXS.pushf.lie=EXS.push.lie=EXS.plank.lie=1;EXS.press.stance=[5,-5];EXS.lunge.fcrop="22 14 100 100";EXS.split.fcrop="22 14 100 100";EXS.press.fcrop="30 -8 100 122";EXS.rdl.a.legF.at=[75.6,106];EXS.rdl.b.legF.at=[75.6,106];EXS.plank.fcrop="18 64 124 50";
+function fx(key,sec,opt={}){const X=EXS[key],C={...COL[opt.theme||"light"]},v=opt.v||"b";if(!C.bg)C.bg=opt.theme==="dark"?"#18181B":"#fff";if(opt.bg)C.bg=opt.bg;
+ const nat=v!=="a",both=v==="d"||v==="set",org=v==="c"||v==="d"||v==="set",R=both?10.2:org?9.4:8.6,far=[-3.6,0];let F,P,label,ten,meta="";
+ const wf=P=>both?withFar(P,far,X):{...P,far:X.far};const K=X.keys?(X._K=X._K||{})[both?1:0]||(X._K[both?1:0]=X.keys.map(wf)):null;
+ const A0=K?K[0]:wf(X.a),B0=K?K[1]:wf(X.b),L0=wf(LIE);
+ const pz=v=>{if(!K)return mixPose(A0,B0,v);const m=K.length-1,i=Math.min(m-1,Math.max(0,Math.floor(v))),tt=Math.min(1,Math.max(0,v-i));return mixPose(K[i],K[i+1],tt)};
+ if(v==="set"){const T1=X.tempo.reduce((s,p)=>s+p[1],0);const reps=[1,1.3,1.75].map(sl=>T1+X.tempo[3][1]*(sl-1));const seq=[...reps,1.0,1.9,1.1];const TT=seq.reduce((a,b)=>a+b,0);let t=sec%TT,i=0;while(t>=seq[i]){t-=seq[i];i++}
+  if(i<3){const ph=fphase(X,t,true,{slow:[1,1.3,1.75][i],trem:[.5,1,1.8][i]});P=mixPose(A0,B0,ph.pose);F=ph;ten=ph.ten;label=ph.label;meta=`Wiederholung ${i+1} von 3`;if(i===2)F={...F,s:Math.min(1,F.s*1.15)};}
+  else if(i===3){const q=t/seq[3],w=ee(q);P=mixPose(A0,L0,w);F={s:0,r:sm(.1,.6,q),puff:sm(.3,.9,q)};ten=0;label="Satz geschafft";meta="Absacken lassen"}
+  else if(i===4){const q=t/seq[4];P={...L0,head:-34+3*Math.sin(q*Math.PI*2)};F={s:0,r:1,puff:1-sm(.5,1,q)};ten=0;label="Satz geschafft";meta="Durchatmen"}
+  else{const q=t/seq[5],w=ee(q);P=mixPose(L0,A0,w);F={s:.35*Math.sin(Math.PI*q),r:0,puff:0};ten=.5*Math.sin(Math.PI*q);label="Bereit";meta="Nächster Satz"}}
+ else{const ph=fphase(X,sec,nat);P=pz(ph.pose);F=ph;ten=ph.ten;label=ph.label;
+  if(nat)P={...P,head:(P.head||0)+5*ph.s*(1-ph.r)-9*ph.r}}
+ F={...F,blink:F.s<.3&&F.r<.3?blinkAt(sec):0};
+ const S=solve(P);let g="";
+ const fx0=Math.min(22,(+(X.fcrop||"24").split(" ")[0])+6);const flo=`<line x1="${fx0}" y1="110.6" x2="${both?148:146}" y2="110.6" stroke="${C.floorS||C.floor}" stroke-width="1.3" stroke-linecap="round"/>`;
+
+ let fl=flo;if(opt.floor==="short"){const ext=cached(key+"|fext",()=>{let mn=1e9,mx=-1e9;for(let i=0;i<=8;i++){const Si=solve(pz(i/8*vMax(X)));[...Object.values(Si.limbs).flatMap(L=>[L.e,L.toe,L.j]),Si.hip,Si.sh].forEach(p=>{if(p&&p[1]>100){mn=Math.min(mn,p[0]);mx=Math.max(mx,p[0])}})}
+   X.props.forEach(p=>{mn=Math.min(mn,p[1]);mx=Math.max(mx,p[3])});return [mn-9,mx+9]});fl=`<line x1="${ext[0].toFixed(1)}" y1="110.6" x2="${ext[1].toFixed(1)}" y2="110.6" stroke="${C.floorS||C.floor}" stroke-width="1.3" stroke-linecap="round"/>`}
+ g+=fl+propsSVG(X,C);
+ if(opt.path!==false&&v!=="set")g+=cached(key+"|fpath|"+(opt.theme||"light"),()=>{let g="";const pts=[];for(let i=0;i<=16;i++){const Si=solve(pz(i/16*vMax(X)));pts.push(X.track==="hip"?Si.hip:X.track==="sh"||!X.track?Si.sh:Si.limbs[X.track].e)}
+  g+=`<path d="M${pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L")}" fill="none" stroke="${C.db}" stroke-width="1.1" stroke-linecap="round" opacity=".45"/>`;const e0=pts[0],e1=pts[16];g+=`<circle cx="${e0[0].toFixed(1)}" cy="${e0[1].toFixed(1)}" r="1.4" fill="${C.db}" opacity=".6"/><circle cx="${e1[0].toFixed(1)}" cy="${e1[1].toFixed(1)}" r="1.4" fill="${C.db}" opacity=".6"/>`;return g});
+ const Xm=X.musK?{...X,mus:X.musK(F.pose!=null?F.pose:0)}:X;g+=figFace(S,C,Xm,opt.muscle===false?null:ten,R,F,{both,org,foot:opt.foot,hand:opt.hand,sweat:nat&&opt.sweat!==false,noBrow:opt.noBrow,noPuff:opt.noPuff,bold:opt.bold,noFace:opt.noFace});
+ return {svg:`<svg viewBox="${opt.crop||X.fcrop||"24 54 128 62"}" aria-hidden="true">${g}</svg>`,label,meta}}
+// Pause nach einem Satz: erleichtert absacken (Liegestütz, Plank) oder stehend durchatmen
+const LIEP={pivot:[30.2,104],hip:[71.4,104.6],sh:[110,105.6],head:-34,legN:{at:[30.2,104],bend:-1,foot:70},armN:{at:[131.4,107.6],bend:1}};
+function restSVG(key,sec,opt={}){const X=EXS[key];if(!X)return "";const C={...COL[opt.theme||"light"]};if(!C.bg)C.bg=opt.theme==="dark"?"#18181B":"#fff";if(opt.bg)C.bg=opt.bg;
+ const far=[-3.6,0],wf=P=>withFar(P,far,X);const K=X.keys?X.keys.map(wf):null;const p0=X.tempo[0][2];
+ const top=K?K[Math.round(p0)]:wf(p0>.5?X.b:X.a);const sink=key==="pushf"||key==="plank";const L0=sink?wf(key==="plank"?LIEP:LIE):null;
+ const br=Math.sin(sec*Math.PI*2/2.8),puff=Math.max(0,Math.sin(sec*Math.PI*2/2.8-.6));let P,F;
+ if(sink){const q=Math.min(1,sec/1.1),w=ee(q);P=q<1?mixPose(top,L0,w):{...L0,head:L0.head+2.5*br};F={s:0,r:sm(.1,.7,q),puff:q<1?sm(.4,1,q):puff}}
+ else{const T0=mixPose(top,top,0);P={...T0,head:(T0.head||0)-8+2*br};F={s:0,r:sm(0,.6,sec),puff:sec<.6?0:puff}}
+ const S=solve(P);let g=propsSVG(X,C);
+ g+=`<line x1="${sink?22:30}" y1="110.6" x2="${sink?150:130}" y2="110.6" stroke="${C.floorS||C.floor}" stroke-width="1.3" stroke-linecap="round"/>`;
+ g+=figFace(S,C,X,null,10.2,F,{both:true,org:true,sweat:false});
+ return `<svg viewBox="${opt.crop||X.vb||"14 16 132 98"}" aria-hidden="true">${g}</svg>`}
+// Neue Darstellung für alle Stellen der App; size = Breite in px (klein: vereinfachtes Gesicht, sehr klein: ohne Gesicht)
+function exSVG(key,sec,opt={}){const X=EXS[key],sz=opt.size||300;
+ const o=fx(key,sec,{v:"d",theme:opt.theme,bg:opt.bg,path:opt.path,muscle:opt.muscle,crop:opt.crop||X.vb||"14 16 132 98",floor:"short",noFace:sz<80,noBrow:sz<150,bold:sz<150?1.5:1,noPuff:sz<150,sweat:sz>=150});
+ const ph=phaseAt(X,sec);return {svg:o.svg,label:ph.label,q:ph.q,dur:ph.dur}}
+
+return {exSVG,exPhase,EXS,restSVG}})();
 let figT0=performance.now();
 // Tempo-Leiste: alle Abschnitte einer Wiederholung nebeneinander, ein Punkt wandert hindurch
 function kxTmp(el,sec){const X=FIG.EXS[el.dataset.ftmp],T=X.tempo.reduce((a,p)=>a+p[1],0),tt=sec%T;
  if(!el._b){el._b=1;let a=0;el.innerHTML=`<div class="kb-tr">${X.tempo.map(p=>{const w=p[1]/T*100,mv=p[2]!==p[3];const lab=(mv||p[4]==="flip")&&!X.timer?`<span${a+w>75?' style="left:auto;right:0"':""}>${esc(p[0].split(" · ")[0])}</span>`:"";a+=w;return `<div class="kb-s ${mv?"mv":"h"}" style="width:${w}%"><i></i>${lab}</div>`}).join("")}<b class="kb-ph"></b></div>${X.timer?`<div class="kb-cap">Ruhig halten, gleichmäßig atmen</div>`:""}`;el._ss=[...el.querySelectorAll(".kb-s")];el._ph=el.querySelector(".kb-ph");requestAnimationFrame(()=>{let last=-1e9;[...el.querySelectorAll("span")].forEach(sp=>{const r=sp.getBoundingClientRect();if(r.left<last+6)sp.style.visibility="hidden";else last=r.right})});}
  el._ph.style.left=(tt/T*100).toFixed(2)+"%";let a=0;X.tempo.forEach((p,i)=>{const on=tt>=a&&tt<a+p[1],s2=el._ss[i];if(s2._on!==on){s2._on=on;s2.classList.toggle("on",on)}a+=p[1]})}
+// Hintergrund hinter einer Figur, damit der offene Kopf dieselbe Fläche zeigt
+function figBg(el){let n=el;while(n&&n!==document.documentElement){const c=getComputedStyle(n).backgroundColor;if(c&&c!=="transparent"&&!/rgba\(.*,\s*0\)$/.test(c))return c;n=n.parentElement}return null}
 function figLoop(T){const sec=(T-figT0)/1000,H=innerHeight,Wd=innerWidth;
- document.querySelectorAll("[data-fig]").forEach(el=>{const r=el.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>H||r.right<0||r.left>Wd)return;const o=FIG.exSVG(el.dataset.fig,sec,{theme:el.dataset.theme});if(el._s!==o.svg){el.innerHTML=o.svg;el._s=o.svg}});
+ document.querySelectorAll("[data-fig]").forEach(el=>{const r=el.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>H||r.right<0||r.left>Wd)return;if(el._bg===undefined)el._bg=figBg(el);const o=FIG.exSVG(el.dataset.fig,sec,{theme:el.dataset.theme,size:r.width,bg:el._bg});if(el._s!==o.svg){el.innerHTML=o.svg;el._s=o.svg}});
+ document.querySelectorAll("[data-frest]").forEach(el=>{if(el._t0==null)el._t0=T;if(el._bg===undefined)el._bg=figBg(el);const svg=FIG.restSVG(el.dataset.frest,(T-el._t0)/1000,{theme:el.dataset.theme,bg:el._bg});if(el._s!==svg){el.innerHTML=svg;el._s=svg}});
  document.querySelectorAll("[data-ftmp]").forEach(el=>kxTmp(el,sec));
  document.querySelectorAll("[data-flab]").forEach(el=>{const o=FIG.exPhase(el.dataset.flab,sec);if(el.textContent!==o.label)el.textContent=o.label});
  document.querySelectorAll("[data-fbar]").forEach(el=>{const o=FIG.exPhase(el.dataset.fbar,sec);el.style.transform="scaleX("+o.q.toFixed(3)+")"});
@@ -2293,7 +2432,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "107";
+const APP_V = "108";
 const PH_CAL='<svg viewBox="0 0 24 24"><path d="M10.25 5.5h3.5M17.25 5.5A2.75 2.75 0 0 1 20 8.25v9A2.75 2.75 0 0 1 17.25 20H6.75A2.75 2.75 0 0 1 4 17.25v-9A2.75 2.75 0 0 1 6.75 5.5"/><path d="M8.5 3.75v3.5M15.5 3.75v3.5"/><path d="M4 10.5h16"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -3869,8 +4008,8 @@ function drawTM(phase){const el=document.getElementById("train");const L=TM.list
   const [i,j]=TM.list[TM.pos],e=UNITS[TM.u][i],key2=i+"-"+j;if(TM.reps[key2]==null)TM.reps[key2]=tmDefault(i,j);
   const nSets=setsFor(e,TM.I),pv=tmPrevVal(i,j);
   if(phase==="pause"){const P=(TM.I.ph||PHASES[0]).pause;let left=P;const C=2*Math.PI*88;
-    const ne=UNITS[TM.u][i];
-    el.innerHTML=`${head}<div class="tm-body tm-pause"><div class="tm-k">Pause</div><h2 class="tm-t">Kurz durchatmen</h2><div class="tm-ring"><svg viewBox="0 0 200 200"><defs><linearGradient id="TMG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B8E82"/><stop offset="1" stop-color="#2EE6CF"/></linearGradient></defs><circle cx="100" cy="100" r="88" class="tr"/><circle cx="100" cy="100" r="88" class="ta" id="tmarc" stroke-dasharray="${C} ${C}" transform="rotate(-90 100 100)"/></svg><b id="tmleft">${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</b></div>
+    const ne=UNITS[TM.u][i],pp=TM.pos>0?TM.list[TM.pos-1]:null,pe=pp?UNITS[TM.u][pp[0]]:null;
+    el.innerHTML=`${head}<div class="tm-body tm-pause"><div class="tm-k">Pause</div><h2 class="tm-t">Kurz durchatmen</h2>${pe&&pe.k?`<div class="tm-rest" data-frest="${pe.k}" data-theme="dark"></div>`:""}<div class="tm-ring"><svg viewBox="0 0 200 200"><defs><linearGradient id="TMG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B8E82"/><stop offset="1" stop-color="#2EE6CF"/></linearGradient></defs><circle cx="100" cy="100" r="88" class="tr"/><circle cx="100" cy="100" r="88" class="ta" id="tmarc" stroke-dasharray="${C} ${C}" transform="rotate(-90 100 100)"/></svg><b id="tmleft">${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</b></div>
       <div class="tm-nx">${ne.k?`<div class="tm-nxf" data-fig="${ne.k}" data-theme="dark"></div>`:""}<div><small>Als Nächstes</small><b>${esc(ne.t)}</b><span>Satz ${j+1} von ${nSets}</span></div></div>
       <div class="tm-row2"><button class="tm-ghost" data-tm="plus15">+15 s</button><button class="tm-main w" data-tm="skip">Weiter</button></div></div>`;
     const arc=el.querySelector("#tmarc"),lb=el.querySelector("#tmleft");clearInterval(tmTimer);const t0=Date.now();
