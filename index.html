@@ -2228,7 +2228,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "102";
+const APP_V = "103";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2972,6 +2972,8 @@ function ghSet(c){try{c?localStorage.setItem("fit.gh",JSON.stringify(c)):localSt
 function b64e(t){const b=new TextEncoder().encode(t);let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)}
 function b64d(t){const s=atob(String(t).replace(/\s/g,"")),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return new TextDecoder().decode(b)}
 function ghFetch(c,path,opt){return fetch("https://api.github.com/repos/"+c.repo+path,Object.assign({cache:"no-store",headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}},opt||{}))}
+/* v103: Über 1 MB liefert GitHub den Inhalt nur noch roh, deshalb Laden immer roh */
+function ghRaw(c,path){return fetch("https://api.github.com/repos/"+c.repo+path,{cache:"no-store",headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github.raw+json","X-GitHub-Api-Version":"2022-11-28"}})}
 function ghErr(e){return e===401?"Token ungültig oder abgelaufen":e===403||e===404?"Kein Zugriff auf das Repository":e===409||e===422?"Konflikt, versuche es gleich noch einmal":"Kein Netz, sichert beim nächsten Eintrag"}
 function ghStatus(){const c=ghCfg();if(!c)return "";if(c.err)return ghErr(c.err);if(!c.last)return "Noch nicht gesichert";const d=new Date(c.last),t=d.toTimeString().slice(0,5);return "Gesichert "+(key(d)===key(new Date())?"heute "+t:fmtD(d)+" "+t)}
 function ghUi(){document.querySelectorAll("[data-ghst]").forEach(el=>{const c=ghCfg();el.textContent=ghStatus();el.classList.toggle("err",!!(c&&c.err))})}
@@ -2980,17 +2982,36 @@ function ghSchedule(){const c=ghCfg();if(!c||!c.token)return;clearTimeout(ghTime
 async function ghPush(manual){const c=ghCfg();if(!c||!c.token)return false;if(ghBusy){ghAgain=true;return false}ghBusy=true;
   try{let sha;const g=await ghFetch(c,"/contents/"+GH_FILE);if(g.status===200)sha=(await g.json()).sha;else if(g.status!==404)throw g.status;
     const p=await ghFetch(c,"/contents/"+GH_FILE,{method:"PUT",body:JSON.stringify({message:"Sicherung "+key(today()),content:b64e(JSON.stringify(bkData())),sha})});
-    if(!p.ok)throw p.status;c.last=Date.now();c.err=null;ghSet(c);ghUi();if(manual)appHint("In GitHub gesichert",`${Object.keys(S.days).length} Tage`,"ok",3000);return true}
+    if(!p.ok)throw p.status;await ghPut(c,GH_STATUS,JSON.stringify(ghStatusData()),"Stand "+key(today()));
+    if(manual)await ghPhotosSync(c);c.last=Date.now();c.err=null;ghSet(c);ghUi();if(manual)appHint("In GitHub gesichert",`${Object.keys(S.days).length} Tage`,"ok",3000);return true}
   catch(e){const n=typeof e==="number"?e:0;c.err=n||"net";ghSet(c);ghUi();if(manual)appHint("Sicherung ging nicht",ghErr(n),"warn",5000);return false}
   finally{ghBusy=false;if(ghAgain){ghAgain=false;ghSchedule()}}}
-async function ghPull(c,quiet){const g=await ghFetch(c,"/contents/"+GH_FILE);if(g.status===404)return null;if(!g.ok)throw g.status;
-  const n=bkApply(JSON.parse(b64d((await g.json()).content)));ghPhotosPull(c).then(k=>{if(k&&view==="fotos")mountPhotos();else if(k&&view==="ich")ichAfter()});if(!quiet)appHint("Aus GitHub geladen",`${n} Tage`,"ok",3000);return n}
+/* v103: kleine Statusdatei für Widget und Mitteilungen: heute und die nächsten zwei Tage */
+const GH_STATUS="fit80-status.json";
+async function ghPut(c,file,txt,msg){let sha;const g=await ghFetch(c,"/contents/"+file);if(g.status===200)sha=(await g.json()).sha;else if(g.status!==404)throw g.status;
+  const p=await ghFetch(c,"/contents/"+file,{method:"PUT",body:JSON.stringify({message:msg,content:b64e(txt),sha})});if(!p.ok)throw p.status}
+function ghDayStatus(d){const x=S.days[key(d)]||{},I=info(d),v=ringVals(d),k=v.k||{},mon=isMon(d),open=[];
+  if(typeof x.w!=="number")open.push(mon?"Wiegen und Bauch":"Wiegen");else if(mon&&typeof x.waist!=="number")open.push("Bauch messen");
+  if(!weekHasShot(d))open.push("Foto der Woche");
+  if(I.kmGoal&&v.km<I.kmGoal)open.push("Noch "+fmtN(I.kmGoal-v.km,1)+" km");
+  if(I.unit&&!(x.kraft&&x.kraft.done))open.push(I.unit==="G"?"Krafttraining":"Kraft "+I.unit);
+  if(!x.evening)open.push("Abendcheck");
+  return {km:v.km,kmGoal:I.kmGoal||0,walk:+v.walk.toFixed(3),p:Math.round(v.p||0),pGoal:protG(),prot:+v.prot.toFixed(3),kraft:+(v.kraft||0).toFixed(3),kraftDay:!!I.unit,unit:I.unit||null,
+    kraftDone:!!(x.kraft&&x.kraft.done),weighed:typeof x.w==="number",mon,waist:typeof x.waist==="number",shot:weekHasShot(d),eve:!!x.evening,sun:d.getDay()===0,inPlan:!!I.week,open}}
+function ghStatusData(){const t=today(),days={};for(let i=0;i<3;i++){const d=add(t,i);days[key(d)]=ghDayStatus(d)}
+  let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  return {app:"fit80-status",v:1,at:new Date().toISOString(),tz,planStart:key(PLAN_START),streak:streak(),goalW:goalW(),days}}
+/* v103: Fortschrittsfotos, die noch nicht in GitHub liegen, nachschieben (z. B. von vor dem Verbinden) */
+async function ghPhotosSync(c){try{const r=await ghFetch(c,"/contents/photos");const have=new Set(r.ok?(await r.json()).map(f=>f.name.replace(/\.jpg$/,"")):[]);
+  if(!r.ok&&r.status!==404)return;const all=await shotAll();for(const [k,u] of Object.entries(all||{}))if(!have.has(k))await ghPhotoPush(k,u)}catch(e){}}
+async function ghPull(c,quiet){const g=await ghRaw(c,"/contents/"+GH_FILE);if(g.status===404)return null;if(!g.ok)throw g.status;
+  const n=bkApply(JSON.parse(await g.text()));ghPhotosPull(c).then(k=>{if(k&&view==="fotos")mountPhotos();else if(k&&view==="ich")ichAfter()});if(!quiet)appHint("Aus GitHub geladen",`${n} Tage`,"ok",3000);return n}
 async function ghConnect(){const repo=(document.getElementById("ghrepo").value||"").trim().replace(/^https?:\/\/github\.com\//,"").replace(/\.git$|\/$/g,""),token=(document.getElementById("ghtok").value||"").trim();
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token){appHint("Fast","Repository als konto/name und Token eintragen","warn",4000);return}
   const c={repo,token};try{const t=await ghFetch(c,"");if(!t.ok)throw t.status;const info=await t.json();
     if(!info.private){appHint("Repository ist öffentlich","Für deine Daten bitte ein privates nehmen","warn",6000);return}
     ghSet(c);const local=Object.keys(S.days).length;let n=null;if(!local)n=await ghPull(c,true);
-    if(n)appHint("Verbunden","Deine Daten sind zurück: "+n+" Tage","ok",4000);else{appHint("Verbunden","Ab jetzt sichert die App automatisch","ok",4000);ghPush()}render()}
+    if(n)appHint("Verbunden","Deine Daten sind zurück: "+n+" Tage","ok",4000);else{appHint("Verbunden","Ab jetzt sichert die App automatisch","ok",4000);ghPush().then(()=>ghPhotosSync(c))}render()}
   catch(e){appHint("Verbindung ging nicht",ghErr(typeof e==="number"?e:0),"warn",5000)}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&ghTimer){clearTimeout(ghTimer);ghTimer=null;ghPush()}});
 /* Hinweis unten über der Menüleiste (v50) */
@@ -3882,7 +3903,8 @@ async function ghPhotoDel(k){const c=ghCfg();if(!c||!c.token)return;try{const p=
 async function ghPhotoPush(k,url){const c=ghCfg();if(!c||!c.token||!url)return;try{const p="/contents/photos/"+k+".jpg";let sha;const g=await ghFetch(c,p);if(g.status===200)sha=(await g.json()).sha;
  await ghFetch(c,p,{method:"PUT",body:JSON.stringify({message:"Foto "+k,content:url.split(",")[1],sha})})}catch(e){}}
 async function ghPhotosPull(c){try{const r=await ghFetch(c,"/contents/photos");if(!r.ok)return 0;const L=await r.json();let n=0;
- for(const f of L){const k=f.name.replace(/\.jpg$/,"");if(await shotGet(k))continue;const g=await ghFetch(c,"/contents/photos/"+f.name);if(!g.ok)continue;const j=await g.json();if(!j.content)continue;await shotPut(k,"data:image/jpeg;base64,"+j.content.replace(/\s/g,""));n++}
+ for(const f of L){const k=f.name.replace(/\.jpg$/,"");if(await shotGet(k))continue;const g=await ghRaw(c,"/contents/photos/"+f.name);if(!g.ok)continue;const b=await g.blob();if(!b.size)continue;
+  const u=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).replace(/^data:[^;]*;/,"data:image/jpeg;"));fr.onerror=()=>res(null);fr.readAsDataURL(b)});if(!u)continue;await shotPut(k,u);n++}
  return n}catch(e){return 0}}
 
 /* Vergleich auf "Ich" */
