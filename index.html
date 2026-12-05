@@ -523,7 +523,10 @@ body.noscroll{overflow:hidden}
 .sh-panel{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -10px 40px rgba(11,27,43,.18);
   padding:6px max(18px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-right,0px));transform:translateY(105%);transition:transform .5s cubic-bezier(.25,1.15,.35,1);max-height:92vh;overflow-y:auto}
 .sheet.open .sh-panel{transform:none}
-.sh-grip{height:26px;display:grid;place-items:center;touch-action:none;cursor:grab}
+.sh-grip{height:34px;margin-bottom:-6px;display:grid;place-items:center;touch-action:none;cursor:grab}
+/* v100: Blatt überall nach unten wischbar, Hintergrund scrollt nie mit */
+.sh-panel{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sheet{overscroll-behavior:contain}
 .sh-grip::before{content:"";width:40px;height:5px;border-radius:3px;background:#D5DCE4}
 .sh-h h2{font:800 1.5rem/1.1 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.025em;margin:0}
 .sh-h p{color:#6A7684;margin:4px 0 0;font-size:.92rem}
@@ -3392,12 +3395,38 @@ function evalRewards(){const b=pendBefore;pendBefore=null;
 /* ---------- Fenster von unten ---------- */
 function openSheet(html,mount){const sh=document.getElementById("sheet"),body=sh.querySelector(".sh-body");sh.querySelector(".sh-panel").classList.remove("tall");body.innerHTML=html;sh.hidden=false;
   requestAnimationFrame(()=>{sh.classList.add("open");if(mount)mount(body)});document.body.classList.add("noscroll")}
-function closeSheet(){if(typeof SHEET_RET==="function"){const f=SHEET_RET;SHEET_RET=null;setTimeout(f,430)}const sh=document.getElementById("sheet");sh.classList.remove("open");const p=sh.querySelector(".sh-panel");p.style.transform="";document.body.classList.remove("noscroll");setTimeout(()=>{if(!sh.classList.contains("open"))sh.hidden=true},380)}
-(()=>{const sh=document.getElementById("sheet"),p=sh.querySelector(".sh-panel");sh.querySelector(".sh-bg").onclick=closeSheet;
-  let y0=null,dy=0;const g=sh.querySelector(".sh-grip");
-  g.addEventListener("pointerdown",e=>{y0=e.clientY;dy=0;p.style.transition="none";g.setPointerCapture(e.pointerId)});
-  g.addEventListener("pointermove",e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);p.style.transform=`translateY(${dy}px)`});
-  const up=()=>{if(y0==null)return;y0=null;p.style.transition="";if(dy>90)closeSheet();else p.style.transform=""};g.addEventListener("pointerup",up);g.addEventListener("pointercancel",up)})();
+function closeSheet(){if(typeof SHEET_RET==="function"){const f=SHEET_RET;SHEET_RET=null;setTimeout(f,430)}const sh=document.getElementById("sheet");sh.classList.remove("open");const p=sh.querySelector(".sh-panel");p.style.transform="";sh.querySelector(".sh-bg").style.opacity="";document.body.classList.remove("noscroll");setTimeout(()=>{if(!sh.classList.contains("open"))sh.hidden=true},380)}
+/* v100: Ein Wisch-Verhalten für alle Blätter. Nach unten wischen schließt, überall auf dem Blatt, sobald sein Inhalt oben steht,
+   und auf dem abgedunkelten Bereich. Der Hintergrund scrollt nie mit. Waagrechte Regler (Drehrad) bleiben unberührt. */
+(()=>{const sh=document.getElementById("sheet"),p=sh.querySelector(".sh-panel"),bg=sh.querySelector(".sh-bg"),g=sh.querySelector(".sh-grip");bg.onclick=closeSheet;
+  let st=null;
+  const scy=t=>{for(let n=t;n&&n!==sh;n=n.parentElement){if(n===p)return p.scrollHeight>p.clientHeight+1?p:null;const o=getComputedStyle(n).overflowY;if((o==="auto"||o==="scroll")&&n.scrollHeight>n.clientHeight+1)return n}return null};
+  const atTop=sc=>(!sc||sc.scrollTop<=0)&&p.scrollTop<=0;
+  const atEnd=sc=>!sc||sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1;
+  const begin=(y,t)=>{st.mode="drag";st.y0=y;st.dy=0;st.ly=y;st.lt=t;st.v=0;p.style.transition="none";bg.style.transition="none"};
+  const move=(y,t)=>{const dy=Math.max(0,y-st.y0);const dt=Math.max(1,t-st.lt);st.v=.7*st.v+.3*((y-st.ly)/dt);st.ly=y;st.lt=t;st.dy=dy;
+    const r=dy;p.style.transform=`translateY(${r}px)`;bg.style.opacity=String(Math.max(0,1-r/Math.max(300,p.offsetHeight)))};
+  const end=()=>{if(!st)return;const m=st.mode,dy=st.dy||0,v=st.v||0;st=null;if(m!=="drag")return;p.style.transition="";bg.style.transition="";
+    if(dy>Math.min(120,p.offsetHeight*.3)||(v>.45&&dy>24))closeSheet();else{p.style.transform="";bg.style.opacity=""}};
+  sh.addEventListener("touchstart",e=>{if(e.touches.length!==1){if(st&&st.mode==="drag"){st.mode="drag";end()}st=null;return}
+    const t=e.touches[0];st={x:t.clientX,y:t.clientY,mode:null,sc:scy(e.target),bgT:!p.contains(e.target)}},{passive:true});
+  sh.addEventListener("touchmove",e=>{if(!st){if(e.cancelable)e.preventDefault();return}
+    const t=e.touches[0],dx=t.clientX-st.x,dy=t.clientY-st.y,now=performance.now();
+    if(!st.mode){if(Math.abs(dx)<4&&Math.abs(dy)<4){if(st.bgT&&e.cancelable)e.preventDefault();return}
+      if(Math.abs(dx)>Math.abs(dy)&&!st.bgT)st.mode="x";
+      else if(dy>0&&atTop(st.sc))begin(t.clientY,now);
+      else if(st.bgT||(dy<0?atEnd(st.sc):atTop(st.sc)))st.mode="block";
+      else st.mode="scroll"}
+    if(st.mode==="x")return;
+    if(st.mode==="scroll"){if(e.cancelable&&t.clientY>st.y&&atTop(st.sc)&&st.sc===p){begin(t.clientY,now)}else return}
+    if(e.cancelable)e.preventDefault();
+    if(st.mode==="drag")move(t.clientY,now)},{passive:false});
+  sh.addEventListener("touchend",end);sh.addEventListener("touchcancel",end);
+  /* Maus und Stift: am Griff ziehen */
+  let y0=null,mdy=0;
+  g.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")return;y0=e.clientY;mdy=0;p.style.transition="none";g.setPointerCapture(e.pointerId)});
+  g.addEventListener("pointermove",e=>{if(y0==null)return;mdy=Math.max(0,e.clientY-y0);p.style.transform=`translateY(${mdy}px)`});
+  const up=()=>{if(y0==null)return;y0=null;p.style.transition="";if(mdy>90)closeSheet();else p.style.transform=""};g.addEventListener("pointerup",up);g.addEventListener("pointercancel",up)})();
 
 /* Drehrad: waagrecht wischen, rastet in 0,1-Schritten */
 function dial(o){const n=Math.round((o.max-o.min)/o.step);let t="";for(let i=0;i<=n;i++){const v=o.min+i*o.step;const major=Math.abs(v-Math.round(v))<1e-6&&(o.step<0.5?true:Math.round(v)%5===0);const half=!major&&o.step<0.5&&Math.abs(v*2-Math.round(v*2))<1e-6;t+=`<i class="${major?"mj":half?"hf":""}">${major?`<em>${Math.round(v)}</em>`:""}</i>`}
