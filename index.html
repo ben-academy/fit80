@@ -1959,6 +1959,70 @@ body.capon::before{height:env(safe-area-inset-top,0px)!important;border-radius:0
 .tw-tmp .tw-fig{width:70%;margin:0 auto}
 .tw-tbar{display:flex;gap:3px;margin-top:8px}.tw-tbar div{height:4px;border-radius:2px;background:#D4D4D8}.tw-tbar div.d{background:#12C2B0}
 .tw-tlab{display:flex;gap:3px;margin-top:6px;font-size:.72rem;font-weight:750;color:var(--muted)}.tw-tlab span.d{color:var(--lift)}
+
+/* v105: Ziele & Plan im Stil der App */
+.zq .zp-sec{display:block;font:800 1.5rem/1.2 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.03em;text-transform:none;color:#18181B;margin:30px 2px 12px}
+.zq .ich-big{margin-bottom:12px}
+.zq .zp-k{font-size:.8rem;letter-spacing:0;text-transform:none;font-weight:600}
+.zq .zp-fx{border-top:0;padding-top:0;margin-top:18px}
+.zq button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.zq-pz{border:0;background:#27272A;color:#fff;font:600 .78rem -apple-system,"Inter",system-ui,sans-serif;border-radius:99px;padding:6px 12px;margin-bottom:12px;cursor:pointer}
+.zq-goal{display:block;width:100%;border:0;background:#F4F4F5;border-radius:28px;padding:18px 18px 14px;text-align:left;color:#18181B;cursor:pointer;transition:transform .15s}
+.zq-goal:active,.zq-day:active,.zq-wide:active{transform:scale(.98)}
+.zq-gw{display:block}
+.zq-gr{display:flex;justify-content:space-between;align-items:flex-end}.zq-gr>span{display:flex;flex-direction:column}.zq-gr .r{text-align:right}
+.zq-gr small{font-size:.8rem;font-weight:600;color:#71717A}.zq-gr small.gd{color:#B7791F}
+.zq-gr b{font-weight:800;font-size:2.1rem;line-height:1.1;letter-spacing:-.04em}.zq-gr b.mut{font-size:1.5rem;color:#71717A}
+.zq-gr b small{font-size:.8rem;margin-left:2px;letter-spacing:0;color:#71717A}
+.zq-gl{position:relative;display:block;height:14px;margin-top:10px}.zq-gl::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:1px;background:#D4D4D8}
+.zq-gl i{position:absolute;top:1px;width:12px;height:12px;border-radius:6px;background:#18181B;left:0}.zq-gl i+i{left:auto;right:0;background:#fff;border:2px solid #E3A008;box-sizing:border-box}
+.zq-gs{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:.92rem;color:#52525B}.zq-gs .chev{width:16px;height:16px;color:#A1A1AA}
+.zq-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.zq-day{border:0;background:#F4F4F5;border-radius:24px;padding:14px 12px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:#18181B;cursor:pointer;min-width:0;transition:transform .15s}
+.zq-dl{display:flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;color:var(--c)}.zq-dl svg{width:16px;height:16px;stroke:var(--c)}
+.zq-day b{margin-top:10px;font-weight:800;font-size:2rem;line-height:1.1;letter-spacing:-.04em;color:var(--c);white-space:nowrap}.zq-day b small{font-size:.8rem;font-weight:600;letter-spacing:0;margin-left:2px}
+.zq-ds{font-size:.78rem;color:#71717A;margin-top:2px;white-space:nowrap}
+.zq .tr-nx{background:#F4F4F5;color:#18181B;border-radius:28px;padding:18px}
+.zq .tr-nx small{color:#71717A}.zq .tr-nx>span{color:#52525B}.zq .tr-nx p{color:#71717A}
+.zq .tr-cd{border-top:1px solid #E4E4E7}.zq .tr-cd em{color:#0B8E82}.zq .tr-cd span{color:#71717A}
+.zq-tl{border:0;text-align:left;font:inherit;cursor:pointer}.zq-tl .v{height:52px;align-items:flex-start;justify-content:center}
+.zq-big{font:800 1.75rem/1.1 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.03em;color:#18181B;white-space:nowrap}
+.zq-big small{font-size:.78rem;font-weight:600;color:#71717A;letter-spacing:0;margin:0 6px 0 2px}.zq-big.ok{color:#0B8E82}.zq-big.bad{color:#DC2626}
+.zq-tl.bad small{color:#DC2626}
+.zq-ic{width:44px;height:44px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center}.zq-ic svg{width:24px;height:24px;fill:none;stroke:#18181B;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.zq-ic.dk{background:#18181B;color:#fff;font:800 1.15rem/1 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.04em}
+.zq-wide{grid-column:1/-1;display:flex;align-items:center;gap:12px;border:0;background:#F4F4F5;border-radius:24px;padding:14px 16px;text-align:left;color:#18181B;cursor:pointer;transition:transform .15s}
+.zq-wide.on{background:#18181B;color:#fff}.zq-wide.on small{color:#A1A1AA}.zq-wide.on .zq-wi{background:#27272A}.zq-wide.on .zq-wi svg{stroke:#fff}
+.zq-wi{width:44px;height:44px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}.zq-wi svg{width:24px;height:24px;fill:none;stroke:#18181B;stroke-width:1.4;stroke-linecap:round}
+.zq-wt{flex:1;min-width:0}.zq-wt b{display:block;font-size:1.05rem}.zq-wt small{display:block;font-size:.76rem;color:#52525B;font-weight:500;margin-top:1px}
+.zq-wide .chev{width:16px;height:16px;color:#A1A1AA;flex:none}
+.zq .zp-ver{margin:28px 0 0}
+.zq-reset{display:block;margin:6px auto 0;border:0;background:none;color:#A1A1AA;font:600 .8rem -apple-system,"Inter",system-ui,sans-serif;padding:10px 16px;cursor:pointer}
+.zs .sh-h p{line-height:1.4}
+.zq-k{display:block;font-size:.8rem;font-weight:600;color:#71717A;margin-bottom:4px}
+.zq-st-h.ok{color:#0B8E82}.zq-st-h.bad{color:#DC2626}.zs .sh-h p.err{color:#DC2626}
+.zq-sts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.zq-st{display:flex;align-items:center;gap:10px;background:#F4F4F5;border-radius:20px;padding:12px 14px}
+.zq-st>div{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column}
+.zq-st span{font-size:.8rem;font-weight:600;color:#71717A}.zq-st em{font-style:normal;font-size:.8rem;color:#71717A}
+.zq-st b{font-weight:800;font-size:2.1rem;line-height:1.15;letter-spacing:-.04em;color:#18181B;white-space:nowrap}.zq-st b small{font-size:.85rem;font-weight:600;color:#71717A;letter-spacing:0;margin-left:3px}
+.zq-st button{touch-action:manipulation;user-select:none;-webkit-user-select:none;width:48px;height:48px;flex:none;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.zq-st button:active{transform:scale(.88)}.zq-st svg{width:20px;height:20px;stroke:#18181B;stroke-width:1.6;stroke-linecap:round;fill:none}
+.zq-eff{margin-top:14px;padding:0 4px}.zq-eff>div{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}
+.zq-eff span{font-size:.92rem;color:#52525B}.zq-eff b{font-weight:800;font-size:1.1rem;letter-spacing:-.02em}
+.zq-eff p{margin:8px 0 0;background:#E0F6F3;color:#0B6B62;border-radius:16px;padding:11px 14px;font-size:.88rem;font-weight:600;line-height:1.4}.zq-eff p.warn{background:#FDECEC;color:#C81E1E}
+.zq-calc{margin-top:14px}.zs .zp-cr{color:#3F3F46}.zs .zp-cr.t{color:#18181B;border-top-color:#E4E4E7}.zs .zp-cr em{color:#A1A1AA}
+.zq-foot{margin:14px 2px 0;font-size:.88rem;line-height:1.45;color:#52525B}
+.zq-repo{margin-top:18px;background:#F4F4F5;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.zq-repo span{display:flex;flex-direction:column}.zq-repo small{font-size:.8rem;color:#71717A}.zq-repo b{font-size:1rem}.zq-repo svg{width:22px;height:22px;fill:none;stroke:#0B8E82;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sh-go.zq-2{margin-top:10px}.zq-lbl{display:flex;align-items:center;justify-content:center}
+.zq-red{display:block;width:100%;margin-top:10px;height:44px;border:0;background:none;color:#DC2626;font:600 .95rem -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;cursor:pointer}
+.zq-gh{margin-top:18px;background:#F4F4F5;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.zq-gh input{border:0;background:transparent;padding:15px 16px;font:500 16px -apple-system,"SF Pro Text","Inter",system-ui,sans-serif;color:#18181B;outline:none;border-radius:0}.zq-gh input+input{border-top:1px solid #E4E4E7}
+.zq-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.zq-opt{border:2px solid transparent;background:#F4F4F5;border-radius:20px;padding:16px;text-align:left;cursor:pointer;color:#18181B;display:flex;flex-direction:column;gap:2px}
+.zq-opt b{font-size:1.15rem}.zq-opt span{font-size:.82rem;color:#71717A}.zq-opt[aria-pressed="true"]{border-color:#18181B;background:#fff}
+.sh-go.zq-del{background:#F4F4F5;color:#DC2626;box-shadow:none}.sh-go.zq-del.arm{background:#DC2626;color:#fff}
 </style>
 </head>
 <body>
@@ -2228,7 +2292,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "104";
+const APP_V = "105";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2446,6 +2510,7 @@ function renderNow(){
   gsInit();
   if(view==="ich")ichAfter();if(view==="fotos")mountPhotos();ichWas=view==="ich";
   if(animateNext){animateSoft=animateNext==="soft";animateNext=false;if(animateSoft&&(view==="uebersicht"||view==="heute"))runAnimations();else requestAnimationFrame(runAnimations)}else if(view==="uebersicht"||view==="heute"){animateSoft=true;runAnimations()}
+  zsRefresh();
   if(aid){const el=document.getElementById(aid);if(el){el.focus({preventScroll:true});try{if(s1!=null&&el.setSelectionRange)el.setSelectionRange(s1,s2)}catch(e){}}}
 }
 
@@ -2996,11 +3061,12 @@ function ghDayStatus(d){const x=S.days[key(d)]||{},I=info(d),v=ringVals(d),k=v.k
   if(I.kmGoal&&v.km<I.kmGoal)open.push("Noch "+fmtN(I.kmGoal-v.km,1)+" km");
   if(I.unit&&!(x.kraft&&x.kraft.done))open.push(I.unit==="G"?"Krafttraining":"Kraft "+I.unit);
   if(!x.evening)open.push("Abendcheck");
+  const paused=isPaused(d)||(!!S.meta.pause&&key(d)>=S.meta.pause.from);if(paused)open.length=0;
   return {km:v.km,kmGoal:I.kmGoal||0,walk:+v.walk.toFixed(3),p:Math.round(v.p||0),pGoal:protG(),prot:+v.prot.toFixed(3),kraft:+(v.kraft||0).toFixed(3),kraftDay:!!I.unit,unit:I.unit||null,
-    kraftDone:!!(x.kraft&&x.kraft.done),weighed:typeof x.w==="number",mon,waist:typeof x.waist==="number",shot:weekHasShot(d),eve:!!x.evening,sun:d.getDay()===0,inPlan:!!I.week,open}}
+    kraftDone:!!(x.kraft&&x.kraft.done),weighed:typeof x.w==="number",mon,waist:typeof x.waist==="number",shot:weekHasShot(d),eve:!!x.evening,sun:d.getDay()===0,inPlan:!!I.week,paused,open}}
 function ghStatusData(){const t=today(),days={};for(let i=0;i<3;i++){const d=add(t,i);days[key(d)]=ghDayStatus(d)}
   let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
-  return {app:"fit80-status",v:1,at:new Date().toISOString(),tz,planStart:key(PLAN_START),streak:streak(),goalW:goalW(),days}}
+  return {app:"fit80-status",v:1,at:new Date().toISOString(),tz,planStart:key(PLAN_START),streak:streak(),goalW:goalW(),pause:S.meta.pause?{from:S.meta.pause.from}:null,days}}
 /* v103: Fortschrittsfotos, die noch nicht in GitHub liegen, nachschieben (z. B. von vor dem Verbinden) */
 async function ghPhotosSync(c){try{const r=await ghFetch(c,"/contents/photos");const have=new Set(r.ok?(await r.json()).map(f=>f.name.replace(/\.jpg$/,"")):[]);
   if(!r.ok&&r.status!==404)return;const all=await shotAll();for(const [k,u] of Object.entries(all||{}))if(!have.has(k))await ghPhotoPush(k,u)}catch(e){}}
@@ -3063,13 +3129,13 @@ function appHint(t,d,kind,ms){const e=zHintEl();if((kind||"ok")==="ok"&&e.classL
 function zHint(W){appHint(W.t,W.d,"warn",4000)}
 function zHintOff(){clearTimeout(zhT);const e=document.getElementById("zhint");if(e)e.classList.remove("on")}
 window.addEventListener("hashchange",()=>{const e=document.getElementById("zhint");if(e&&e.classList.contains("k-warn"))zHintOff()});
-function zWarn(){const sw=startW(),g=goalW(),loss=Math.max(0,sw-g),wish=wishRate(),r=planRate(),wk=r>0?Math.ceil(loss/r):null,end=wk?add(PLAN_START,wk*7):null;
+function zWarn(){const sw=startW(),g=goalW(),loss=Math.max(0,sw-g),wish=wishRate(),r=planRate(),wk=r>0?Math.ceil(loss/r):null,end=wk?planEnd(wk):null;
   if(loss>0&&wish>r+0.005)return {key:"floor",t:"Untergrenze 1.800 kcal erreicht",d:`Weniger geht nicht. Ziel erst ca. ${MON_L[end.getMonth()]} ${end.getFullYear()}.`};
   if(wish>RATE_MAX)return {key:"fast",t:`Zu schnell für ${weeksPlan()} Wochen`,d:`Plane mindestens ${Math.ceil(loss/RATE_MAX)} Wochen.`};
   if(loss>0&&wish<0.25)return {key:"slow",t:"Sehr gemütlich",d:"Unter 0,25 kg pro Woche siehst du lange wenig."};
   return {key:""}}
 function zPatch(){const tmp=document.createElement("div");tmp.innerHTML=vPlan(info(sel));
-  tmp.querySelectorAll("[data-zp]").forEach(n=>{const o=document.querySelector(`#view [data-zp="${n.dataset.zp}"]`);if(o&&o.innerHTML!==n.innerHTML){o.innerHTML=n.innerHTML;o.className=n.className}})}
+  tmp.querySelectorAll("[data-zp]").forEach(n=>{const o=document.querySelector(`#view [data-zp="${n.dataset.zp}"]`);if(o&&o.innerHTML!==n.innerHTML){o.innerHTML=n.innerHTML;o.className=n.className}});zsPatch()}
 const PH_DETAIL={1:"W1–2 je 2 Sätze, ab W3 3 Sätze · 10–12 Wdh. · 90 Sek. Pause · Technik vor Gewicht",2:"3 Sätze · 8–12 Wdh. · 90 Sek. Pause",3:"3 Sätze · 8–12 Wdh. · 3 Sek. absenken · ab W14 4. Satz bei Grundübungen",4:"3–4 Sätze · schwerere Varianten oder verstellbare Hanteln"};
 function phaseKraft(p){const n=kpw();return n?`${n}× pro Woche ${p.n===1?"Ganzkörper":"im Wechsel A/B"} · ${PH_DETAIL[p.n].replace("W14","W"+W4)}`:"Krafttraining pausiert"}
 const MON_L=["Jan","Feb","März","April","Mai","Juni","Juli","Aug","Sep","Okt","Nov","Dez"];
@@ -3119,54 +3185,110 @@ function sheetStop(i){const z=trStops()[i];if(!z)return;const I=info(z.d);
  openSheet(`<div class="sh-h"><small class="tr-sk">${WD[z.d.getDay()]}, ${fmtD(z.d)}${I.week?" · Woche "+I.week:""}</small><h2>${esc(z.t)}</h2><p class="tw-lead">${esc(z.lead)}</p></div>${twNums(z.nums)}${z.body}<button class="sh-go" data-trok>Verstanden</button>`,b=>{b.querySelector("[data-trok]").onclick=()=>closeSheet()})}
 document.addEventListener("click",e=>{const f=e.target.closest("[data-trfold]");if(f){trOpen=true;render();return}const s=e.target.closest("[data-trs]");if(s)sheetStop(+s.dataset.trs)});
 function vPlan(I){
-  const sw=startW(),g=goalW(),loss=Math.max(0,sw-g),wish=wishRate(),r=planRate(),c=kcalCalc(today());
-  const wk=r>0?Math.ceil(loss/r):null,end=wk?add(PLAN_START,wk*7):null;
-  const n0=v=>fmtN(v,0),n1=v=>fmtN(v,v%1?1:0),R10=v=>Math.round(v/10)*10;
+  const sw=startW(),g=goalW(),loss=Math.max(0,sw-g),r=planRate(),c=kcalCalc(today());
+  const wk=r>0?Math.ceil(loss/r):null,end=wk?planEnd(wk):null;
+  const n0=v=>fmtN(v,0),n1=v=>fmtN(v,v%1?1:0);
   const pop=zLastMid!=null&&zLastMid!==c.mid;zLastMid=c.mid;
-  const zw=zWarn().key;let warn="";
-  if(loss>0&&wish>r+0.005)warn=`Das schaffst du nur mit weniger als ${n0(KCAL_FLOOR)} kcal. Darunter geht die App nicht, weil du sonst Muskeln verlierst und Heißhunger bekommst. Mit ${n0(KCAL_FLOOR)} kcal bist du ca. im ${MON_L[end.getMonth()]} ${end.getFullYear()} am Ziel.`+(r>RATE_MAX?` Auch dann wären es mehr als 0,7 kg pro Woche, das hältst du kaum lange durch. Plane besser ${Math.ceil(loss/RATE_MAX)} Wochen.`:"");
-  else if(wish>RATE_MAX)warn=`Mehr als 0,7 kg pro Woche hältst du nicht lange durch. Plane mindestens ${Math.ceil(loss/RATE_MAX)} Wochen.`;
-  else if(loss>0&&wish<0.25)warn="Sehr gemütlich. Bei unter 0,25 kg pro Woche siehst du auf der Waage lange kaum etwas, das kostet Motivation.";
-  const MI='<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>',PL='<svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>';
-  const it=(k,l,sub,val,u,col,extra)=>`<div class="zp-it"><div class="zp-l" data-zp="l-${k}">${l}<small>${sub}</small></div>${extra||""}<div class="zp-v tnum" data-zp="v-${k}"${col?` style="color:${col}"`:""}>${val}<small>${u}</small></div><div class="zp-st"><button data-act="zstep" data-k="${k}" data-d="-1" aria-label="${l} weniger">${MI}</button><button data-act="zstep" data-k="${k}" data-d="1" aria-label="${l} mehr">${PL}</button></div></div>`;
-  const row=(l,v,e,t)=>`<div class="zp-cr${t?" t":""}"><span>${l}${e?`<em>${e}</em>`:""}</span><span>${v}</span></div>`;
-  const b=c.b,km=kmPlan(),nk=kpw();
-  const M=midW(),b87=burnAt(M),k87=Math.max(KCAL_FLOOR+50,Math.round((b87.total-c.def)/50)*50);
-  const calc=row("Grundumsatz",n0(R10(b.bmr)),"Größe, Alter, Gewicht")+row("Alltag","+ "+n0(R10(b.neat)),"sitzend")+row(`Gehen Ø ${fmtN(kmAvg(),1)} km`,"+ "+n0(R10(b.walk)),`Mo–Fr ${n1(km)}, Sa/So ${n1(km/2)}`)+row(`Kraft ${nk}× pro Woche`,"+ "+n0(R10(b.kraft)),"im Tagesschnitt")
-    +row("Verbrauch",n0(R10(b.total)),"",1)+row("Defizit für dein Tempo","− "+n0(R10(c.def)),"7.700 kcal = 1 kg")+(c.adj?row("Abgleich mit deinem echten Tempo",(c.adj>0?"+ ":"− ")+n0(Math.abs(c.adj)),"letzte 3 Wochen"):"")+(c.floor?row("Untergrenze erreicht",n0(KCAL_FLOOR)):"")
-    +row("Dein Rahmen",`${n0(c.range[0])}–${n0(c.range[1])}`,"",1)
-    +(c.w>M+1&&g<M?row(`Bei ${n1(M)} kg`,`${n0(k87-50)}–${n0(k87+50)}`,"sinkt mit dir"):"")+row("Abgleich ab Woche 4","± 100","nach deinem echten Tempo");
-  const foot=(c.w>M+1&&g<M?`Der Rahmen sinkt mit dir: Die App rechnet mit deinem 7-Tage-Schnitt. Bei ${n1(M)} kg sind es noch ca. ${n0(k87-50)}–${n0(k87+50)} kcal. `:"Die App rechnet mit deinem 7-Tage-Schnitt. ")+"Nach drei Wochen Wiegen vergleicht sie zusätzlich mit deinem echten Tempo und passt um 100 kcal an, wenn es nötig ist.";
-  const dots=`<div class="zp-dots" data-zp="dots">${[0,1,2].map(i=>`<i class="${i<nk?"on":""}"></i>`).join("")}</div>`;
-  const train=planTrainHTML(end);
-  return `<div class="fit zp">
+  const zw=zWarn().key,km=kmPlan(),nk=kpw(),pz=S.meta.pause;
+  const U=t=>`<small>${t}</small>`;
+  const day=(k,ic,col,l,val,u,sub)=>`<button class="zq-day" data-zs="${k}" style="--c:${col}"><span class="zq-dl">${ic}${l}</span><b class="tnum" data-zp="t-${k}">${val}${U(u)}</b><span class="zq-ds" data-zp="ts-${k}">${sub}</span></button>`;
+  const tile=(k,vis,t,sub,cls)=>`<button class="ich-tl zq-tl ${cls||""}" data-zs="${k}"><span class="v" data-zp="tv-${k}">${vis}</span><span class="t"><b>${t}</b>${ICH_IC.chev}</span><small data-zp="tsub-${k}">${sub}</small></button>`;
+  const gc=window.claude?null:ghCfg(),gs=zGhState(),pc=window.claude?null:pushCfg(),pt=Object.assign({},PUSH_T,(pc&&pc.times)||{});
+  let sp="full";try{sp=localStorage.getItem("fit.splash")||"full"}catch(e){}
+  return `<div class="fit zp zq">
   ${PH({back:"#ich",title:"Ziele &amp; Plan",sub:loss>0&&end?`Ziel ${n1(g)} kg im ${MON_L[end.getMonth()]} ${end.getFullYear()}`:`Ziel ${n1(g)} kg`})}
-  <div class="zp-focus"><div class="zp-k">Dein Tagesrahmen</div>
+  <div class="zp-focus">${pz?`<button class="zq-pz" data-zs="pause">Pause seit ${fmtD(parseKey(pz.from))}</button>`:""}<div class="zp-k">Dein Tagesrahmen</div>
    <div class="zp-kc tnum ${pop?"pop":""}" data-zp="kc">${n0(c.range[0])}–${n0(c.range[1])}<small>kcal</small></div>
-   <div class="zp-fx"><div><b class="tnum ${zw?"zp-hot":""}" data-zp="tempo">${loss>0?"−"+fmtN(r,2)+" kg":"–"}</b><span>Tempo pro Woche</span></div><div><b data-zp="eta">${end?MON_L[end.getMonth()]+" "+end.getFullYear():"–"}</b><span>Ziel erreicht</span></div></div>
-   <button class="zp-more" data-act="zcalc" aria-expanded="${zCalcOpen}" aria-controls="zcalc">So rechnet die App<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-   <div class="zp-calc ${zCalcOpen?"open":""}" id="zcalc"><div data-zp="calc">${calc}</div></div></div>
-  <div class="zp-sec">Gewicht</div><div class="zp-grp">
-   ${it("startW","Start","am 09.12.",n1(sw),"kg")}
-   ${it("goal","Ziel",loss>0?`−${n1(loss)} kg`:"Wohlfühlgewicht",n1(g),"kg")}
-   ${it("weeks","Dauer",end?`bis ${MON_L[end.getMonth()]} ${end.getFullYear()}`:"",n0(weeksPlan()),"Wo.")}</div>
-  <div class="zp-sec">Jeden Tag und jede Woche</div><div class="zp-grp">
-   ${it("km","Gehen",`Sa/So ${n1(km/2)} km`,n1(km),"km","#2F43F5")}
-   ${it("prot","Protein","pro Tag",n0(protG()),"g","#C2500A")}
-   ${it("kpw","Kraft",nk?"pro Woche":"Pause",String(nk),"×","#0B8E82",dots)}</div>
-  <div class="zp-sec">Über dich</div>
-  <div class="zp-grp">
-   ${it("height","Größe","für den Grundumsatz",n0(heightC()),"cm")}
-   ${it("age","Alter","für den Grundumsatz",n0(ageY()),"J.")}</div>
-  
-  ${train}
-  ${window.claude?"":(()=>{const gc=ghCfg();return `<div class="zp-sec">Sicherung in GitHub</div>`+(gc?`<div class="zp-grp"><div class="zp-gs"><div><b>${esc(gc.repo)}</b><span data-ghst class="${gc.err?"err":""}">${ghStatus()}</span></div></div><div class="zp-bk zp-bk3"><button data-act="ghnow">Jetzt sichern</button><button data-act="ghpull">Laden</button><button data-act="ghoff">Trennen</button></div></div>`
-  :`<div class="zp-grp zp-gh"><input id="ghrepo" placeholder="konto/fit80-daten" autocapitalize="off" autocorrect="off" spellcheck="false"><input id="ghtok" type="password" placeholder="Token (github_pat_…)" autocomplete="off"><button data-act="ghcon">Verbinden</button></div>`)
-  +pushHTML(MI,PL)+`<div class="zp-sec">Sicherung als Datei</div><div class="zp-grp zp-bk"><button data-act="bkout">Exportieren</button><label>Laden<input type="file" id="bkin" accept="application/json,.json" hidden></label></div>`})()}
-  <div class="zp-sec">Startanimation</div>${(()=>{let v="full";try{v=localStorage.getItem("fit.splash")||"full"}catch(e){}return `<div class="seg zp-splash">${[["full","Voll"],["short","Straff"]].map(([k,l])=>`<button data-act="splash" data-v="${k}" aria-pressed="${v===k}">${l}</button>`).join("")}</div>`})()}
+   <div class="zp-fx"><div><b class="tnum ${zw?"zp-hot":""}" data-zp="tempo">${loss>0?"−"+fmtN(r,2)+" kg":"–"}</b><span>pro Woche</span></div><div><b data-zp="eta">${end?MON_L[end.getMonth()]+" "+end.getFullYear():"–"}</b><span>am Ziel</span></div></div></div>
+  <h2 class="ich-big">Dein Ziel</h2>
+  <button class="zq-goal" data-zs="ziel"><span class="zq-gw" data-zp="zg">${zGoalInner()}</span></button>
+  <h2 class="ich-big">Jeden Tag</h2>
+  <div class="zq-days">${day("km",ICON.walk,"#2F43F5","Gehen",n1(km),"km",`Sa/So ${n1(km/2)}`)}${day("prot",ICON.food,"#C2500A","Protein",n0(protG()),"g","pro Tag")}${day("kpw",ICON.lift,"#0B8E82","Kraft",String(nk),"×",nk?"pro Woche":"Pause")}</div>
+  ${planTrainHTML(end)}
+  <h2 class="ich-big">Mehr</h2>
+  <div class="ich-tls">
+   <button class="zq-wide ${pz?"on":""}" data-zs="pause"><span class="zq-wi">${ZQ_IC.pause}</span><span class="zq-wt"><b>${pz?"Pause läuft":"Pause"}</b><small>${pz?`seit ${fmtD(parseKey(pz.from))}, Serie und Siegel warten`:"Urlaub oder krank? Alles wartet auf dich"}</small></span>${ICH_IC.chev}</button>
+   ${tile("body",`<span class="zq-big tnum">${n0(heightC())}${U("cm")} ${n0(ageY())}${U("J.")}</span>`,"Über dich","für den Grundumsatz")}
+   ${tile("calc",`<span class="zq-big tnum">${n0(Math.round(c.b.total/10)*10)}${U("kcal")}</span>`,"Rechnung","so rechnet die App")}
+   ${window.claude?"":tile("gh",`<span class="zq-big tnum ${gs.cls}">${gs.big}</span>`,"Sicherung",gs.sub,gs.cls==="bad"?"bad":"")}
+   ${window.claude?"":tile("push",`<span class="zq-big tnum">${pc&&pc.on&&gc?pt.am+`<small>${pt.pm}</small>`:"Aus"}</span>`,"Erinnerungen",pc&&pc.on&&gc?(pz?"schweigen in der Pause":"nur bei Offenem"):"aus")}
+   ${tile("file",`<span class="zq-ic">${ZQ_IC.file}</span>`,"Als Datei","zum Aufheben")}
+   ${tile("splash",`<span class="zq-ic dk">80</span>`,"Startanimation",sp==="short"?"Straff, ca. 2 s":"Voll, ca. 2,9 s")}
+  </div>
   <div class="zp-ver">Version ${APP_V}</div>
+  ${window.claude?"":`<button class="zq-reset" data-zs="reset">Neu anfangen</button>`}
   </div>`;
 }
+/* ---------- v105: Ziele & Plan im Stil der App. Auf der Seite stehen Werte, geändert wird im Blatt ---------- */
+const ZQ_IC={pause:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>',
+ file:'<svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M12.5 10v7M9.5 14l3 3 3-3"/></svg>',
+ lock:'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>'};
+function planEnd(wk){return add(PLAN_START,wk*7+pauseDays())}
+/* Pause: S.meta.pause {from} läuft, S.meta.pauses [[von,bis],…] vorbei. Pausierte Tage zählen weder für noch gegen die Serie,
+   Siegel warten, das Zieldatum rückt um die Pausentage, die Statusdatei meldet nichts Offenes (Worker schweigt). */
+function isPaused(d){const k=key(d),pz=S.meta.pause;if(pz&&k>=pz.from&&k<=key(today()))return true;return (S.meta.pauses||[]).some(q=>k>=q[0]&&k<=q[1])}
+function pauseDays(){const ps=key(PLAN_START),cnt=(a,b)=>{if(a<ps)a=ps;return b<a?0:diff(parseKey(b),parseKey(a))+1};
+  let n=0;(S.meta.pauses||[]).forEach(q=>n+=cnt(q[0],q[1]));if(S.meta.pause)n+=cnt(S.meta.pause.from,key(today()));return n}
+function pauseSet(on){const m=S.meta;if(on){if(m.pause)return;m.pause={from:key(today())}}
+  else{if(!m.pause)return;const f=m.pause.from,t=key(add(today(),-1));m.pauses=m.pauses||[];if(t>=f)m.pauses.push([f,t]);delete m.pause}
+  save("meta/main");ghPush();render();
+  appHint(on?"Pause läuft":"Willkommen zurück",on?"Serie, Siegel und Erinnerungen warten auf dich":"Ab heute zählt wieder alles","ok",4000)}
+function zGhState(){const c=ghCfg();if(!c)return {big:"Aus",sub:"nicht verbunden",cls:""};if(c.err)return {big:"Fehler",sub:ghErr(c.err),cls:"bad"};
+  if(!c.last)return {big:"Noch nie",sub:"noch nicht gesichert",cls:"bad"};const d=new Date(c.last),t=d.toTimeString().slice(0,5),age=Date.now()-c.last;
+  if(age>864e5){const n=Math.floor(age/864e5);return {big:n===1?"Gestern":n+" Tage",sub:"nicht mehr gesichert",cls:"bad"}}
+  return {big:t,sub:key(d)===key(new Date())?"heute gesichert":"gestern gesichert",cls:"ok"}}
+function zGoalInner(){const sw=startW(),g=goalW(),loss=Math.max(0,sw-g),n1=v=>fmtN(v,v%1?1:0);
+  return `<span class="zq-gr"><span><small>Start</small><b class="tnum mut">${n1(sw)}<small>kg</small></b></span><span class="r"><small class="gd">Ziel</small><b class="tnum">${n1(g)}<small>kg</small></b></span></span>
+  <span class="zq-gl"><i></i><i></i></span><span class="zq-gs"><span>${loss>0?`−${n1(loss)} kg in ${weeksPlan()} Wochen`:"Wohlfühlgewicht"}</span>${ICH_IC.chev}</span>`}
+function zNow(){const sw=startW(),g=goalW(),loss=Math.max(0,sw-g),r=planRate(),wk=r>0?Math.ceil(loss/r):null,c=kcalCalc(today());return {end:wk?planEnd(wk):null,c}}
+let zBase=null,zsLast="",zArm=0;
+function zEffect(){const n=zNow(),b=zBase||n,P=[],n0=v=>fmtN(v,0);
+  if(n.end&&b.end){const dw=Math.round(diff(n.end,b.end)/7);if(dw)P.push(`Ziel ${Math.abs(dw)} ${Math.abs(dw)===1?"Woche":"Wochen"} ${dw<0?"früher":"später"}`)}
+  const dk=n.c.mid-b.c.mid;if(dk)P.push(`${n0(Math.abs(dk))} kcal ${dk<0?"weniger":"mehr"} am Tag`);const W=zWarn();
+  return `<div class="zq-eff"><div><span>Dein Tagesrahmen</span><b class="tnum">${n0(n.c.range[0])}–${n0(n.c.range[1])} kcal</b></div><div><span>Am Ziel</span><b>${n.end?MON_L[n.end.getMonth()]+" "+n.end.getFullYear():"–"}</b></div>
+   ${W.key?`<p class="warn">${W.t}. ${W.d}</p>`:P.length?`<p>${P.join(", ")}</p>`:""}</div>`}
+function zStepEl(k,l,val,u,sub,col){const MI='<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>',PL='<svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>';
+  const act=k.startsWith("pt-")?`data-act="ptime" data-k="${k.slice(3)}"`:`data-act="zstep" data-k="${k}"`,vid=k.startsWith("pt-")?"v-"+k:"sv-"+k;
+  return `<div class="zq-st"><button ${act} data-d="-1" aria-label="${l} weniger">${MI}</button><div><span>${l}</span><b class="tnum" data-zp="${vid}"${col?` style="color:${col}"`:""}>${val}<small>${u}</small></b><em data-zp="ss-${k}">${sub||"&#160;"}</em></div><button ${act} data-d="1" aria-label="${l} mehr">${PL}</button></div>`}
+function zsInner(k){const n0=v=>fmtN(v,0),n1=v=>fmtN(v,v%1?1:0),sw=startW(),g=goalW(),loss=Math.max(0,sw-g),r=planRate(),wk=r>0?Math.ceil(loss/r):null,end=wk?planEnd(wk):null,km=kmPlan(),nk=kpw();
+  const H=(t,p)=>`<div class="sh-h"><h2>${t}</h2>${p?`<p>${p}</p>`:""}</div>`,GO='<button class="sh-go" data-act="zsdone">Fertig</button>';
+  switch(k){
+  case "ziel":return H("Dein Ziel","Start und Ziel in kg, dazu wie lange du dir Zeit gibst.")+`<div class="zq-sts">${zStepEl("startW","Start am "+fmtD(PLAN_START),n1(sw),"kg")}${zStepEl("goal","Ziel",n1(g),"kg",loss>0?`−${n1(loss)} kg`:"Wohlfühlgewicht")}${zStepEl("weeks","Dauer",n0(weeksPlan()),"Wochen",end?`bis ${MON_L[end.getMonth()]} ${end.getFullYear()}`:"")}</div>`+zEffect()+GO;
+  case "km":return H("Gehen","Montag bis Freitag. Am Wochenende zählt die Hälfte.")+`<div class="zq-sts">${zStepEl("km","pro Tag",n1(km),"km",`Sa/So ${n1(km/2)} km`,"#2F43F5")}</div>`+zEffect()+GO;
+  case "prot":return H("Protein","So viel Eiweiß am Tag. Es schützt deine Muskeln, während du abnimmst.")+`<div class="zq-sts">${zStepEl("prot","pro Tag",n0(protG()),"g","","#C2500A")}</div>`+GO;
+  case "kpw":return H("Krafttraining","Einheiten pro Woche. Die Tage legt die App selbst fest.")+`<div class="zq-sts">${zStepEl("kpw","pro Woche",String(nk),"×",nk?["","Montag","Montag und Donnerstag","Mo, Mi und Fr"][nk]:"Pause","#0B8E82")}</div>`+zEffect()+GO;
+  case "body":return H("Über dich","Für deinen Grundumsatz.")+`<div class="zq-sts">${zStepEl("height","Größe",n0(heightC()),"cm")}${zStepEl("age","Alter",n0(ageY()),"Jahre")}</div>`+zEffect()+GO;
+  case "calc":{const c=kcalCalc(today()),b=c.b,R10=v=>Math.round(v/10)*10,M=midW();const row=(l,v,e,t)=>`<div class="zp-cr${t?" t":""}"><span>${l}${e?`<em>${e}</em>`:""}</span><span>${v}</span></div>`;
+    return H("So rechnet die App","Aus Gewicht, Größe, Alter, Gehen und Kraft, minus dem Defizit für dein Tempo.")+`<div class="zq-calc">`+row("Grundumsatz",n0(R10(b.bmr)),"Größe, Alter, Gewicht")+row("Alltag","+ "+n0(R10(b.neat)),"sitzend")+row(`Gehen Ø ${fmtN(kmAvg(),1)} km`,"+ "+n0(R10(b.walk)),`Mo–Fr ${n1(km)}, Sa/So ${n1(km/2)}`)+row(`Kraft ${nk}× pro Woche`,"+ "+n0(R10(b.kraft)),"im Tagesschnitt")
+     +row("Verbrauch",n0(R10(b.total)),"",1)+row("Defizit für dein Tempo","− "+n0(R10(c.def)),"7.700 kcal = 1 kg")+(c.adj?row("Abgleich mit deinem echten Tempo",(c.adj>0?"+ ":"− ")+n0(Math.abs(c.adj)),"letzte 3 Wochen"):"")+(c.floor?row("Untergrenze erreicht",n0(KCAL_FLOOR)):"")
+     +row("Dein Rahmen",`${n0(c.range[0])}–${n0(c.range[1])}`,"",1)+`</div><p class="zq-foot">Die App rechnet mit deinem 7-Tage-Schnitt, der Rahmen sinkt also mit dir. Nach drei Wochen Wiegen vergleicht sie zusätzlich mit deinem echten Tempo und passt um 100 kcal an, wenn es nötig ist.</p>`+GO}
+  case "gh":{const c=ghCfg(),st=zGhState();if(!c)return H("Sicherung in GitHub","Deine Einträge landen nach jeder Änderung von selbst in einem privaten Repository.")+`<div class="zq-gh"><input id="ghrepo" placeholder="konto/fit80-daten" autocapitalize="off" autocorrect="off" spellcheck="false"><input id="ghtok" type="password" placeholder="Token (github_pat_…)" autocomplete="off"></div><button class="sh-go" data-act="ghcon">Verbinden</button>`;
+    return `<div class="sh-h"><small class="zq-k">Sicherung in GitHub</small><h2 class="zq-st-h ${st.cls}" data-zp="gh-h">${st.cls==="ok"?"Gesichert":st.cls==="bad"?(c.err?"Sicherung klemmt":"Nicht gesichert"):"Sicherung"}</h2><p data-ghst class="${c.err?"err":""}">${ghStatus()}</p></div>
+     <div class="zq-repo"><span><small>Ablage</small><b>${esc(c.repo)}</b></span>${ZQ_IC.lock}</div><p class="zq-foot">Die App sichert nach jeder Eingabe von selbst. Von Hand brauchst du das nur vor einem Gerätewechsel.</p>
+     <button class="sh-go" data-act="ghnow">Jetzt sichern</button><button class="sh-go ec-w zq-2" data-act="ghpull">Aus GitHub laden</button><button class="zq-red" data-act="ghoff">Von diesem iPhone trennen</button>`}
+  case "push":{const p=pushCfg(),T=Object.assign({},PUSH_T,(p&&p.times)||{});
+    if(!ghCfg())return H("Erinnerungen","Erinnerungen laufen über deine Sicherung in GitHub. Verbinde sie zuerst.")+`<button class="sh-go" data-zs="gh">Sicherung verbinden</button>`;
+    if(!p||!p.on)return H("Erinnerungen","Nur wenn noch etwas offen ist, höchstens zwei am Tag.")+`<button class="sh-go" data-act="pushon">Einschalten</button>`;
+    return H("Erinnerungen",S.meta.pause?"Während der Pause schweigen sie.":"Nur wenn noch etwas offen ist, höchstens zwei am Tag.")+`<div class="zq-sts">${zStepEl("pt-am","Morgens, Wiegen",T.am,"Uhr")}${zStepEl("pt-pm","Abends, was offen ist",T.pm,"Uhr")}${zStepEl("pt-sun","Sonntag, Rückblick",T.sun,"Uhr")}</div>
+     <button class="sh-go ec-w" data-act="pushtest">Testen</button><button class="zq-red" data-act="pushoff">Ausschalten</button>`}
+  case "file":return H("Als Datei","Alle Tage, Einstellungen und Fotos in einer Datei. Zum Aufheben, falls GitHub mal nicht geht.")+`<button class="sh-go" data-act="bkout">Exportieren</button><label class="sh-go ec-w zq-2 zq-lbl">Laden<input type="file" id="bkin" accept="application/json,.json" hidden></label>`;
+  case "splash":{let v="full";try{v=localStorage.getItem("fit.splash")||"full"}catch(e){}
+    return H("Startanimation","Gilt ab dem nächsten Start.")+`<div class="zq-opts">${[["full","Voll","ca. 2,9 Sekunden"],["short","Straff","ca. 2 Sekunden"]].map(([x,l,d])=>`<button class="zq-opt" data-act="splash" data-v="${x}" aria-pressed="${v===x}"><b>${l}</b><span>${d}</span></button>`).join("")}</div>`+GO}
+  case "pause":{const pz=S.meta.pause,pd=pauseDays();
+    if(pz){const n=diff(today(),parseKey(pz.from))+1;return `<div class="sh-h"><small class="zq-k">Pause</small><h2>Seit ${fmtD(parseKey(pz.from))}</h2><p>${n===1?"Heute ist der erste Tag":n+" Tage"}. Serie und Siegel warten, dein Zieldatum rückt mit, und die Erinnerungen schweigen.</p></div><button class="sh-go" data-act="pauseoff">Weiter machen</button>`}
+    return H("Pause","Für Urlaub oder wenn du krank bist. Serie und Siegel warten auf dich, dein Zieldatum rückt mit, und die Erinnerungen schweigen.")+(pd?`<p class="zq-foot">Bisher ${pd} ${pd===1?"Tag":"Tage"} Pause, das Ziel ist um so viel nach hinten gerückt.</p>`:"")+`<button class="sh-go" data-act="pauseon">Pause starten</button>`}
+  case "reset":return H("Neu anfangen","Löscht alle Tage, Fortschrittsfotos, Hosen-Checks, Siegel und Rückblicke. Deine Ziele, die Startanimation, die Sicherung und die Erinnerungen bleiben.")
+    +`<p class="zq-foot">Das lässt sich in der App nicht rückgängig machen. In GitHub bleibt der alte Stand in der Historie.</p><button class="sh-go zq-del ${zArm>Date.now()?"arm":""}" data-act="zreset">${zArm>Date.now()?"Wirklich alles löschen":"Alle Einträge löschen"}</button><button class="sh-go ec-w zq-2" data-act="zsdone">Abbrechen</button>`;
+  }return ""}
+function zsOpen(k){zBase=zNow();zArm=0;zsLast=zsInner(k);openSheet(`<div class="zs" data-zsk="${k}">${zsLast}</div>`)}
+function zsRefresh(){const r=document.querySelector("#sheet.open .zs");if(!r)return;const h=zsInner(r.dataset.zsk);if(h!==zsLast){zsLast=h;r.innerHTML=h}}
+function zsPatch(){const r=document.querySelector("#sheet.open .zs");if(!r)return;const tmp=document.createElement("div");tmp.innerHTML=zsInner(r.dataset.zsk);
+  const ef=tmp.querySelector(".zq-eff"),of=r.querySelector(".zq-eff");if(ef&&of&&of.innerHTML!==ef.innerHTML)of.innerHTML=ef.innerHTML;
+  tmp.querySelectorAll("[data-zp]").forEach(n=>{const o=r.querySelector(`[data-zp="${n.dataset.zp}"]`);if(o&&o.innerHTML!==n.innerHTML)o.innerHTML=n.innerHTML});zsLast=tmp.innerHTML}
+async function zReset(){S.days={};const m=S.meta;m.awards={};m.awn={};delete m.awDay;m.reviews={};m.weekNotes={};m.pchk={};m.jeans={};m.shots={};
+  try{const d=await pdb();await new Promise(res=>{const tx=d.transaction("shots","readwrite");tx.objectStore("shots").clear();tx.oncomplete=res;tx.onerror=res})}catch(e){}
+  save("meta/main");persistLocal();ghPush();closeSheet();sel=today();render();appHint("Neu angefangen","Alle Einträge sind gelöscht, deine Ziele bleiben","ok",4500)}
+document.addEventListener("click",e=>{const z=e.target.closest("[data-zs]");if(z){e.preventDefault();zsOpen(z.dataset.zs)}});
 
 /* ---------- Eingaben ---------- */
 let wTimer=null;
@@ -3209,12 +3331,16 @@ document.addEventListener("click",e=>{
   if(b.tagName==="INPUT"&&b.type==="checkbox"){/* handled below via state */}
   switch(act){
     case "zstep": zStep(b.dataset.k,+b.dataset.d);return;
+    case "zsdone": closeSheet();return;
+    case "pauseon": pauseSet(true);return;
+    case "pauseoff": pauseSet(false);return;
+    case "zreset": if(zArm>Date.now()){if(confirm("Alle Einträge löschen? Deine Ziele bleiben."))zReset();return}zArm=Date.now()+5000;zsRefresh();setTimeout(zsRefresh,5100);return;
     case "bkout": bkExport();return;
     case "ghcon": ghConnect();return;
     case "pushon": pushOn();return;
     case "pushoff": pushOff();return;
     case "pushtest": pushTest();return;
-    case "ptime": pushTime(b.dataset.k,+b.dataset.d);return;
+    case "ptime": pushTime(b.dataset.k,+b.dataset.d);zPatch();return;
     case "ghnow": ghPush(true);return;
     case "ghpull": {const c=ghCfg();if(c&&confirm("Daten aus GitHub laden? Gleiche Tage werden überschrieben."))ghPull(c).then(n=>{if(n==null)appHint("Noch keine Sicherung","In GitHub liegt noch nichts","info",4000)}).catch(e=>appHint("Laden ging nicht",ghErr(typeof e==="number"?e:0),"warn",5000));return;}
     case "ghoff": if(confirm("GitHub trennen? Das Token wird von diesem Gerät gelöscht, die Sicherung in GitHub bleibt."))ghSet(null);render();return;
@@ -3333,8 +3459,8 @@ function addKm(v,dd,f){const t=dd||today(),k=key(t),tm=diff(t,today())===0?nowHM
 function eatPlanned(){setDay(key(today()),d=>{d.meals=Object.assign({},d.meals||{},{fr:true,mi:true,sn:true})})}
 
 /* ---------- Serie ---------- */
-function streak(){const t=today();let d=t,n=0,miss={};const x=S.days[key(t)];if(!(kmOf(x)>=(info(t).kmGoal||10)))d=add(t,-1);
-  for(let i=0;i<400&&d>=PLAN_START;i++,d=add(d,-1)){const g=info(d).kmGoal||10;if(kmOf(S.days[key(d)])>=g){n++;continue}
+function streak(){const t=today();let d=t,n=0,miss={};const x=S.days[key(t)];if(isPaused(t)||!(kmOf(x)>=(info(t).kmGoal||10)))d=add(t,-1);
+  for(let i=0;i<400&&d>=PLAN_START;i++,d=add(d,-1)){if(isPaused(d))continue;const g=info(d).kmGoal||10;if(kmOf(S.days[key(d)])>=g){n++;continue}
     const wk=key(add(d,-((d.getDay()+6)%7)));if(!miss[wk]&&d<t){miss[wk]=1;continue}break}
   return n}
 
@@ -3446,7 +3572,7 @@ function sealMoment(s){if(s.cat==="g"||s.cat==="j"){celebrate({seal:s});return}
   el.dataset.id=s.id;el.innerHTML=`<span class="sgst-s">${sealSVG(s)}</span><span class="sgst-t"><small>${s.rep&&s.c>1?"Siegel zum "+s.c+". Mal":"Neues Siegel"}</small><b>${esc(s.t)}</b></span>`;
   el.classList.remove("on");void el.offsetWidth;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),5600)};
  const h=document.querySelector(".zhint.on");setTimeout(go,h?2300:500)}
-function sealCheck(){const defs=sealDefs(),aw=S.meta.awards||{},awn=S.meta.awn||{},tk=key(today());
+function sealCheck(){if(S.meta.pause)return;const defs=sealDefs(),aw=S.meta.awards||{},awn=S.meta.awn||{},tk=key(today());
  const due=defs.filter(s=>s.ok&&(!aw[s.id]||(s.rep&&s.c>(awn[s.id]||1))));
  if(!due.length||S.meta.awDay===tk)return;
  due.sort((a,b)=>(a.cat==="j"?-1:a.cat==="g"?0:1)-(b.cat==="j"?-1:b.cat==="g"?0:1));const s=due[0];
