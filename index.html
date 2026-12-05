@@ -1850,7 +1850,8 @@ body.capon::before{height:env(safe-area-inset-top,0px)!important;border-radius:0
 .pc-setup svg{width:100%;max-width:300px;align-self:center;margin-bottom:8px}
 .pc-setup b{font-size:1.25rem}.pc-setup span{font-size:.92rem;line-height:1.5;color:rgba(255,255,255,.75)}
 .pc-setup button{margin-top:10px;height:50px;border:0;border-radius:25px;background:#fff;color:#0C0C0E;font:700 1rem -apple-system,system-ui;cursor:pointer}
-.pv-del{width:100%;margin-top:4px;height:42px;border:0;background:none;color:#71717A;font:600 .85rem -apple-system,system-ui;cursor:pointer}
+.pv-del{width:100%;margin-top:8px;height:46px;border:0;background:none;color:#DC2626;font:700 .95rem -apple-system,system-ui;cursor:pointer;border-radius:14px;transition:background .2s}
+.pv-del.sure{background:#FEE2E2}
 .pv-empty{background:#F4F4F5;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:6px}
 .pv-empty b{font-size:1.05rem}.pv-empty span{font-size:.88rem;color:#52525B;line-height:1.45}
 .pv-empty button{margin-top:12px;height:48px;border:0;border-radius:24px;background:#0C0C0E;color:#fff;font:700 .92rem -apple-system,system-ui;cursor:pointer}
@@ -2169,7 +2170,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "97";
+const APP_V = "98";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -3862,7 +3863,7 @@ async function mountPhotos(){const el=document.getElementById("ichph");if(!el)re
   fr.innerHTML=PV.mode==="sbs"?`<img src="${first}" alt=""><img src="${urls[i]}" alt=""><span class="pv-tag">${f0.lb} · ${f.lb}</span>`
    :`<img src="${urls[i]}" alt="" style="${PV.mode==="zoom"?`transform-origin:50% ${((GUIDE.nav+gOff())/SHOT_H*100).toFixed(1)}%`:""}"><span class="pv-tag">${f.lb}${f.kg!=null?" · "+fmtN(f.kg)+" kg":""}${f.cm!=null?" · "+fmtN(f.cm)+" cm":""}</span>${PV.mode==="zoom"?`<span class="pv-zm">Bauch 2×</span>`:""}`;
   el.querySelector(".pv-st").innerHTML=i===0?`Dein Startfoto vom ${fmtD(parseKey(D[0]))}`:`${dk!=null?`<b>${dk>=0?"−":"+"}${fmtN(Math.abs(dk))} kg</b>`:""}${dk!=null&&dc!=null?" und ":""}${dc!=null?`<b>${dc>=0?"−":"+"}${fmtN(Math.abs(dc))} cm</b>`:""}${dk!=null||dc!=null?" seit ":"Seit "}${f0.wk?"Woche "+f0.wk:"dem "+f0.dt}`;
-  const dl=el.querySelector("[data-pvdel]");dl.textContent="Foto vom "+f.dt+" löschen";dl.dataset.pvdel=D[i];
+  const dl=el.querySelector("[data-pvdel]");dl.classList.remove("sure");dl.textContent="Fotos vom "+f.dt+" löschen";dl.dataset.pvdel=D[i];
   const r=el.querySelector(".pv-r");r.value=i;r.style.setProperty("--p",(D.length>1?i/(D.length-1)*100:100)+"%")};
  el.innerHTML=`<div class="pv-fr"></div>
   <div class="pv-tools">${[["front","Vorne"],["side","Seite"]].map(([v,t])=>`<button data-pvv="${v}" aria-pressed="${PV.view===v}" ${shotDates(v).length?"":"disabled"}>${t}</button>`).join("")}<button data-pvm="zoom" aria-pressed="${PV.mode==="zoom"}">Bauch</button><button data-pvm="sbs" aria-pressed="${PV.mode==="sbs"}">Nebeneinander</button></div>
@@ -3870,7 +3871,8 @@ async function mountPhotos(){const el=document.getElementById("ichph");if(!el)re
   <div class="pv-in"><div class="pv-st"></div>${D.length>1?`<button class="pv-play" aria-label="Zeitraffer abspielen"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>`:""}</div>
   <button class="pv-cam" data-pvcam>${weekHasShot(today())?"Foto dieser Woche ersetzen":"Foto aufnehmen"}</button><button class="pv-del" data-pvdel=""></button>`;
  draw();
- el.querySelector("[data-pvdel]").onclick=async e=>{const d=e.currentTarget.dataset.pvdel;if(!d||!confirm(`Fotos vom ${fmtD(parseKey(d))} löschen, vorne und Seite?`))return;await shotDel(d);PV.i=null;mountPhotos();appHint("Foto gelöscht","","ok",2500)};
+ el.querySelector("[data-pvdel]").onclick=async e=>{const b=e.currentTarget,d=b.dataset.pvdel;if(!d)return;if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=d===D[0]&&D.length>1?"Wirklich? Ist dein Startfoto":"Wirklich löschen? Vorne und Seite";return}
+  b.disabled=true;await shotDel(d);PV.i=null;mountPhotos();appHint("Fotos gelöscht","Vorne und Seite vom "+fmtD(parseKey(d)),"ok",2500)};
  el.querySelector(".pv-r").addEventListener("input",e=>{PV.i=+e.target.value;draw()});
  const pl=el.querySelector(".pv-play");if(pl)pl.onclick=()=>{if(PV.play){clearInterval(PV.play);PV.play=null;pl.classList.remove("on");return}pl.classList.add("on");PV.i=0;draw();PV.play=setInterval(()=>{if(PV.i>=D.length-1){clearInterval(PV.play);PV.play=null;pl.classList.remove("on");return}PV.i++;draw()},Math.max(180,Math.min(450,3000/D.length)))};
  el.querySelectorAll("[data-pvv]").forEach(b=>b.onclick=()=>{PV.view=b.dataset.pvv;PV.i=null;mountPhotos()});
