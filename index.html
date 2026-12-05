@@ -2293,7 +2293,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "106";
+const APP_V = "107";
 const PH_CAL='<svg viewBox="0 0 24 24"><path d="M10.25 5.5h3.5M17.25 5.5A2.75 2.75 0 0 1 20 8.25v9A2.75 2.75 0 0 1 17.25 20H6.75A2.75 2.75 0 0 1 4 17.25v-9A2.75 2.75 0 0 1 6.75 5.5"/><path d="M8.5 3.75v3.5M15.5 3.75v3.5"/><path d="M4 10.5h16"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2433,7 +2433,21 @@ async function flush(path){
   if(again[path]){again[path]=false;flush(path)}else dirty.delete(path);
 }
 function day(k){return S.days[k]||(S.days[k]={})}
-function setDay(k,fn){const before=k===key(today())?ringVals(today()):null;const d=day(k);fn(d);d.updated=Date.now();save("days/"+k);render();afterChange(k,before)}
+function setDay(k,fn){const before=k===key(today())?ringVals(today()):null;const d=day(k),b0=TS_OFF?null:JSON.stringify(d);fn(d);if(b0)tsLog(k,d,b0);d.updated=Date.now();save("days/"+k);render();afterChange(k,before)}
+/* Zeitstempel (v107): Jede Änderung an einem Tag kommt mit Ortszeit und Zeitzone in x.log = [{at,f,v,n}].
+   at = "2026-12-05T12:11:57+07:00", f = Feld ("w", "drinks.bier", "kraft.sets.G0", "meals.fr"), v = neuer Wert (bei Listen die Anzahl), n:1 = nachgetragen (Tag ist nicht heute).
+   Gleiches Feld innerhalb von 60 s wird zusammengefasst (Drehrad, Plus-Minus). Neue Geh- und Essens-Einträge bekommen zusätzlich ein eigenes at. */
+let TS_OFF=false;
+function tsNow(){const d=new Date(),o=-d.getTimezoneOffset(),p=n=>String(Math.abs(n)).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}${o<0?"-":"+"}${p(Math.trunc(o/60))}:${p(o%60)}`}
+function tsObj(v){return !!v&&typeof v==="object"&&!Array.isArray(v)}
+function tsDiff(a,b,pre,dep,out){new Set(Object.keys(a||{}).concat(Object.keys(b||{}))).forEach(z=>{if(!pre&&(z==="updated"||z==="log"))return;const x=a?a[z]:undefined,y=b?b[z]:undefined;if(JSON.stringify(x)===JSON.stringify(y))return;const f=pre?pre+"."+z:z;
+  if(dep<3&&(x===undefined||tsObj(x))&&(y===undefined||tsObj(y)))tsDiff(x,y,f,dep+1,out);else out.push([f,y])})}
+function tsPush(d,f,v,late,at){const L=d.log=Array.isArray(d.log)?d.log:[],e={at,f};if(v===undefined||v===null)e.v=null;else if(Array.isArray(v))e.v=v.length;else if(typeof v!=="object")e.v=v;if(late)e.n=1;
+  const l=L[L.length-1];if(l&&l.f===f&&!!l.n===!!late&&Date.parse(at)-Date.parse(l.at)<60000)L[L.length-1]=e;else L.push(e)}
+function tsLog(k,d,b0){try{const a=JSON.parse(b0),at=tsNow(),late=k!==key(today());
+  ["wb","food"].forEach(f=>{if(!Array.isArray(d[f]))return;const had={};(a[f]||[]).forEach(e=>{const j=JSON.stringify(e);had[j]=(had[j]||0)+1});d[f].forEach(e=>{if(!tsObj(e))return;const j=JSON.stringify(e);if(had[j]){had[j]--;return}if(!e.at){e.at=at;if(late)e.n=1}})});
+  const out=[];tsDiff(a,d,"",1,out);out.forEach(([f,v])=>tsPush(d,f,v,late,at))}catch(e){}}
+function tsMark(k,f,v){try{const d=day(k);tsPush(d,f,v,k!==key(today()),tsNow());save("days/"+k)}catch(e){}}
 function setMeta(fn){fn(S.meta);save("meta/main");render()}
 
 async function connect(){
@@ -3298,25 +3312,25 @@ document.addEventListener("input",e=>{
   if(el.dataset.f){
     const f=el.dataset.f;
     if(f==="note"||f==="knote"){
-      const d=day(k);
+      const d=day(k),b0=JSON.stringify(d);
       if(f==="note")d.note=el.value;else{d.kraft=d.kraft||{unit:info(sel).unit};d.kraft.note=el.value}
-      d.updated=Date.now();save("days/"+k);return;
+      tsLog(k,d,b0);d.updated=Date.now();save("days/"+k);return;
     }
     const n=parseNum(el.value);
     const ok = n==null || (f==="w"?n>=40&&n<=200:f==="waist"?n>=50&&n<=200:f==="dinnerKcal"?n>=0&&n<=5000:n>=0&&n<=60);
     if(!ok)return;
     if(f==="w" && n!=null && n<40)return;
-    const d=day(k);if(n==null)delete d[f];else d[f]=n;d.updated=Date.now();save("days/"+k);
+    const d=day(k),b0=JSON.stringify(d);if(n==null)delete d[f];else d[f]=n;tsLog(k,d,b0);d.updated=Date.now();save("days/"+k);
     clearTimeout(wTimer);wTimer=setTimeout(render,500);
     return;
   }
   if(el.dataset.act==="rep"){
-    const d=day(k);const I=info(sel);d.kraft=d.kraft||{};d.kraft.unit=d.kraft.unit||I.unit;d.kraft.sets=d.kraft.sets||{};
+    const d=day(k),b0=JSON.stringify(d);const I=info(sel);d.kraft=d.kraft||{};d.kraft.unit=d.kraft.unit||I.unit;d.kraft.sets=d.kraft.sets||{};
     const arr=(d.kraft.sets[el.dataset.e]||[]).slice();const v=el.value.replace(/[^0-9]/g,"").slice(0,3);
     arr[+el.dataset.j]=v;d.kraft.sets[el.dataset.e]=arr;
     const u=d.kraft.unit;const total=UNITS[u].reduce((a,ex)=>a+setsFor(ex,I),0);
     if(countFilled(d.kraft,u)>=total)d.kraft.done=true;
-    d.updated=Date.now();save("days/"+k);
+    tsLog(k,d,b0);d.updated=Date.now();save("days/"+k);
     el.classList.toggle("filled",v!=="");
     clearTimeout(wTimer);wTimer=setTimeout(render,600);
     return;
@@ -3752,7 +3766,7 @@ const FOODV={fr:{t:"Frühstück",std:["Shake mit Milch",50],vars:[["Shake mit Wa
 function mealDone(x,k){return !!((x&&x.meals)||{})[k]||((x&&x.food)||[]).some(f=>f.m===k)||(k==="ab"&&!!(x&&x.dinnerP))}
 function daySnap(k){return JSON.stringify(S.days[k]||null)}
 function undoHint(t,d,k,snap,ms,kind){const e=zHintEl();e.className="zhint k-"+(kind||"ok");e.innerHTML=`<span class="ic"><svg viewBox="0 0 24 24">${HINT_IC[kind||"ok"]}</svg></span><div style="flex:1;min-width:0">${esc(t)}${d?`<small>${esc(d)}</small>`:""}</div><button class="zundo">Rückgängig</button>`;
-  e.querySelector(".zundo").onclick=ev=>{ev.stopPropagation();const o=JSON.parse(snap);setDay(k,d=>{Object.keys(d).forEach(z=>delete d[z]);if(o)Object.assign(d,o)});zHintOff();setTimeout(()=>appHint("Zurückgenommen","","ok",1800),250)};
+  e.querySelector(".zundo").onclick=ev=>{ev.stopPropagation();const o=JSON.parse(snap);TS_OFF=true;try{setDay(k,d=>{Object.keys(d).forEach(z=>delete d[z]);if(o)Object.assign(d,o)})}finally{TS_OFF=false}zHintOff();setTimeout(()=>appHint("Zurückgenommen","","ok",1800),250)};
   clearTimeout(zhT);void e.offsetWidth;requestAnimationFrame(()=>e.classList.add("on"));zhT=setTimeout(zHintOff,ms||6000)}
 function sheetWalk(dd,f,v0){const t=dd||today(),k=key(t),g=info(t).kmGoal||kmPlan();
   openSheet(`<div class="sh-h"><h2>Gehblock eintragen</h2><p>${diff(t,today())===0?"Heute":WD[t.getDay()]+", "+fmtD(t)} bisher ${fmtN(kmOf(S.days[k]),1)} km</p></div>
@@ -3953,7 +3967,7 @@ function sheetJeans(pid){const P=pants();if(!pid||!P.find(p=>p.id===pid)){const 
   b.querySelector(".jn-pk").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;if(t.hasAttribute("data-padd")){sheetPant(null);return}sheetJeans(t.dataset.pid)});
   b.querySelector(".jn-ed").onclick=()=>sheetPant(pid);
   b.querySelector(".jn-opts").addEventListener("click",e=>{const bt=e.target.closest("button");if(!bt)return;const v=bt.dataset.j;
-   const prev=pLast(pid);S.meta.pchk[pid]=S.meta.pchk[pid]||{};S.meta.pchk[pid][key(today())]=v;save("meta/main");
+   const prev=pLast(pid);S.meta.pchk[pid]=S.meta.pchk[pid]||{};S.meta.pchk[pid][key(today())]=v;save("meta/main");tsMark(key(today()),"hose."+pid,v);
    if(v==="ja"){closeSheet();render();setTimeout(sealCheck,450);return}
    const nxt=add(today(),28),pv=prev&&prev[0]!==key(today())?prev[1]:null;
    const txt=v==="fast"?(pv==="nein"?"Beim letzten Mal war sie noch zu eng. Es tut sich sichtbar was.":"Fast ist schon richtig nah dran. Ein, zwei Kilo machen hier viel aus."):(pv==="nein"?"Noch nicht. Am Bauch geht es oft zuletzt weg, das ist normal.":"Das ist am Anfang normal. Dafür hast du ja den Plan.");
@@ -4046,7 +4060,7 @@ function camLive(){const el=document.getElementById("pcam");el.classList.remove(
 async function camSave(){const S0=CAM.shots,tk=key(today()),views=Object.keys(S0);if(!views.length){camStop();return}
  try{for(const v of views)await shotPut(shotKey(tk,v),S0[v])}catch(e){appHint("Foto ging nicht","Der Speicher auf dem Gerät ist voll","warn",5000);camStop();return}
  if(S0.front)await makeAvatar(S0.front);
- S.meta.shots=S.meta.shots||{};S.meta.shots[tk]=Object.assign({},S.meta.shots[tk]||{});views.forEach(v=>S.meta.shots[tk][v]=1);save("meta/main");
+ S.meta.shots=S.meta.shots||{};S.meta.shots[tk]=Object.assign({},S.meta.shots[tk]||{});views.forEach(v=>S.meta.shots[tk][v]=1);save("meta/main");views.forEach(v=>tsMark(tk,"foto."+v,1));
  views.forEach(v=>ghPhotoPush(shotKey(tk,v),S0[v]));
  camStop();render();setTimeout(()=>appHint(views.length>1?"Beide Fotos gespeichert":"Foto gespeichert","Den Vergleich findest du auf Ich","ok",3200),350)}
 function camClick(e){const b=e.target.closest("#pcam [data-pc],#pcam .pc-seg [data-v]");if(!b||!CAM)return;
