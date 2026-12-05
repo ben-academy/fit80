@@ -2228,7 +2228,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "103";
+const APP_V = "104";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2983,7 +2983,7 @@ async function ghPush(manual){const c=ghCfg();if(!c||!c.token)return false;if(gh
   try{let sha;const g=await ghFetch(c,"/contents/"+GH_FILE);if(g.status===200)sha=(await g.json()).sha;else if(g.status!==404)throw g.status;
     const p=await ghFetch(c,"/contents/"+GH_FILE,{method:"PUT",body:JSON.stringify({message:"Sicherung "+key(today()),content:b64e(JSON.stringify(bkData())),sha})});
     if(!p.ok)throw p.status;await ghPut(c,GH_STATUS,JSON.stringify(ghStatusData()),"Stand "+key(today()));
-    if(manual)await ghPhotosSync(c);c.last=Date.now();c.err=null;ghSet(c);ghUi();if(manual)appHint("In GitHub gesichert",`${Object.keys(S.days).length} Tage`,"ok",3000);return true}
+    if(manual)await ghPhotosSync(c);pushCheck();c.last=Date.now();c.err=null;ghSet(c);ghUi();if(manual)appHint("In GitHub gesichert",`${Object.keys(S.days).length} Tage`,"ok",3000);return true}
   catch(e){const n=typeof e==="number"?e:0;c.err=n||"net";ghSet(c);ghUi();if(manual)appHint("Sicherung ging nicht",ghErr(n),"warn",5000);return false}
   finally{ghBusy=false;if(ghAgain){ghAgain=false;ghSchedule()}}}
 /* v103: kleine Statusdatei für Widget und Mitteilungen: heute und die nächsten zwei Tage */
@@ -3004,6 +3004,46 @@ function ghStatusData(){const t=today(),days={};for(let i=0;i<3;i++){const d=add
 /* v103: Fortschrittsfotos, die noch nicht in GitHub liegen, nachschieben (z. B. von vor dem Verbinden) */
 async function ghPhotosSync(c){try{const r=await ghFetch(c,"/contents/photos");const have=new Set(r.ok?(await r.json()).map(f=>f.name.replace(/\.jpg$/,"")):[]);
   if(!r.ok&&r.status!==404)return;const all=await shotAll();for(const [k,u] of Object.entries(all||{}))if(!have.has(k))await ghPhotoPush(k,u)}catch(e){}}
+/* v104: Erinnerungen per Push. Die App legt Schlüssel und Abo in fit80-push.json im privaten Repository ab,
+   ein Cloudflare-Worker liest das und fit80-status.json und schickt nur, wenn zur Uhrzeit noch etwas offen ist. */
+const PUSH_FILE="fit80-push.json",PUSH_T={am:"08:30",pm:"20:00",sun:"18:00"};
+function pushCfg(){try{return JSON.parse(localStorage.getItem("fit.push")||"null")}catch(e){return null}}
+function pushSet(c){try{c?localStorage.setItem("fit.push",JSON.stringify(c)):localStorage.removeItem("fit.push")}catch(e){}}
+const pushOk=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64u=t=>{t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return Uint8Array.from(atob(t),ch=>ch.charCodeAt(0))};
+function curTz(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Berlin"}catch(e){return "Europe/Berlin"}}
+async function pushWrite(extra){const c=ghCfg(),p=pushCfg();if(!c||!c.token||!p)return;
+  const body=Object.assign({app:"fit80-push",v:1,on:!!p.on,sub:p.sub||null,vapid:{pub:p.pub,jwk:p.jwk},times:Object.assign({},PUSH_T,p.times||{}),tz:p.tz||curTz()},extra||{});
+  await ghPut(c,PUSH_FILE,JSON.stringify(body),"Erinnerungen")}
+async function pushOn(){if(!pushOk()){appHint("Geht nur vom Homescreen","Öffne Fit 80 über das App-Symbol","warn",5000);return}
+  let perm="default";try{perm=await Notification.requestPermission()}catch(e){}
+  if(perm!=="granted"){appHint("Mitteilungen sind aus","Einstellungen › Mitteilungen › Fit 80 erlauben","warn",6000);return}
+  try{let p=pushCfg()||{};if(!p.pub||!p.jwk){const kp=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
+      p.jwk=await crypto.subtle.exportKey("jwk",kp.privateKey);p.pub=b64u(await crypto.subtle.exportKey("raw",kp.publicKey))}
+    const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+    if(sub){const k=sub.options&&sub.options.applicationServerKey;if(!k||b64u(k)!==p.pub){await sub.unsubscribe();sub=null}}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:unb64u(p.pub)});
+    p.sub=sub.toJSON();p.on=true;p.tz=curTz();p.times=Object.assign({},PUSH_T,p.times||{});pushSet(p);await pushWrite();render();
+    appHint("Erinnerungen an","Nur wenn noch etwas offen ist","ok",4000)}
+  catch(e){appHint("Einschalten ging nicht",typeof e==="number"?ghErr(e):"Bitte gleich noch einmal versuchen","warn",5000)}}
+async function pushOff(){const p=pushCfg();if(!p)return;p.on=false;pushSet(p);try{await pushWrite()}catch(e){}try{navigator.clearAppBadge&&navigator.clearAppBadge()}catch(e){}render();appHint("Erinnerungen aus","Du kannst sie jederzeit wieder einschalten","ok",3000)}
+async function pushTest(){try{await pushWrite({testAt:new Date().toISOString()});appHint("Test kommt gleich","Spätestens in 15 Minuten","info",5000)}catch(e){appHint("Test ging nicht",ghErr(typeof e==="number"?e:0),"warn",5000)}}
+let pushT=null;
+function pushTime(k,d){const p=pushCfg();if(!p)return;p.times=Object.assign({},PUSH_T,p.times||{});let [h,m]=p.times[k].split(":").map(Number);let t=h*60+m+d*15;t=Math.max(5*60,Math.min(23*60+45,t));
+  p.times[k]=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");pushSet(p);const el=document.querySelector(`[data-zp="v-pt-${k}"]`);if(el)el.innerHTML=p.times[k]+"<small>Uhr</small>";
+  clearTimeout(pushT);pushT=setTimeout(()=>pushWrite().catch(()=>appHint("Uhrzeit nicht gespeichert","Kein Netz, versuche es gleich noch einmal","warn",4000)),1500)}
+/* Abo und Zeitzone aktuell halten (z. B. nach dem Flug oder wenn iOS das Abo erneuert) */
+async function pushCheck(){const p=pushCfg();if(!p||!p.on||!pushOk()||!ghCfg())return;try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
+  const tz=curTz();let ch=false;if(sub&&(!p.sub||p.sub.endpoint!==sub.endpoint)){p.sub=sub.toJSON();ch=true}if(p.tz!==tz){p.tz=tz;ch=true}if(ch){pushSet(p);await pushWrite()}}catch(e){}}
+function pushBadge(){const p=pushCfg();if(!p||!p.on||!navigator.setAppBadge)return;try{const st=ghDayStatus(today()),n=st.inPlan?st.open.length:0;n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")pushBadge();else pushCheck()});
+setTimeout(pushCheck,4000);
+function pushHTML(MI,PL){if(window.claude||!ghCfg())return "";const p=pushCfg(),T=Object.assign({},PUSH_T,(p&&p.times)||{});
+  const row=(k,l,sub)=>`<div class="zp-it"><div class="zp-l">${l}<small>${sub}</small></div><div class="zp-v tnum" data-zp="v-pt-${k}">${T[k]}<small>Uhr</small></div><div class="zp-st"><button data-act="ptime" data-k="${k}" data-d="-1" aria-label="${l} früher">${MI}</button><button data-act="ptime" data-k="${k}" data-d="1" aria-label="${l} später">${PL}</button></div></div>`;
+  if(!p||!p.on)return `<div class="zp-sec">Erinnerungen</div><div class="zp-grp zp-gh"><div class="zp-gs"><b>Aus</b><span style="color:#71717A">Nur wenn noch etwas offen ist, höchstens zwei am Tag</span></div><button data-act="pushon">Einschalten</button></div>`;
+  return `<div class="zp-sec">Erinnerungen</div><div class="zp-grp">${row("am","Morgens","Wiegen")}${row("pm","Abends","was offen ist")}${row("sun","Sonntag","Rückblick")}
+  <div class="zp-bk"><button data-act="pushtest">Testen</button><button data-act="pushoff">Ausschalten</button></div></div>`}
 async function ghPull(c,quiet){const g=await ghRaw(c,"/contents/"+GH_FILE);if(g.status===404)return null;if(!g.ok)throw g.status;
   const n=bkApply(JSON.parse(await g.text()));ghPhotosPull(c).then(k=>{if(k&&view==="fotos")mountPhotos();else if(k&&view==="ich")ichAfter()});if(!quiet)appHint("Aus GitHub geladen",`${n} Tage`,"ok",3000);return n}
 async function ghConnect(){const repo=(document.getElementById("ghrepo").value||"").trim().replace(/^https?:\/\/github\.com\//,"").replace(/\.git$|\/$/g,""),token=(document.getElementById("ghtok").value||"").trim();
@@ -3122,7 +3162,7 @@ function vPlan(I){
   ${train}
   ${window.claude?"":(()=>{const gc=ghCfg();return `<div class="zp-sec">Sicherung in GitHub</div>`+(gc?`<div class="zp-grp"><div class="zp-gs"><div><b>${esc(gc.repo)}</b><span data-ghst class="${gc.err?"err":""}">${ghStatus()}</span></div></div><div class="zp-bk zp-bk3"><button data-act="ghnow">Jetzt sichern</button><button data-act="ghpull">Laden</button><button data-act="ghoff">Trennen</button></div></div>`
   :`<div class="zp-grp zp-gh"><input id="ghrepo" placeholder="konto/fit80-daten" autocapitalize="off" autocorrect="off" spellcheck="false"><input id="ghtok" type="password" placeholder="Token (github_pat_…)" autocomplete="off"><button data-act="ghcon">Verbinden</button></div>`)
-  +`<div class="zp-sec">Sicherung als Datei</div><div class="zp-grp zp-bk"><button data-act="bkout">Exportieren</button><label>Laden<input type="file" id="bkin" accept="application/json,.json" hidden></label></div>`})()}
+  +pushHTML(MI,PL)+`<div class="zp-sec">Sicherung als Datei</div><div class="zp-grp zp-bk"><button data-act="bkout">Exportieren</button><label>Laden<input type="file" id="bkin" accept="application/json,.json" hidden></label></div>`})()}
   <div class="zp-sec">Startanimation</div>${(()=>{let v="full";try{v=localStorage.getItem("fit.splash")||"full"}catch(e){}return `<div class="seg zp-splash">${[["full","Voll"],["short","Straff"]].map(([k,l])=>`<button data-act="splash" data-v="${k}" aria-pressed="${v===k}">${l}</button>`).join("")}</div>`})()}
   <div class="zp-ver">Version ${APP_V}</div>
   </div>`;
@@ -3171,6 +3211,10 @@ document.addEventListener("click",e=>{
     case "zstep": zStep(b.dataset.k,+b.dataset.d);return;
     case "bkout": bkExport();return;
     case "ghcon": ghConnect();return;
+    case "pushon": pushOn();return;
+    case "pushoff": pushOff();return;
+    case "pushtest": pushTest();return;
+    case "ptime": pushTime(b.dataset.k,+b.dataset.d);return;
     case "ghnow": ghPush(true);return;
     case "ghpull": {const c=ghCfg();if(c&&confirm("Daten aus GitHub laden? Gleiche Tage werden überschrieben."))ghPull(c).then(n=>{if(n==null)appHint("Noch keine Sicherung","In GitHub liegt noch nichts","info",4000)}).catch(e=>appHint("Laden ging nicht",ghErr(typeof e==="number"?e:0),"warn",5000));return;}
     case "ghoff": if(confirm("GitHub trennen? Das Token wird von diesem Gerät gelöscht, die Sicherung in GitHub bleibt."))ghSet(null);render();return;
