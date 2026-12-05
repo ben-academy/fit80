@@ -1928,19 +1928,37 @@ body.capon::before{height:env(safe-area-inset-top,0px)!important;border-radius:0
 .tr-s.done b,.tr-s.fold b{color:#71717A;font-weight:600}
 .tr-cv{width:16px;height:16px;fill:none;stroke:#A1A1AA;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
 .tr-sk{font-size:.78rem;font-weight:700;color:#6A7684}
-.tr-body p{margin:10px 0 0;font-size:.95rem;line-height:1.5;color:#3F3F46}
-.tr-ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
-.tr-ul li{font-size:.9rem;font-weight:600}
-.tr-ul li em{display:inline-block;margin-left:6px;font-style:normal;font-size:.66rem;font-weight:800;color:#fff;background:#0B8E82;border-radius:6px;padding:1px 6px;vertical-align:1px}
-.tr-body>.tr-ul{background:#F4F4F5;border-radius:18px;padding:14px}
-.tr-ab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.tr-ab>div{background:#F4F4F5;border-radius:18px;padding:12px}
-.tr-ab b{font-size:.85rem;color:#0B8E82}
-.tr-ab .tr-ul li{font-size:.82rem;line-height:1.25}
-.tr-pw{margin-top:10px;background:#F4F4F5;border-radius:18px;padding:12px 14px}
-.tr-pw b{display:block;font-size:.9rem;color:#2F43F5}
-.tr-pw span{display:block;font-size:.85rem;line-height:1.45;color:#3F3F46;margin-top:6px}
-.tr-pw em{font-style:normal;font-weight:700;color:#0C0C0E}
+/* v101: Detailblatt der Trainingswochen, Variante C "Nur das Neue" */
+.tw-lead{margin:8px 0 0;font-size:.95rem;line-height:1.45;color:#3F3F46}
+.tw-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7}
+.tw-nums div{padding:12px 0 11px;text-align:center}
+.tw-nums div+div{border-left:1px solid #E4E4E7}
+.tw-nums b{display:block;font:750 1.65rem/1 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.02em;color:var(--lift);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw-nums b.w{color:var(--walk)}
+.tw-nums span{display:block;margin-top:5px;font-size:.72rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.tw-sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
+.tw-sec b{font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tw-sec span{font-size:.78rem;font-weight:700;color:var(--muted)}
+.tw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tw-tile{position:relative;background:#F4F4F5;border-radius:18px;padding:8px 10px 11px}
+.tw-fig{width:100%;aspect-ratio:132/98}.tw-fig svg{display:block;width:100%;height:100%}
+.tw-tile b{display:block;height:2.5em;margin-top:4px;font-size:.84rem;font-weight:650;line-height:1.25;overflow:hidden}
+.tw-tile em{position:absolute;top:9px;left:10px;font-style:normal;font-size:.7rem;font-weight:800;color:var(--lift)}
+.tw-keep{margin-top:8px;padding:12px 14px;border-radius:16px;border:1px solid #E4E4E7;font-size:.84rem;color:var(--muted);line-height:1.4}
+.tw-keep b{color:#18181B;font-weight:650}
+.tw-pw{background:#F4F4F5;border-radius:18px;padding:14px 16px}
+.tw-pw+.tw-pw{margin-top:8px}
+.tw-ph{display:flex;justify-content:space-between;align-items:baseline}
+.tw-ph b{font-size:.95rem;font-weight:700}
+.tw-ph span{font:750 1.05rem/1 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;color:var(--walk);font-variant-numeric:tabular-nums}
+.tw-ph span small{font-size:.7rem;font-weight:700;color:var(--muted);margin-left:3px}
+.tw-strip{display:flex;align-items:flex-end;gap:2px;height:30px;margin-top:12px}
+.tw-strip i{display:block;border-radius:3px;background:#C9CFFC}.tw-strip i.f{background:var(--walk)}
+.tw-pw p{margin:8px 0 0;font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw-tmp{margin-top:14px;background:#F4F4F5;border-radius:18px;padding:14px 16px}
+.tw-tmp .tw-fig{width:70%;margin:0 auto}
+.tw-tbar{display:flex;gap:3px;margin-top:8px}.tw-tbar div{height:4px;border-radius:2px;background:#D4D4D8}.tw-tbar div.d{background:#12C2B0}
+.tw-tlab{display:flex;gap:3px;margin-top:6px;font-size:.72rem;font-weight:750;color:var(--muted)}.tw-tlab span.d{color:var(--lift)}
 </style>
 </head>
 <body>
@@ -2108,9 +2126,17 @@ const EXS={
   keys:[{hip:[63,70],sh:[100,58],head:-8,legN:{at:[71,106],bend:-1},armN:{at:[90.60,91.09],bend:1,db:"end"}},{hip:[63,70],sh:[100,58],head:-8,legN:{at:[71,106],bend:-1},armN:{at:[83.32,89.29],bend:1,db:"end"}},{hip:[63,70],sh:[100,58],head:-8,legN:{at:[71,106],bend:-1},armN:{at:[77.75,84.27],bend:1,db:"end"}},{hip:[63,70],sh:[100,58],head:-8,legN:{at:[71,106],bend:-1},armN:{at:[75.18,77.22],bend:1,db:"end"}},{hip:[63,70],sh:[100,58],head:-8,legN:{at:[71,106],bend:-1},armN:{at:[76.23,69.79],bend:1,db:"end"}}],
   track:"armN",mus:[["armN","up"],["torso",0,.45]],tempo:[["Bereit",.5,0,0],["Ziehen · ausatmen",1.2,0,4],["Oben halten",.8,4,4],["Absenken · einatmen",2,4,0]]},
  split:{n:"Split Squat",props:[],both:1,halo:1,far:[0,0],
-  a:{hip:[66,68.5],sh:[67.5,32.5],head:0,legN:{at:[83,106],bend:-1,foot:0},legF:{at:[46,101.5],bend:-1,foot:40},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},
-  b:{hip:[64.5,81.5],sh:[66.3,46],head:0,legN:{at:[83,106],bend:-1,foot:0},legF:{at:[45.5,101.5],bend:-1,foot:40},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},
-  mus:[["legN","up"]],tempo:[["Bereit",.6,0,0],["Absenken · einatmen",2.2,0,1],["Unten halten",.4,1,1],["Hochdrücken · ausatmen",1.2,1,0]]},
+  /* v101: Beinwechsel. Schlüsselposen 0 unten / 1 oben (Bein N vorn), 2 bis 4 Wechselschritt, 5 oben / 6 unten (Bein F vorn) */
+  keys:[
+   {hip:[64.5,81.5],sh:[66.3,46],head:0,legN:{at:[83,106],bend:-1,foot:0},legF:{at:[45.5,101.5],bend:-1,foot:40},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},
+   {hip:[66,68.5],sh:[67.5,32.5],head:0,legN:{at:[83,106],bend:-1,foot:0},legF:{at:[46,101.5],bend:-1,foot:40},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},
+   {hip:[57,67],sh:[58,31],head:0,legN:{at:[64,97],bend:-1,foot:0},legF:{at:[47,104],bend:-1,foot:20},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},
+   {hip:[50,66.4],sh:[51,30.4],head:0,legN:{at:[51,106],bend:-1,foot:0},legF:{at:[49,106],bend:-1,foot:0},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},
+   {hip:[57,67],sh:[58,31],head:0,legN:{at:[47,104],bend:-1,foot:20},legF:{at:[64,97],bend:-1,foot:0},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},
+   {hip:[66,68.5],sh:[67.5,32.5],head:0,legN:{at:[46,101.5],bend:-1,foot:40},legF:{at:[83,106],bend:-1,foot:0},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}},
+   {hip:[64.5,81.5],sh:[66.3,46],head:0,legN:{at:[45.5,101.5],bend:-1,foot:40},legF:{at:[83,106],bend:-1,foot:0},armN:{hang:29.9,dx:3.4,bend:1,db:"end"},armF:{hang:29.9,dx:3.4,bend:1}}],
+  musK:v=>v<3?[["legN","up"]]:[["legF","up"]],
+  mus:[["legN","up"]],tempo:[["Bereit",.6,1,1],["Absenken · einatmen",2.2,1,0],["Unten halten",.4,0,0],["Hochdrücken · ausatmen",1.2,0,1],["Bein wechseln",1.8,1,5],["Absenken · einatmen",2.2,5,6],["Unten halten",.4,6,6],["Hochdrücken · ausatmen",1.2,6,5],["Bein wechseln",1.8,5,1]]},
  curl:{n:"Hammer Curls + Trizeps",props:[],vb:"2 -8 156 116",halo:1,
   keys:[{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[1.5,-29.8],bend:1,db:"perp"}},{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[13.6,-22.8],bend:1,db:"perp"}},{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[15.5,-15.5],bend:1,db:"perp"}},{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[10.3,-4.4],bend:1,db:"perp"}},{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[1.5,29.6],bend:1,db:"perp"}},{hip:[78,66.2],sh:[78.5,30],head:0,legN:{at:[79,106],bend:-1},armN:{rel:[-6,2],bend:1,db:"perp"}}],
   mus:[["armN","up"]],tempo:[["Bereit",.5,0,0],["Curl · ausatmen",1.2,0,3],["Absenken · einatmen",2,3,0],["Hoch",1.6,0,4],["Beugen · einatmen",1.8,4,5],["Strecken · ausatmen",1.1,5,4],["Ab",1.6,4,0]]},
@@ -2163,7 +2189,7 @@ function exSVG(key,sec,opt={}){const X=EXS[key],C=COL[opt.theme||"light"],ph=pha
   g+=`<path d="M${pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L")}" fill="none" stroke="${C.db}" stroke-width="1.1" stroke-linecap="round" opacity=".45"/>`;
   const e0=pts[0],e1=pts[16];g+=`<circle cx="${e0[0].toFixed(1)}" cy="${e0[1].toFixed(1)}" r="1.4" fill="${C.db}" opacity=".6"/><circle cx="${e1[0].toFixed(1)}" cy="${e1[1].toFixed(1)}" r="1.4" fill="${C.db}" opacity=".6"/>`;return g})
  if(opt.ghost)g+=cached(key+"|ghost|"+(opt.theme||"light"),()=>{const G=solve(poseAt(X,1));return `<g opacity=".08">${figure(G,{...C,far:C.ghost,near:C.ghost,skin:C.ghost,db:C.ghost,dbD:C.ghost},X)}</g>`});
- g+=figure(S,C,X,null,opt.muscle===false?null:ph.ten);
+ g+=figure(S,C,X.musK?{...X,mus:X.musK(ph.pose)}:X,null,opt.muscle===false?null:ph.ten);
  const vb0=opt.crop||X.vb||"14 16 132 98";
  const vb=vb0;return {svg:`<svg viewBox="${vb}" aria-hidden="true">${g}</svg>`,label:ph.label,q:ph.q,dur:ph.dur}}
 
@@ -2197,7 +2223,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "99";
+const APP_V = "101";
 const PH_CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2983,17 +3009,31 @@ function phaseKraft(p){const n=kpw();return n?`${n}× pro Woche ${p.n===1?"Ganzk
 const MON_L=["Jan","Feb","März","April","Mai","Juni","Juli","Aug","Sep","Okt","Nov","Dez"];
 /* v90: "Dein Training" statt Phasen: was sich wann ändert, mit Datum. Vorläufig, wird noch ausprobiert. */
 const stageTxt=I=>!I||!I.ph||!kpw()?"":I.ph.n===1?"Ganzkörper":"A und B";
-const PW_HTML=`<div class="tr-pw"><b>Power-Walking</b><span><em>Gleichmäßig:</em> 5 Min. einlaufen mit 3,5 km/h, 40 bis 50 Min. zügig mit 5,0 bis 5,5 km/h, 5 Min. auslaufen.</span><span><em>Intervalle:</em> 5 Min. einlaufen, dann 8 bis 10 Runden aus 3 Min. schnell (5,5 bis 6,0 km/h, Arme aktiv) und 2 Min. locker (3,5 bis 4,0 km/h), 5 Min. auslaufen.</span></div>`;
-function trStops(){const n=kpw(),wd=w=>w===1?PLAN_START:add(START,(w-1)*7),G=UNITS.G.map(e=>e.k);
- const lst=(L,mark)=>`<ul class="tr-ul">${L.map(e=>`<li>${esc(e.t)}${mark&&!G.includes(e.k)?`<em>neu</em>`:""}</li>`).join("")}</ul>`;
- const star=["A","B"].flatMap(u=>UNITS[u].filter(e=>e.star).map(e=>e.t));
+const twStrip=S=>`<div class="tw-strip">${S.map(([m,v])=>`<i class="${v>4.5?"f":""}" style="flex:${m};height:${Math.round(6+(v-3)*9)}px"></i>`).join("")}</div>`;
+const PW_HTML=(sub)=>{const iv=[[5,3.5]];for(let i=0;i<9;i++)iv.push([3,5.75],[2,3.75]);iv.push([5,3.5]);
+ return `<div class="tw-sec"><b>Power-Walking</b><span>${sub}</span></div><div class="tw-pw"><div class="tw-ph"><b>Gleichmäßig</b><span>5,0–5,5<small>km/h</small></span></div>${twStrip([[5,3.5],[45,5.25],[5,3.5]])}<p>45 Min. zügig, davor und danach 5 Min. locker</p></div>
+ <div class="tw-pw"><div class="tw-ph"><b>Intervalle</b><span>5,5–6,0<small>km/h</small></span></div>${twStrip(iv)}<p>8–10 Runden: 3 Min. schnell, 2 Min. locker</p></div>`};
+const twNums=a=>`<div class="tw-nums">${a.map(([v,l,c])=>`<div><b${c?` class="${c}"`:""}>${v}</b><span>${l}</span></div>`).join("")}</div>`;
+const twTiles=L=>`<div class="tw-grid">${L.map(e=>`<div class="tw-tile">${e.u?`<em>${e.u}</em>`:""}<div class="tw-fig" data-fig="${e.k}"></div><b>${esc(e.t)}</b></div>`).join("")}</div>`;
+function trStops(){const n=kpw(),wd=w=>w===1?PLAN_START:add(START,(w-1)*7),G=UNITS.G.map(e=>e.k),P=w=>(PHASES.find(p=>w>=p.weeks[0]&&w<=p.weeks[1])||PHASES[0]).pause;
+ const ab=["A","B"].flatMap(u=>UNITS[u].map(e=>({...e,u})));
+ const neu=ab.filter(e=>!G.includes(e.k)),keep=[...new Set(ab.filter(e=>G.includes(e.k)).map(e=>e.t))];
+ const star=ab.filter(e=>e.star);
  const L=[
-  {w:1,t:"Start mit Ganzkörper",s:`${n}× pro Woche, 2 Sätze, Technik vor Gewicht`,body:`<p>Fünf Übungen für den ganzen Körper, je 2 Sätze mit 10 bis 12 Wiederholungen und 90 Sekunden Pause. Erst die Bewegung sauber lernen, dann steigern.</p>${lst(UNITS.G)}`},
-  {w:3,t:"3 Sätze statt 2",s:"Gleiche Übungen, ein Satz mehr",body:`<p>Die Übungen bleiben gleich, du machst jetzt 3 Sätze. Die App zählt automatisch mit.</p>`},
-  {w:PHASES[1].weeks[0],t:"Einheit A und B im Wechsel",s:"Neue Übungen, dazu Power-Walking",body:`<p>Statt Ganzkörper trainierst du abwechselnd zwei Einheiten. So bekommt jeder Muskel mehr Arbeit und mehr Pause. 3 Sätze, 8 bis 12 Wiederholungen.</p><div class="tr-ab"><div><b>Einheit A</b>${lst(UNITS.A,1)}</div><div><b>Einheit B</b>${lst(UNITS.B,1)}</div></div><p>Dazu, wenn du magst, dienstags und donnerstags Power-Walking statt normalem Gehen.</p>${PW_HTML}`},
-  {w:PHASES[2].weeks[0],t:"Langsamer absenken",s:"3 Sekunden runter, Power-Walking 2× pro Woche",body:`<p>Senk das Gewicht jetzt bei jeder Wiederholung 3 Sekunden lang ab. Das macht die gleichen Hanteln deutlich schwerer. Power-Walking zweimal pro Woche.</p>${PW_HTML}`},
-  {w:W4,t:"4. Satz bei den Hauptübungen",s:"Die ersten drei Übungen jeder Einheit",body:`<p>Bei diesen Übungen machst du ab jetzt 4 Sätze, die App zeigt sie im Training an.</p><ul class="tr-ul">${star.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`},
-  {w:PHASES[3].weeks[0],t:"Schwerer werden",s:"Wenn 12 Wiederholungen leicht gehen",body:`<p>Schaffst du in allen Sätzen 12 saubere Wiederholungen, nimm die schwerere Variante der Übung. Sie steht bei jeder Übung unter „Schwerer“. Irgendwann lohnen sich verstellbare Hanteln.</p>`}];
+  {w:1,t:"Start mit Ganzkörper",s:`${n}× pro Woche, 2 Sätze, Technik vor Gewicht`,lead:"Erst die Bewegung sauber lernen, dann steigern.",
+   nums:[["2","Sätze"],["10–12","Wiederholungen"],[P(1)+" s","Pause"]],body:`<div class="tw-sec"><b>${UNITS.G.length} Übungen</b><span>für den ganzen Körper</span></div>${twTiles(UNITS.G)}`},
+  {w:3,t:"3 Sätze statt 2",s:"Gleiche Übungen, ein Satz mehr",lead:"Die Übungen bleiben gleich. Die App zählt automatisch mit.",
+   nums:[["3","Sätze"],["10–12","Wiederholungen"],[P(3)+" s","Pause"]],body:""},
+  {w:PHASES[1].weeks[0],t:"Einheit A und B im Wechsel",s:"Neue Übungen, dazu Power-Walking",lead:"Jeder Muskel bekommt mehr Arbeit und mehr Pause.",
+   nums:[["3","Sätze"],["8–12","Wiederholungen"],[P(PHASES[1].weeks[0])+" s","Pause"]],
+   body:`<div class="tw-sec"><b>${neu.length} neue Übungen</b><span>A oder B</span></div>${twTiles(neu)}${keep.length?`<div class="tw-keep"><b>Bleiben:</b> ${keep.map(esc).join(", ")}</div>`:""}${PW_HTML("Di und Do, wenn du magst")}`},
+  {w:PHASES[2].weeks[0],t:"Langsamer absenken",s:"3 Sekunden runter, Power-Walking 2× pro Woche",lead:"Gleiche Hanteln, spürbar schwerer.",
+   nums:[["3 s","runter"],["1 s","hoch"],["2×","Power-Walking","w"]],
+   body:`<div class="tw-tmp"><div class="tw-fig" data-fig="squat"></div><div class="tw-tbar"><div class="d" style="flex:3"></div><div style="flex:1"></div></div><div class="tw-tlab"><span class="d" style="flex:3">3 Sek. runter</span><span style="flex:1">1 Sek. hoch</span></div></div>${PW_HTML("jetzt 2× pro Woche")}`},
+  {w:W4,t:"4. Satz bei den Hauptübungen",s:"Die ersten drei Übungen jeder Einheit",lead:"Die App zeigt den zusätzlichen Satz im Training an.",
+   nums:[["4","Sätze"],[String(star.length),"Hauptübungen"],["8–12","Wiederholungen"]],body:`<div class="tw-sec"><b>Hauptübungen</b><span>A oder B</span></div>${twTiles(star)}`},
+  {w:PHASES[3].weeks[0],t:"Schwerer werden",s:"Wenn 12 Wiederholungen leicht gehen",lead:"Schaffst du überall 12 saubere Wiederholungen, nimm die schwerere Variante. Sie steht bei jeder Übung unter „Schwerer“.",
+   nums:[["12","saubere Wdh."],["3–4","Sätze"],[P(PHASES[3].weeks[0])+" s","Pause"]],body:""}];
  return L.filter(z=>z.w>=1&&z.w<=NWEEKS).sort((a,b)=>a.w-b.w).map((z,i)=>Object.assign(z,{i,d:wd(z.w)}))}
 let trOpen=false;
 function planTrainHTML(end){const n=kpw(),t=today();
@@ -3010,7 +3050,7 @@ function planTrainHTML(end){const n=kpw(),t=today();
   ${cur?row(cur,"now"):""}${L.filter(z=>diff(z.d,t)>0).map((z,k)=>row(z,k===0?"next":"")).join("")}
   <div class="tr-s goal"><i></i><span class="tr-d">${end?MON_L[end.getMonth()].slice(0,3)+".":""}</span><span class="tr-t"><b>Ziel ${fmtN(goalW(),goalW()%1?1:0)} kg</b><small>${end?`im ${MON_L[end.getMonth()]} ${end.getFullYear()}, bei deinem Tempo`:"bei deinem Tempo"}</small></span></div></div>`}
 function sheetStop(i){const z=trStops()[i];if(!z)return;const I=info(z.d);
- openSheet(`<div class="sh-h"><small class="tr-sk">${WD[z.d.getDay()]}, ${fmtD(z.d)}${I.week?" · Woche "+I.week:""}</small><h2>${esc(z.t)}</h2></div><div class="tr-body">${z.body}</div><button class="sh-go" data-trok>Verstanden</button>`,b=>{b.querySelector("[data-trok]").onclick=()=>closeSheet()})}
+ openSheet(`<div class="sh-h"><small class="tr-sk">${WD[z.d.getDay()]}, ${fmtD(z.d)}${I.week?" · Woche "+I.week:""}</small><h2>${esc(z.t)}</h2><p class="tw-lead">${esc(z.lead)}</p></div>${twNums(z.nums)}${z.body}<button class="sh-go" data-trok>Verstanden</button>`,b=>{b.querySelector("[data-trok]").onclick=()=>closeSheet()})}
 document.addEventListener("click",e=>{const f=e.target.closest("[data-trfold]");if(f){trOpen=true;render();return}const s=e.target.closest("[data-trs]");if(s)sheetStop(+s.dataset.trs)});
 function vPlan(I){
   const sw=startW(),g=goalW(),loss=Math.max(0,sw-g),wish=wishRate(),r=planRate(),c=kcalCalc(today());
