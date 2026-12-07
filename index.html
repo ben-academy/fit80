@@ -2436,7 +2436,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "109";
+const APP_V = "110";
 const PH_CAL='<svg viewBox="0 0 24 24"><path d="M10.25 5.5h3.5M17.25 5.5A2.75 2.75 0 0 1 20 8.25v9A2.75 2.75 0 0 1 17.25 20H6.75A2.75 2.75 0 0 1 4 17.25v-9A2.75 2.75 0 0 1 6.75 5.5"/><path d="M8.5 3.75v3.5M15.5 3.75v3.5"/><path d="M4 10.5h16"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2581,7 +2581,8 @@ function setDay(k,fn){const before=k===key(today())?ringVals(today()):null;const
    at = "2026-12-05T12:11:57+07:00", f = Feld ("w", "drinks.bier", "kraft.sets.G0", "meals.fr"), v = neuer Wert (bei Listen die Anzahl), n:1 = nachgetragen (Tag ist nicht heute).
    Gleiches Feld innerhalb von 60 s wird zusammengefasst (Drehrad, Plus-Minus). Neue Geh- und Essens-Einträge bekommen zusätzlich ein eigenes at. */
 let TS_OFF=false;
-function tsNow(){const d=new Date(),o=-d.getTimezoneOffset(),p=n=>String(Math.abs(n)).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}${o<0?"-":"+"}${p(Math.trunc(o/60))}:${p(o%60)}`}
+function tsNow(){return tsFmt(new Date())}
+function tsFmt(d){const o=-d.getTimezoneOffset(),p=n=>String(Math.abs(n)).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}${o<0?"-":"+"}${p(Math.trunc(o/60))}:${p(o%60)}`}
 function tsObj(v){return !!v&&typeof v==="object"&&!Array.isArray(v)}
 function tsDiff(a,b,pre,dep,out){new Set(Object.keys(a||{}).concat(Object.keys(b||{}))).forEach(z=>{if(!pre&&(z==="updated"||z==="log"))return;const x=a?a[z]:undefined,y=b?b[z]:undefined;if(JSON.stringify(x)===JSON.stringify(y))return;const f=pre?pre+"."+z:z;
   if(dep<3&&(x===undefined||tsObj(x))&&(y===undefined||tsObj(y)))tsDiff(x,y,f,dep+1,out);else out.push([f,y])})}
@@ -4834,6 +4835,31 @@ function applyPendingW(){if(!pendingW)return;const p=pendingW;pendingW=null;cons
   setDay(k,x=>{x.w=p.v});ovSel=null;if(view==="uebersicht"){animateNext=true;render()}
   const isT=diff(p.d,today())===0;
   dockSay(`${isT?"Von der Waage":"Waage, "+fmtD(p.d)}: ${fmtN(p.v)} kg${old!=null&&old!==p.v?" (vorher "+fmtN(old)+")":""}`)}
+/* ---------- Waage über das private Repo (v110): ein iOS-Kurzbefehl legt waage/*.json ab, die App übernimmt beim Öffnen ---------- */
+let waBusy=false;
+function waDone(){try{return JSON.parse(localStorage.getItem("fit.waage")||"[]")}catch(e){return []}}
+function waParse(t){try{t=String(t).trim();let o=null;try{o=JSON.parse(t)}catch(e){}
+  let kg,at,u;if(o&&typeof o==="object"){kg=o.kg;at=o.at;u=o.u}else{[kg,at,u]=t.split("|")}
+  kg=parseFloat(String(kg).replace(",",".").replace(/[^\d.]/g,""));if(/lb/i.test(String(u||"")))kg*=0.45359237;kg=Math.round(kg*10)/10;
+  if(!(kg>=40&&kg<=200))return null;const ms=Date.parse(String(at||"").trim()),d=isNaN(ms)?new Date():new Date(ms);if(d>add(today(),1))return null;return {kg,d}}catch(e){return null}}
+async function waPull(){const c=ghCfg();if(!c||!c.token||waBusy||window.claude)return;waBusy=true;
+  try{const r=await ghFetch(c,"/contents/waage");if(!r.ok)return;const L=(await r.json()).filter(f=>f.type==="file"&&/\.(json|txt)$/i.test(f.name)).sort((a,b)=>a.name<b.name?-1:1);if(!L.length)return;
+    const done=waDone(),got=[];
+    for(const f of L){const path="/contents/waage/"+encodeURIComponent(f.name);
+      if(!done.includes(f.name)){const g=await ghRaw(c,path);if(!g.ok)continue;const p=waParse(await g.text());if(p)got.push(p);done.push(f.name)}
+      ghFetch(c,path,{method:"DELETE",body:JSON.stringify({message:"Waage übernommen",sha:f.sha})}).catch(()=>{})}
+    try{localStorage.setItem("fit.waage",JSON.stringify(done.slice(-60)))}catch(e){}
+    got.sort((a,b)=>a.d-b.d);const set={};let msg=null;
+    for(const p of got){const k=key(p.d),old=S.days[k]&&S.days[k].w,isT=k===key(today());
+      if(set[k])continue;
+      if(typeof old==="number"){if(isT&&Math.abs(old-p.kg)>=0.05)msg=`Waage zeigt ${fmtN(p.kg)} kg, eingetragen bleibt ${fmtN(old)} kg`;continue}
+      setDay(k,x=>{x.w=p.kg});set[k]=1;
+      const x=S.days[k],e=x&&Array.isArray(x.log)&&x.log[x.log.length-1];if(e&&e.f==="w"){e.at=tsFmt(p.d);e.s="waage";delete e.n;save("days/"+k)}
+      msg=`${isT?"Von der Waage":"Waage, "+fmtD(p.d)}: ${fmtN(p.kg)} kg`}
+    if(msg){if(view==="uebersicht"){animateNext="soft";render()}dockSay(msg)}}
+  catch(e){}finally{waBusy=false}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(waPull,600)});
+setTimeout(waPull,1500);
 function route(){animateNext=true;const v0=document.getElementById("view");v0.classList.remove("swap");void v0.offsetWidth;v0.classList.add("swap");setTimeout(()=>v0.classList.remove("swap"),450);let h=location.hash.slice(1);const pw=parseWHash(h);if(pw){pendingW=pw;h="uebersicht";try{history.replaceState(null,"","#uebersicht")}catch(e){}if(!dbTrying)setTimeout(applyPendingW,0)}if(h==="verlauf")h="wochen";view=VIEWS.includes(h)?h:"uebersicht";if(view==="uebersicht")ovSel=null;render();SCR().scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 document.body.classList.add("intro");setTimeout(()=>document.body.classList.remove("intro"),1200);
