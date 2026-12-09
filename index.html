@@ -2436,7 +2436,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "110";
+const APP_V = "111";
 const PH_CAL='<svg viewBox="0 0 24 24"><path d="M10.25 5.5h3.5M17.25 5.5A2.75 2.75 0 0 1 20 8.25v9A2.75 2.75 0 0 1 17.25 20H6.75A2.75 2.75 0 0 1 4 17.25v-9A2.75 2.75 0 0 1 6.75 5.5"/><path d="M8.5 3.75v3.5M15.5 3.75v3.5"/><path d="M4 10.5h16"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -3839,7 +3839,8 @@ function sheetWeigh(dd){const t=dd||today(),isT=diff(t,today())===0,x=S.days[key
    <div class="bigv"><span id="wv">${fmtN(cur)}</span><small>kg</small><span class="dchip" id="wd"></span></div>
    ${dial({id:"wdial",min:Math.floor(prev-8),max:Math.ceil(prev+8),step:.1,v:cur})}
    ${mon?`<div class="sh-sub">Bauchumfang, ${isT?"heute ist Montag":"Montag"}<button class="mhelp" data-waisthelp="${key(t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.6M12 17h.01"/></svg>So misst du</button></div><div class="bigv sm"><span id="wav">${fmtN(cw)}</span><small>cm</small></div>${dial({id:"wadial",min:Math.floor(pw-10),max:Math.ceil(pw+10),step:.5,v:cw})}`:""}
-   <button class="sh-go" id="wsave">Speichern</button>`,b=>{
+   <button class="sh-go" id="wsave">Speichern</button>${typeof x.w==="number"?`<button class="sh-go ec-w" id="wdel" style="margin-top:10px">Gewicht löschen</button>`:""}`,b=>{
+    const wdel=b.querySelector("#wdel");if(wdel)wdel.onclick=()=>{const k=key(t),old=S.days[k].w,snap=daySnap(k);setDay(k,d=>{delete d.w});closeSheet();if(view==="uebersicht"){animateNext="soft";render()}undoHint(`${fmtN(old)} kg gelöscht`,isT?"heute":"am "+fmtD(t),k,snap)};
     mountDial(b.querySelector("#wdial"),v=>{b.querySelector("#wv").textContent=fmtN(v);const d=Math.round((v-prev)*10)/10;const c=b.querySelector("#wd");c.textContent=d===0?"wie zuletzt":(d<0?"−":"+")+fmtN(Math.abs(d))+" kg";c.className="dchip "+(d<0?"good":d>0?"up":"")});
     if(mon)mountDial(b.querySelector("#wadial"),v=>{b.querySelector("#wav").textContent=fmtN(v)});
     b.querySelector("#wsave").onclick=()=>{const v=+b.querySelector("#wdial").dataset.v;const wa=mon?+b.querySelector("#wadial").dataset.v:null;
