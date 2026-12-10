@@ -875,6 +875,38 @@ body.noscroll{overflow:hidden}
 .ich-st>div{background:#F4F4F5;border-radius:20px;padding:14px 16px}
 .ich-st b{display:block;font:800 1.6rem/1.15 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.02em;color:#18181B}
 .ich-st span{display:block;font-size:.8rem;color:#52525B;margin-top:2px;font-weight:500}
+.ich-df{display:flex;align-items:center;gap:14px;margin-top:10px;background:#F4F4F5;border-radius:20px;padding:14px 14px 14px 16px;color:#18181B;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.ich-df:active{transform:scale(.98)}
+.ich-df>div{flex:1;min-width:0}
+.ich-df b{display:block;font:800 1.6rem/1.15 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.02em;color:#0B8E82}
+.ich-df>div>span{display:block;font-size:.8rem;color:#52525B;margin-top:2px;font-weight:500}
+.ich-df .bars{display:flex;align-items:flex-end;gap:4px;height:40px;flex:none}
+.ich-df .bars i{display:block;width:7px;border-radius:3px}
+.ich-df .bars i.e{height:8px;background:#E4E4E7}
+.ich-df .chev{width:16px;height:16px;color:#A1A1AA;flex:none}
+.df-h{display:flex;justify-content:space-between;align-items:center}
+.df-nav{width:36px;height:36px;border:0;border-radius:18px;background:#27272A;color:#fff;margin-left:6px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.df-nav:disabled{opacity:.3}
+.df-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.df-s{font-size:.88rem;color:#A1A1AA;margin-top:6px}.df-s b{color:#fff}
+.df-ch{display:block;width:100%;height:auto;margin-top:14px;overflow:visible}
+.df-ch text{font-family:-apple-system,"SF Pro Text","Inter",system-ui,sans-serif;font-weight:600;font-size:10px}
+.df-ch .dfm{fill:#A1A1AA}.df-ch .dfr{fill:#F87171}.df-ch .dfv{fill:#fff;font-weight:700;font-size:11px}
+.df-ch .dfd{fill:#A1A1AA;font-size:11px}.df-ch .dfd.on{fill:#fff;font-weight:800}
+.df-calc{background:#F4F4F5;border-radius:22px;padding:4px 16px}
+.df-calc .r{display:flex;justify-content:space-between;padding:11px 0;font-size:.95rem;border-top:1px solid #E4E4E7}
+.df-calc .r:first-child{border-top:0}
+.df-calc .r.t{font-size:1.05rem;border-top-color:#D4D4D8}
+.df-miss{margin:12px 0;color:#52525B;font-size:.92rem}
+.df-adv{display:flex;flex-direction:column;gap:10px}
+.df-a{display:flex;gap:12px;align-items:flex-start;border-radius:20px;padding:14px 16px}
+.df-a svg{width:22px;height:22px;flex:none;margin-top:1px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.df-a p{margin:0;font-size:.95rem;line-height:1.4}
+.df-a.warn{background:#FDE8E8}.df-a.warn svg{stroke:#DC2626}
+.df-a.alc{background:#FDEEE4}.df-a.alc svg{stroke:#C2500A}
+.df-a.ok{background:#E3F7F4}.df-a.ok svg{stroke:#0B8E82}
+.df-a.tip{background:#E8EBFE}.df-a.tip svg{stroke:#2F43F5}
+.df-fn{margin:16px 2px 0;font-size:.8rem;line-height:1.4;color:#71717A}
 .ich-tls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .ich-tl{display:flex;flex-direction:column;gap:10px;background:#F4F4F5;border-radius:24px;padding:14px;color:#18181B;text-decoration:none;min-width:0;-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .ich-tl:active{transform:scale(.97)}
@@ -2447,7 +2479,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "113";
+const APP_V = "115";
 const PH_CAL='<svg viewBox="0 0 24 24"><path d="M10.25 5.5h3.5M17.25 5.5A2.75 2.75 0 0 1 20 8.25v9A2.75 2.75 0 0 1 17.25 20H6.75A2.75 2.75 0 0 1 4 17.25v-9A2.75 2.75 0 0 1 6.75 5.5"/><path d="M8.5 3.75v3.5M15.5 3.75v3.5"/><path d="M4 10.5h16"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -2671,7 +2703,7 @@ function renderNow(){
   document.body.classList.toggle("coach", false);
   {const trO=document.getElementById("train"),hc=trO&&!trO.hidden?"#0C0C0E":"#FFFFFF";document.body.dataset.v=view;document.documentElement.style.setProperty("--hc",hc);const tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.setAttribute("content",hc)}
   const v=document.getElementById("view");
-  v.innerHTML = ({uebersicht:vUebersicht,heute:vTag,kraft:vKraft,essen:vEssen,plan:vPlan,ich:vIch,fotos:vFotos,siegel:vSiegel,hosen:vHosen,wochen:vWochen}[view]||vUebersicht)(I);
+  v.innerHTML = ({uebersicht:vUebersicht,heute:vTag,kraft:vKraft,essen:vEssen,plan:vPlan,ich:vIch,fotos:vFotos,siegel:vSiegel,hosen:vHosen,wochen:vWochen,defizit:vDefizit}[view]||vUebersicht)(I);
   document.querySelector(".datenav").hidden = view!=="kraft";
   {const root=v.firstElementChild,h=root&&root.querySelector(":scope>.ph-hd");if(h&&!root.querySelector(":scope>.ph-sheet")){const sh=document.createElement("div");sh.className="ph-sheet";while(h.nextSibling)sh.appendChild(h.nextSibling);root.appendChild(sh)}}
   phbarSync();
@@ -3565,8 +3597,8 @@ function startTimer(sec){
 document.getElementById("prev").onclick=()=>{sel=add(sel,-1);render()};
 document.getElementById("next").onclick=()=>{sel=add(sel,1);render()};
 document.getElementById("dlabel").onclick=()=>{sel=today();render()};
-const VIEWS=["uebersicht","heute","kraft","essen","plan","ich","fotos","siegel","hosen","wochen"];
-const ICH_SUB=["plan","fotos","siegel","hosen","wochen"];
+const VIEWS=["uebersicht","heute","kraft","essen","plan","ich","fotos","siegel","hosen","wochen","defizit"];
+const ICH_SUB=["plan","fotos","siegel","hosen","wochen","defizit"];
 let animateNext=true,animateSoft=false;
 function runAnimations(){
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){document.getElementById("view").querySelectorAll(".fsec").forEach(z=>z.classList.add("in"));return}
@@ -4398,7 +4430,7 @@ function vIch(I){const anim=!ichWas,st=ichState(),wk=info(today()).week;
  return `<div class="fit ich2">${PH({eb:wk?`Woche ${wk}`:"",title:"Ich",sub:esc(sub.replace(/^Woche \d+ · /,"")),right:`<a class="ph-btn" href="#plan" aria-label="Ziele und Plan">${ICH_IC.gear}</a>`})}<div class="ich-hero">
   <div class="ich-stage">${ichRing(st,anim)}</div></div>
   <h2 class="ich-big">Vorher und jetzt</h2>${ichCardsHTML()}
-  <h2 class="ich-big">Dein Weg</h2>${ichWeg(st)}${ichPace(st)}
+  <h2 class="ich-big">Dein Weg</h2>${ichWeg(st)}${ichPace(st)}${ichDef()}
   ${sealNextHTML()?`<h2 class="ich-big">Nächstes Siegel</h2>${sealNextHTML()}`:""}
   <h2 class="ich-big">Mehr von dir</h2>${ichTiles()}
   </div>`}
@@ -4443,6 +4475,68 @@ function vWochen(I){
   <div class="zp-sec">Notiz zu Woche ${cur}</div>
   <input id="wnote" class="ev-note" data-act="wnote" data-w="${cur}" value="${esc(S.meta.weekNotes[cur]||"")}" placeholder="z. B. Weihnachtsfeier, Knie zwickt"></div>`;
 }
+/* v115: Defizit (Variante A "Wochenbalken"): Verbrauch minus Gegessenes je Tag, Woche als Balken um die Planlinie, darunter die Rechnung eines Tags und eine ehrliche Einordnung.
+   Verbrauch = Grundumsatz (Mifflin-St Jeor) × 1,2 + 0,5 kcal pro kg und echtem km + 150 kcal bei erledigter Krafteinheit. Gegessen = mealSum (inkl. Abendessen aus dem Chat und Alkohol).
+   Tage ohne Abendessen zählen nicht, sonst sähe das Defizit zu gut aus. */
+const DF_HI=1000,DF_LO=200;let dfW=null,dfD=null;
+function dfDay(d){const x=S.days[key(d)],fut=d>today(),pre=d<PLAN_START;if(!x||fut||pre)return {d,none:true,fut,pre};
+  const w=weightOn(d)??lastWeightBefore(d),bmr=10*w+6.25*heightC()-5*ageY()+5,base=Math.round(bmr*1.2),km=kmOf(x),walk=Math.round(.5*w*km),kr=x.kraft&&x.kraft.done?150:0;
+  const m=mealSum(x),burn=base+walk+kr,def=burn-m.kcal,miss=!mealDone(x,"ab");
+  return {d,x,w,base,km,walk,kr,burn,eat:m.kcal,alc:m.alc,def,miss,low:m.kcal<KCAL_FLOOR}}
+function dfWeek(n){const ds=weekDays(n).map(dfDay),ok=ds.filter(z=>!z.none&&!z.miss),sum=ok.reduce((s,z)=>s+z.def,0);
+  return {n,ds,ok,sum,avg:ok.length?sum/ok.length:null,miss:ds.filter(z=>!z.none&&z.miss).length}}
+const dfK=v=>fmtN(Math.round(v/10)*10,0);
+function dfCol(z){return z.def>DF_HI||z.low?"#DC2626":z.def<DF_LO?"#EF6414":"#12C2B0"}
+function dfNow(){return Math.max(1,info(today()).week||1)}
+function dfChart(W,plan){const w=310,h=178,base=140,top=22,mx=Math.max(DF_HI*1.15,...W.ok.map(z=>z.def)),sc=(base-top)/mx,slot=w/7,bw=26,Y=v=>+(base-v*sc).toFixed(1);
+  let s=`<line x1="0" y1="${Y(DF_HI)}" x2="${w}" y2="${Y(DF_HI)}" stroke="#DC2626" stroke-opacity=".55"/><text x="${w}" y="${Y(DF_HI)-6}" text-anchor="end" class="dfr">${fmtN(DF_HI,0)} zu viel</text>
+   <line x1="0" y1="${Y(plan)}" x2="${w}" y2="${Y(plan)}" stroke="#fff" stroke-opacity=".35"/>`;
+  W.ds.forEach((z,i)=>{const cx=slot*i+slot/2,x=+(cx-bw/2).toFixed(1),on=dfD&&key(z.d)===dfD;
+    if(z.none||z.miss){if(!z.none)s+=`<rect x="${x+.75}" y="${base-24}" width="${bw-1.5}" height="23" rx="6" fill="none" stroke="#52525B" stroke-width="1.5"/>`}
+    else if(z.def>=0){const hh=Math.max(4,z.def*sc);s+=`<rect class="dfb" x="${x}" y="${(base-hh).toFixed(1)}" width="${bw}" height="${hh.toFixed(1)}" rx="${Math.min(6,hh/2).toFixed(1)}" fill="${dfCol(z)}"${dfD&&!on?' opacity=".55"':""}/>`;if(on||z.def>DF_HI)s+=`<text x="${cx.toFixed(1)}" y="${(base-hh-7).toFixed(1)}" text-anchor="middle" class="dfv"${z.def>DF_HI?' fill="#F87171"':""}>${dfK(z.def)}</text>`}
+    else{const hh=Math.min(28,Math.max(4,-z.def*sc));s+=`<rect class="dfb" x="${x}" y="${base}" width="${bw}" height="${hh.toFixed(1)}" rx="${Math.min(6,hh/2).toFixed(1)}" fill="#EF6414"${dfD&&!on?' opacity=".55"':""}/>`}
+    s+=`<text x="${cx.toFixed(1)}" y="168" text-anchor="middle" class="dfd${on?" on":""}">${WD[z.d.getDay()]}</text>`;
+    if(!z.none)s+=`<rect x="${(slot*i).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${h}" fill="transparent" data-dfd="${key(z.d)}" style="cursor:pointer"/>`});
+  const al=W.ds.map(z=>z.none?"":`${WDL[z.d.getDay()]} ${z.miss?"Abendessen fehlt":dfK(z.def)+" kcal"}`).filter(Boolean).join(", ");
+  return `<svg class="df-ch" viewBox="0 0 ${w} ${h}" role="img" aria-label="Defizit je Tag: ${esc(al)}. Plan ${plan} pro Tag.">${s}<line x1="0" y1="${base}" x2="${w}" y2="${base}" stroke="#3F3F46"/></svg>`}
+function dfAdvice(W,plan){const A=[],ok=W.ok,nm=z=>WDL[z.d.getDay()];
+  const hard=ok.filter(z=>z.def>DF_HI||z.low).sort((a,b)=>b.def-a.def);
+  if(hard.length){const z=hard[0],more=hard.length>1?` Das war schon ${hard.length}-mal diese Woche.`:"";
+    A.push(["warn",`${nm(z)} war zu hart.`,`${dfK(z.def)} kcal Defizit${z.low?`, gegessen nur ${dfK(z.eat)}`:""}. Das hältst du nicht lange durch, es kostet Muskeln und kommt als Heißhunger zurück. Lieber jeden Tag ${fmtN(plan,0)} als einmal ${dfK(z.def)}.${more}`])}
+  const flat=ok.filter(z=>z.def<DF_LO).sort((a,b)=>a.def-b.def);
+  if(flat.length){const z=flat[0],dr=z.alc>=200?` Die Drinks hatten ${dfK(z.alc)} kcal${z.alc>=(z.def+z.alc)*.6?", also fast das ganze Defizit des Tages":""}.`:"";
+    A.push(["alc",`${nm(z)} lag ${z.def<0?"über dem Verbrauch":"bei fast null"}.`,`${z.def<0?`${dfK(-z.def)} kcal mehr gegessen als verbraucht.`:`Nur ${dfK(z.def)} kcal Defizit.`}${dr} Ein Tag ist kein Problem, nur nicht zur Regel machen.`])}
+  if(ok.length>=3){const a=W.avg;
+    if(a>plan*1.6||a>900)A.push(["warn","Die Woche ist zu scharf.",`Im Schnitt ${dfK(a)} kcal am Tag, Plan sind ${fmtN(plan,0)}. Iss abends ruhig etwas mehr, vor allem Protein. Du willst das 34 Wochen durchhalten, nicht 3.`]);
+    else if(a<plan*.6)A.push(["alc","Zu wenig Defizit diese Woche.",`Im Schnitt ${dfK(a)} kcal am Tag, Plan sind ${fmtN(plan,0)}. Meist sind es Snacks, Drinks oder große Portionen abends. Mehr gehen hilft auch: 1 km sind bei dir etwa ${dfK(.5*(ok[ok.length-1].w))} kcal.`]);
+    else if(a>plan*1.35)A.push(["alc","Etwas zu scharf.",`Im Schnitt ${dfK(a)} kcal am Tag, Plan sind ${fmtN(plan,0)}. Noch im Rahmen, aber auf Dauer zehrt das. Lieber gleichmäßig um ${fmtN(plan,0)}.`]);
+    else A.push(["ok","Die Woche passt.",`Im Schnitt ${dfK(a)} kcal am Tag, Plan sind ${fmtN(plan,0)}. ${hard.length||flat.length?"Gleichmäßiger wäre noch besser.":"So bleibt es."}`])}
+  else A.push(["tip","Noch zu früh für die Woche.",`Ab drei vollständigen Tagen sage ich dir, wie die Woche läuft.`]);
+  if(W.miss)A.push(["tip",`An ${W.miss} ${W.miss===1?"Tag":"Tagen"} fehlt das Abendessen.`,`Die zählen nicht mit. Erzähl es mir im Chat oder trag es im Essen-Blatt nach.`]);
+  const IC={warn:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>',alc:'<path d="M8 3h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 13v7M8.5 20.5h7"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',tip:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/>'};
+  return `<div class="df-adv">${A.slice(0,3).map(([k,t,b])=>`<div class="df-a ${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><p><b>${esc(t)}</b> ${esc(b)}</p></div>`).join("")}</div>`}
+function dfCalc(z){if(!z||z.none)return "";if(z.miss)return `<div class="df-calc"><p class="df-miss">Abendessen fehlt, deshalb keine Rechnung für ${WDL[z.d.getDay()]}.</p></div>`;
+  const r=(t,v,c)=>`<div class="r"><span>${t}</span><b class="tnum"${c?` style="color:${c}"`:""}>${v}</b></div>`;
+  return `<div class="df-calc">${r("Grundbedarf",dfK(z.base))}${r(`Gehen, ${fmtN(z.km,z.km%1?1:0)} km`,"+ "+dfK(z.walk),"#2F43F5")}${z.kr?r("Kraft","+ 150","#0B8E82"):""}${r(z.alc?`Gegessen und getrunken`:"Gegessen","− "+dfK(z.eat),"#C2500A")}
+   <div class="r t"><b>${z.def<0?"Überschuss":"Defizit"}</b><b class="tnum" style="color:${z.def<0?"#C2500A":dfCol(z)==="#12C2B0"?"#0B8E82":dfCol(z)}">${dfK(Math.abs(z.def))} kcal</b></div></div>`}
+function vDefizit(){const cur=dfNow(),n=Math.min(cur,Math.max(1,dfW||cur)),W=dfWeek(n),plan=esDef(),started=diff(PLAN_START,today())<=0;
+  if(!dfD||!W.ds.some(z=>key(z.d)===dfD&&!z.none)){const c=[...W.ds].reverse().find(z=>!z.none&&!z.miss)||[...W.ds].reverse().find(z=>!z.none);dfD=c?key(c.d):null}
+  const z=dfD?W.ds.find(q=>key(q.d)===dfD):null,ds=W.ds,from=n===1?PLAN_START:ds[0].d;
+  const nav=(t,on,dir)=>`<button class="df-nav" data-dfw="${dir}"${on?"":" disabled"} aria-label="${t}">${dir<0?PH_BACK:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'}</button>`;
+  return `<div class="fit ich2 ichsub df">${subPH("Defizit",started?`Woche ${n} · ${fmtD(from)} bis ${fmtD(ds[6].d)}`:`Start am ${dLong(PLAN_START)}`)}
+  <div class="zp-focus df-f"><div class="df-h"><div class="zp-k">${n===cur?"Diese Woche":"Woche "+n}</div><div>${nav("Woche davor",n>1,-1)}${nav("Woche danach",n<cur,1)}</div></div>
+   <div class="zp-kc tnum" style="color:${W.ok.length?(W.avg>plan*1.6||W.avg>900?"#F87171":W.avg<plan*.6?"#FF9A5C":"#2FE0CC"):"#fff"}">${W.ok.length?dfK(W.sum):"–"}<small>kcal</small></div>
+   <div class="df-s">${W.ok.length?`ca. <b>${fmtN(Math.max(0,W.sum)/7700,2)} kg</b> Fett · Schnitt ${dfK(W.avg)} am Tag`:"Noch kein vollständiger Tag"} · Plan ${fmtN(plan,0)}</div>
+   ${dfChart(W,plan)}</div>
+  ${z&&!z.none?`<div class="zp-sec">${WDL[z.d.getDay()]}, ${fmtD(z.d)}</div>${dfCalc(z)}`:""}
+  <div class="zp-sec">Meine Einordnung</div>${dfAdvice(W,plan)}
+  <p class="df-fn">Geschätzt, kann 10 bis 15 % danebenliegen. Ob es stimmt, zeigt nach drei Wochen die Waage. Tage ohne Abendessen zählen nicht mit.</p></div>`}
+/* Zugang auf Ich: breite Kachel unter Tempo und Zieltermin */
+function ichDef(){const n=dfNow(),W=dfWeek(n),plan=esDef(),mx=Math.max(DF_HI,...W.ok.map(z=>z.def));
+  const bars=W.ds.map(z=>z.none||z.miss?`<i class="e"></i>`:`<i style="height:${Math.max(8,Math.min(100,Math.max(0,z.def)/mx*100)).toFixed(0)}%;background:${dfCol(z)}"></i>`).join("");
+  return `<a class="ich-df" href="#defizit"><div><b class="tnum">${W.ok.length?dfK(W.avg):"–"}</b><span>${W.ok.length?`kcal Defizit am Tag · Plan ${fmtN(plan,0)}`:"Defizit · ab dem ersten vollen Tag"}</span></div><span class="bars" aria-hidden="true">${bars}</span>${ICH_IC.chev}</a>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dfd]");if(b){dfD=b.getAttribute("data-dfd");animateNext="soft";render();return}
+  const w=e.target.closest("[data-dfw]");if(w&&!w.disabled){dfW=Math.max(1,Math.min(dfNow(),(dfW||dfNow())+ +w.dataset.dfw));dfD=null;animateNext="soft";render()}});
 function ichAfter(){if(!document.querySelector(".ich2"))return;document.querySelectorAll("[data-tlph]").forEach(async el=>{const u=await shotGet(shotKey(el.dataset.tlph,"front"));if(u)el.innerHTML=`<img src="${u}" alt="">`});if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  document.querySelectorAll(".ich2 [data-cu]").forEach(el=>{const to=+el.dataset.cu,t0=performance.now();const stp=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent="−"+fmtN(to*e);if(k<1)requestAnimationFrame(stp)};requestAnimationFrame(stp)})}
 
