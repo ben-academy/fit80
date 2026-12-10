@@ -2447,7 +2447,7 @@ const kmAvg = () => kmPlan()*6/7; // Mo–Fr voll, Sa und So die Hälfte
 const PROFILE_DEF = {age:40,height:175};
 const ageY = () => metaNum("age") ?? PROFILE_DEF.age;
 const heightC = () => metaNum("height") ?? PROFILE_DEF.height;
-const APP_V = "113";
+const APP_V = "114";
 const PH_CAL='<svg viewBox="0 0 24 24"><path d="M10.25 5.5h3.5M17.25 5.5A2.75 2.75 0 0 1 20 8.25v9A2.75 2.75 0 0 1 17.25 20H6.75A2.75 2.75 0 0 1 4 17.25v-9A2.75 2.75 0 0 1 6.75 5.5"/><path d="M8.5 3.75v3.5M15.5 3.75v3.5"/><path d="M4 10.5h16"/></svg>',PH_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 function PH(o){const cap=`${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:""}<button class="pc-tt" data-captop aria-label="Nach oben"><b>${o.title}</b>${o.cs!=null?(o.cs?`<span>${o.cs}</span>`:""):(o.sub?`<span>${o.sub}</span>`:"")}</button><div class="pc-acts">${o.cq||""}${o.right||""}</div>`;return `<header class="ph-hd"><template class="ph-cap">${cap}</template><div class="ph-row">${o.back?`<a class="ph-btn" href="${o.back}" aria-label="Zurück">${PH_BACK}</a>`:`<span class="ph-eb">${o.eb||""}</span>`}<div class="ph-acts">${o.right||""}</div></div><h1 class="ph-t">${o.title}</h1><div class="ph-s">${o.sub||""}</div></header>`}
 const midW = () => Math.round((startW()-10)*2)/2; // Zwischenziel: 10 kg unter Start
@@ -3149,7 +3149,7 @@ function esAlc(I){const st=weekStats(Math.max(1,I.week||1)),n=st.drinkDays,over=
   return `<div class="zp-sec">Alkohol diese Woche</div><div class="es-alc${over?" over":""}"><div class="row"><div class="dots">${[...Array(Math.max(2,n))].map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div><b>${t}</b></div>
    <p>3 Bier sind 630 kcal, ${630>=def?"also dein ganzes Defizit eines Tages":`gut ${Math.round(630/def*100)} % deines Tagesdefizits`}. Kein Vorrat im Haus.</p></div>`}
 function esMealP(x,m){const fd=((x&&x.food)||[]).filter(f=>f.m===m);if(fd.length)return fd.reduce((s,f)=>s+(f.p||0),0);if(((x&&x.meals)||{})[m]){const M=MEALS.find(z=>z.k===m);return M?M.p:0}if(m==="ab"&&x&&x.dinnerP)return DINNER_P[x.dinnerP].p;return 0}
-function esMealTxt(x,m,dflt){const fd=((x&&x.food)||[]).filter(f=>f.m===m&&f.t!=="Ausgelassen");if(fd.length)return fd.map(f=>f.t).join(", ");if(m==="ab"&&x&&x.dinnerP)return "Abendessen, "+DINNER_P[x.dinnerP].t.replace(/\s*\(.*\)/,"");return dflt}
+function esMealTxt(x,m,dflt){const fd=((x&&x.food)||[]).filter(f=>f.m===m&&f.t!=="Ausgelassen");if(fd.length)return fd.map(f=>f.t).join(", ")+(fd.some(f=>f.s==="chat")?" · aus dem Chat":"");if(m==="ab"&&x&&x.dinnerP)return "Abendessen, "+DINNER_P[x.dinnerP].t.replace(/\s*\(.*\)/,"");return dflt}
 function vEssen(I){
   const [lo,hi]=I.kcal,fix=MEALS.slice(0,3),fixK=fix.reduce((s,m)=>s+m.kcal,0),eve=Math.max(0,hi-fixK),eveR=Math.round(eve/5)*5;
   const t=today(),x=S.days[key(t)]||{},h=hourNow(),ms=mealSum(x),pg=protG();
@@ -3233,7 +3233,7 @@ function ghDayStatus(d){const x=S.days[key(d)]||{},I=info(d),v=ringVals(d),k=v.k
   if(!x.evening)open.push("Abendcheck");
   const paused=isPaused(d)||(!!S.meta.pause&&key(d)>=S.meta.pause.from);if(paused)open.length=0;
   return {km:v.km,kmGoal:I.kmGoal||0,walk:+v.walk.toFixed(3),p:Math.round(v.p||0),pGoal:protG(),prot:+v.prot.toFixed(3),kraft:+(v.kraft||0).toFixed(3),kraftDay:!!I.unit,unit:I.unit||null,
-    kraftDone:!!(x.kraft&&x.kraft.done),weighed:typeof x.w==="number",mon,waist:typeof x.waist==="number",shot:weekHasShot(d),eve:!!x.evening,sun:d.getDay()===0,inPlan:!!I.week,paused,open}}
+    kraftDone:!!(x.kraft&&x.kraft.done),dinner:mealDone(x,"ab"),weighed:typeof x.w==="number",mon,waist:typeof x.waist==="number",shot:weekHasShot(d),eve:!!x.evening,sun:d.getDay()===0,inPlan:!!I.week,paused,open}}
 function ghStatusData(){const t=today(),days={};for(let i=0;i<3;i++){const d=add(t,i);days[key(d)]=ghDayStatus(d)}
   let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
   return {app:"fit80-status",v:1,at:new Date().toISOString(),tz,planStart:key(PLAN_START),streak:streak(),goalW:goalW(),pause:S.meta.pause?{from:S.meta.pause.from}:null,days}}
@@ -3242,7 +3242,7 @@ async function ghPhotosSync(c){try{const r=await ghFetch(c,"/contents/photos");c
   if(!r.ok&&r.status!==404)return;const all=await shotAll();for(const [k,u] of Object.entries(all||{}))if(!have.has(k))await ghPhotoPush(k,u)}catch(e){}}
 /* v104: Erinnerungen per Push. Die App legt Schlüssel und Abo in fit80-push.json im privaten Repository ab,
    ein Cloudflare-Worker liest das und fit80-status.json und schickt nur, wenn zur Uhrzeit noch etwas offen ist. */
-const PUSH_FILE="fit80-push.json",PUSH_T={am:"08:30",pm:"20:00",sun:"18:00"};
+const PUSH_FILE="fit80-push.json",PUSH_T={am:"08:30",pm:"20:00",din:"21:00",sun:"18:00"};
 function pushCfg(){try{return JSON.parse(localStorage.getItem("fit.push")||"null")}catch(e){return null}}
 function pushSet(c){try{c?localStorage.setItem("fit.push",JSON.stringify(c)):localStorage.removeItem("fit.push")}catch(e){}}
 const pushOk=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
@@ -3277,8 +3277,8 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 setTimeout(pushCheck,4000);
 function pushHTML(MI,PL){if(window.claude||!ghCfg())return "";const p=pushCfg(),T=Object.assign({},PUSH_T,(p&&p.times)||{});
   const row=(k,l,sub)=>`<div class="zp-it"><div class="zp-l">${l}<small>${sub}</small></div><div class="zp-v tnum" data-zp="v-pt-${k}">${T[k]}<small>Uhr</small></div><div class="zp-st"><button data-act="ptime" data-k="${k}" data-d="-1" aria-label="${l} früher">${MI}</button><button data-act="ptime" data-k="${k}" data-d="1" aria-label="${l} später">${PL}</button></div></div>`;
-  if(!p||!p.on)return `<div class="zp-sec">Erinnerungen</div><div class="zp-grp zp-gh"><div class="zp-gs"><b>Aus</b><span style="color:#71717A">Nur wenn noch etwas offen ist, höchstens zwei am Tag</span></div><button data-act="pushon">Einschalten</button></div>`;
-  return `<div class="zp-sec">Erinnerungen</div><div class="zp-grp">${row("am","Morgens","Wiegen")}${row("pm","Abends","was offen ist")}${row("sun","Sonntag","Rückblick")}
+  if(!p||!p.on)return `<div class="zp-sec">Erinnerungen</div><div class="zp-grp zp-gh"><div class="zp-gs"><b>Aus</b><span style="color:#71717A">Nur wenn noch etwas offen ist, höchstens drei am Tag</span></div><button data-act="pushon">Einschalten</button></div>`;
+  return `<div class="zp-sec">Erinnerungen</div><div class="zp-grp">${row("am","Morgens","Wiegen")}${row("pm","Abends","was offen ist")}${row("din","Abendessen","im Chat melden")}${row("sun","Sonntag","Rückblick")}
   <div class="zp-bk"><button data-act="pushtest">Testen</button><button data-act="pushoff">Ausschalten</button></div></div>`}
 async function ghPull(c,quiet){const g=await ghRaw(c,"/contents/"+GH_FILE);if(g.status===404)return null;if(!g.ok)throw g.status;
   const n=bkApply(JSON.parse(await g.text()));ghPhotosPull(c).then(k=>{if(k&&view==="fotos")mountPhotos();else if(k&&view==="ich")ichAfter()});if(!quiet)appHint("Aus GitHub geladen",`${n} Tage`,"ok",3000);return n}
@@ -3438,8 +3438,8 @@ function zsInner(k){const n0=v=>fmtN(v,0),n1=v=>fmtN(v,v%1?1:0),sw=startW(),g=go
      <button class="sh-go" data-act="ghnow">Jetzt sichern</button><button class="sh-go ec-w zq-2" data-act="ghpull">Aus GitHub laden</button><button class="zq-red" data-act="ghoff">Von diesem iPhone trennen</button>`}
   case "push":{const p=pushCfg(),T=Object.assign({},PUSH_T,(p&&p.times)||{});
     if(!ghCfg())return H("Erinnerungen","Erinnerungen laufen über deine Sicherung in GitHub. Verbinde sie zuerst.")+`<button class="sh-go" data-zs="gh">Sicherung verbinden</button>`;
-    if(!p||!p.on)return H("Erinnerungen","Nur wenn noch etwas offen ist, höchstens zwei am Tag.")+`<button class="sh-go" data-act="pushon">Einschalten</button>`;
-    return H("Erinnerungen",S.meta.pause?"Während der Pause schweigen sie.":"Nur wenn noch etwas offen ist, höchstens zwei am Tag.")+`<div class="zq-sts">${zStepEl("pt-am","Morgens, Wiegen",T.am,"Uhr")}${zStepEl("pt-pm","Abends, was offen ist",T.pm,"Uhr")}${zStepEl("pt-sun","Sonntag, Rückblick",T.sun,"Uhr")}</div>
+    if(!p||!p.on)return H("Erinnerungen","Nur wenn noch etwas offen ist, höchstens drei am Tag.")+`<button class="sh-go" data-act="pushon">Einschalten</button>`;
+    return H("Erinnerungen",S.meta.pause?"Während der Pause schweigen sie.":"Nur wenn noch etwas offen ist, höchstens drei am Tag.")+`<div class="zq-sts">${zStepEl("pt-am","Morgens, Wiegen",T.am,"Uhr")}${zStepEl("pt-pm","Abends, was offen ist",T.pm,"Uhr")}${zStepEl("pt-din","Abendessen im Chat",T.din,"Uhr")}${zStepEl("pt-sun","Sonntag, Rückblick",T.sun,"Uhr")}</div>
      <button class="sh-go ec-w" data-act="pushtest">Testen</button><button class="zq-red" data-act="pushoff">Ausschalten</button>`}
   case "file":return H("Als Datei","Alle Tage, Einstellungen und Fotos in einer Datei. Zum Aufheben, falls GitHub mal nicht geht.")+`<button class="sh-go" data-act="bkout">Exportieren</button><label class="sh-go ec-w zq-2 zq-lbl">Laden<input type="file" id="bkin" accept="application/json,.json" hidden></label>`;
   case "splash":{let v="full";try{v=localStorage.getItem("fit.splash")||"full"}catch(e){}
@@ -4533,7 +4533,7 @@ function tcMeal(x,m){const fd=((x.food)||[]).filter(f=>f.m===m),ml=(x.meals)||{}
   if(m==="ab"&&!fd.length&&x.dinnerP){p=DINNER_P[x.dinnerP].p;names=[{low:"Wenig Protein",mid:"Normal",high:"Viel Protein"}[x.dinnerP]]}
   if(!names.length&&ml[m]&&FOODV[m]&&FOODV[m].std)names=[FOODV[m].std[0]];
   if(!mealDone(x,m)&&!(m==="sn"&&ml.jo))return {st:"open",p:0,s:""};
-  const s=names.length>1&&names.every(n=>n===names[0])?`${names.length}× ${names[0]}`:names.join(", ");return {st:"done",p,s:s||"eingetragen"}}
+  const s=(names.length>1&&names.every(n=>n===names[0])?`${names.length}× ${names[0]}`:names.join(", "))+(fd.some(f=>f.s==="chat")?" · aus dem Chat":"");return {st:"done",p,s:s||"eingetragen"}}
 function tcProt(d,P){const x=S.days[key(d)]||{},G=protG(),ms=mealSum(x),R=TC_MEALS.map(([m])=>tcMeal(x,m)),tot=ms.p,sc=Math.max(G,tot),now=hIsT(d)?foodDefault(d):null;
   return `<div class="tc ${["fr","mi","sn","ab","jo","food"].includes(P)?"pop":""}" style="--c:${HCOL.prot}">${tcHead(HI.shake,"Protein",`<a class="tc-r tc-ess" href="#essen">Essen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>`,"#EF6414")}
    <div class="tc-big" style="color:#EF6414">${cnum(tot,0)}<small>g</small></div><div class="tc-sub">${tot>=G?"<b>Ziel erreicht.</b>":`noch <b>${fmtN(G-tot,0)} g</b>`}</div>
@@ -4872,6 +4872,41 @@ async function waPull(){const c=ghCfg();if(!c||!c.token||waBusy||window.claude)r
   catch(e){}finally{waBusy=false}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(waPull,600)});
 setTimeout(waPull,1500);
+/* v114: Essen aus dem Chat. Claude legt essen/<JJJJ-MM-TT>-<HHMMSS>.json ins private Repo:
+   {"d":"2026-12-10","m":"ab","t":"Calamari mit Salat","kc":620,"p":38,"drinks":{"wein":3},"at":"2026-12-10T20:30:00+01:00"}
+   m: fr|mi|sn|ab (Standard ab). ab/fr/mi ersetzen den Eintrag der Mahlzeit, sn kommt dazu. t "Ausgelassen" = bewusst nichts.
+   drinks (optional, bier|wein|schnaps): genannte Sorten werden auf den Wert gesetzt, {} heißt kein Alkohol. kc ohne Getränke.
+   Die App übernimmt beim Öffnen, markiert s:"chat" und löscht die Datei. */
+let esBusy=false;
+function esParse(t){try{const o=JSON.parse(String(t));if(!o||typeof o!=="object")return null;
+  const d=String(o.d||"").slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;const dd=parseKey(d);if(isNaN(dd)||dd>add(today(),1))return null;
+  const m=["fr","mi","sn","ab"].includes(o.m)?o.m:"ab",tt=String(o.t||"").trim().slice(0,80)||"Abendessen";
+  const num=(v,mx)=>{v=Math.round(parseFloat(String(v==null?"":v).replace(",",".")));return v>=0&&v<=mx?v:0};
+  const at=Date.parse(String(o.at||""));let dr=null;
+  if(o.drinks&&typeof o.drinks==="object"){dr={};Object.keys(DRINKS).forEach(z=>{if(o.drinks[z]!=null){const n=num(o.drinks[z],30);dr[z]=n}})}
+  return {k:d,m,t:tt,kc:num(o.kc,5000),p:num(o.p,400),dr,at:isNaN(at)?null:new Date(at)}}catch(e){return null}}
+async function esPull(){const c=ghCfg();if(!c||!c.token||esBusy||window.claude)return;esBusy=true;
+  try{const r=await ghFetch(c,"/contents/essen");if(!r.ok)return;const L=(await r.json()).filter(f=>f.type==="file"&&/\.json$/i.test(f.name)).sort((a,b)=>a.name<b.name?-1:1);if(!L.length)return;
+    let done=[];try{done=JSON.parse(localStorage.getItem("fit.essen")||"[]")}catch(e){}
+    const got=[];
+    for(const f of L){const path="/contents/essen/"+encodeURIComponent(f.name);
+      if(!done.includes(f.name)){const g=await ghRaw(c,path);if(!g.ok)continue;const e=esParse(await g.text());if(e)got.push(e);done.push(f.name)}
+      ghFetch(c,path,{method:"DELETE",body:JSON.stringify({message:"Essen übernommen",sha:f.sha})}).catch(()=>{})}
+    try{localStorage.setItem("fit.essen",JSON.stringify(done.slice(-120)))}catch(e){}
+    let msg=null;
+    for(const e of got){const nlog=(S.days[e.k]&&Array.isArray(S.days[e.k].log))?S.days[e.k].log.length:0;
+      setDay(e.k,z=>{z.food=(z.food||[]).slice();z.meals=Object.assign({},z.meals||{});
+        if(e.m!=="sn"){z.food=z.food.filter(f=>f.m!==e.m);if(e.m!=="ab")z.meals[e.m]=false}
+        if(e.m==="ab"){delete z.dinnerP;delete z.dinnerSize;delete z.dinnerKcal}
+        const it={m:e.m,t:e.t,p:e.t==="Ausgelassen"?0:e.p,s:"chat"};if(e.t!=="Ausgelassen"&&e.kc)it.kc=e.kc;if(e.at)it.at=tsFmt(e.at);z.food.push(it);
+        if(e.dr){z.drinks=Object.assign({},z.drinks||{},e.dr)}});
+      const x=S.days[e.k];if(x&&Array.isArray(x.log)){x.log.slice(nlog).forEach(l=>{l.s="chat";if(e.at)l.at=tsFmt(e.at);delete l.n});save("days/"+e.k)}
+      const isT=e.k===key(today()),nm={fr:"Frühstück",mi:"Mittag",sn:"Snack",ab:"Abendessen"}[e.m];
+      msg=e.t==="Ausgelassen"?`${nm} aus dem Chat: ausgelassen`:`${nm} aus dem Chat${isT?"":", "+fmtD(parseKey(e.k))}: ${e.kc?fmtN(e.kc,0)+" kcal · ":""}${fmtN(e.p,0)} g Protein`}
+    if(msg){if(view==="uebersicht"){animateNext="soft";render()}dockSay(msg)}}
+  catch(e){}finally{esBusy=false}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(esPull,900)});
+setTimeout(esPull,1900);
 function route(){animateNext=true;const v0=document.getElementById("view");v0.classList.remove("swap");void v0.offsetWidth;v0.classList.add("swap");setTimeout(()=>v0.classList.remove("swap"),450);let h=location.hash.slice(1);const pw=parseWHash(h);if(pw){pendingW=pw;h="uebersicht";try{history.replaceState(null,"","#uebersicht")}catch(e){}if(!dbTrying)setTimeout(applyPendingW,0)}if(h==="verlauf")h="wochen";view=VIEWS.includes(h)?h:"uebersicht";if(view==="uebersicht")ovSel=null;render();SCR().scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 /* v112: Tageswechsel. Bleibt die App über Mitternacht offen oder im Hintergrund, steht Tag beim nächsten Blick wieder auf heute.
