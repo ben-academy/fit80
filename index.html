@@ -4483,12 +4483,12 @@ function dfDay(d){const x=S.days[key(d)],fut=d>today(),pre=d<PLAN_START;if(!x||f
   const w=weightOn(d)??lastWeightBefore(d),bmr=10*w+6.25*heightC()-5*ageY()+5,base=Math.round(bmr*1.2),km=kmOf(x),walk=Math.round(.5*w*km),kr=x.kraft&&x.kraft.done?150:0;
   const m=mealSum(x),burn=base+walk+kr,def=burn-m.kcal,miss=!mealDone(x,"ab");
   return {d,x,w,base,km,walk,kr,burn,eat:m.kcal,alc:m.alc,def,miss,low:m.kcal<KCAL_FLOOR}}
-function dfWeek(n){const ds=weekDays(n).map(dfDay),ok=ds.filter(z=>!z.none&&!z.miss),sum=ok.reduce((s,z)=>s+z.def,0);
+function dfWeek(n){const ds=weekDays(n).filter(d=>d>=PLAN_START).map(dfDay),ok=ds.filter(z=>!z.none&&!z.miss),sum=ok.reduce((s,z)=>s+z.def,0);
   return {n,ds,ok,sum,avg:ok.length?sum/ok.length:null,miss:ds.filter(z=>!z.none&&z.miss).length}}
 const dfK=v=>fmtN(Math.round(v/10)*10,0);
 function dfCol(z){return z.def>DF_HI||z.low?"#DC2626":z.def<DF_LO?"#EF6414":"#12C2B0"}
 function dfNow(){return Math.max(1,info(today()).week||1)}
-function dfChart(W,plan){const w=310,h=178,base=140,top=22,mx=Math.max(DF_HI*1.15,...W.ok.map(z=>z.def)),sc=(base-top)/mx,slot=w/7,bw=26,Y=v=>+(base-v*sc).toFixed(1);
+function dfChart(W,plan){const w=310,h=178,base=140,top=22,mx=Math.max(DF_HI*1.15,...W.ok.map(z=>z.def)),sc=(base-top)/mx,slot=w/Math.max(1,W.ds.length),bw=26,Y=v=>+(base-v*sc).toFixed(1);
   let s=`<line x1="0" y1="${Y(DF_HI)}" x2="${w}" y2="${Y(DF_HI)}" stroke="#DC2626" stroke-opacity=".55"/><text x="${w}" y="${Y(DF_HI)-6}" text-anchor="end" class="dfr">${fmtN(DF_HI,0)} zu viel</text>
    <line x1="0" y1="${Y(plan)}" x2="${w}" y2="${Y(plan)}" stroke="#fff" stroke-opacity=".35"/>`;
   W.ds.forEach((z,i)=>{const cx=slot*i+slot/2,x=+(cx-bw/2).toFixed(1),on=dfD&&key(z.d)===dfD;
@@ -4521,9 +4521,9 @@ function dfCalc(z){if(!z||z.none)return "";if(z.miss)return `<div class="df-calc
    <div class="r t"><b>${z.def<0?"Überschuss":"Defizit"}</b><b class="tnum" style="color:${z.def<0?"#C2500A":dfCol(z)==="#12C2B0"?"#0B8E82":dfCol(z)}">${dfK(Math.abs(z.def))} kcal</b></div></div>`}
 function vDefizit(){const cur=dfNow(),n=Math.min(cur,Math.max(1,dfW||cur)),W=dfWeek(n),plan=esDef(),started=diff(PLAN_START,today())<=0;
   if(!dfD||!W.ds.some(z=>key(z.d)===dfD&&!z.none)){const c=[...W.ds].reverse().find(z=>!z.none&&!z.miss)||[...W.ds].reverse().find(z=>!z.none);dfD=c?key(c.d):null}
-  const z=dfD?W.ds.find(q=>key(q.d)===dfD):null,ds=W.ds,from=n===1?PLAN_START:ds[0].d;
+  const z=dfD?W.ds.find(q=>key(q.d)===dfD):null,ds=W.ds,from=ds.length?ds[0].d:PLAN_START;
   const nav=(t,on,dir)=>`<button class="df-nav" data-dfw="${dir}"${on?"":" disabled"} aria-label="${t}">${dir<0?PH_BACK:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'}</button>`;
-  return `<div class="fit ich2 ichsub df">${subPH("Defizit",started?`Woche ${n} · ${fmtD(from)} bis ${fmtD(ds[6].d)}`:`Start am ${dLong(PLAN_START)}`)}
+  return `<div class="fit ich2 ichsub df">${subPH("Defizit",started?`Woche ${n} · ${fmtD(from)} bis ${fmtD(ds.length?ds[ds.length-1].d:PLAN_START)}`:`Start am ${dLong(PLAN_START)}`)}
   <div class="zp-focus df-f"><div class="df-h"><div class="zp-k">${n===cur?"Diese Woche":"Woche "+n}</div><div>${nav("Woche davor",n>1,-1)}${nav("Woche danach",n<cur,1)}</div></div>
    <div class="zp-kc tnum" style="color:${W.ok.length?(W.avg>plan*1.6||W.avg>900?"#F87171":W.avg<plan*.6?"#FF9A5C":"#2FE0CC"):"#fff"}">${W.ok.length?dfK(W.sum):"–"}<small>kcal</small></div>
    <div class="df-s">${W.ok.length?`ca. <b>${fmtN(Math.max(0,W.sum)/7700,2)} kg</b> Fett · Schnitt ${dfK(W.avg)} am Tag`:"Noch kein vollständiger Tag"} · Plan ${fmtN(plan,0)}</div>
