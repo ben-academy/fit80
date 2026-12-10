@@ -1,6 +1,6 @@
 // Offline-Cache (v94): App sofort aus dem Cache starten, im Hintergrund die neue Fassung holen.
 // Hat sich index.html geändert, bekommt die offene Seite eine Nachricht und lädt neu, solange sie noch startet.
-const C="fit80-v61";
+const C="fit80-v62";
 const FILES=["./","./index.html","./manifest.webmanifest","./icons/apple-touch-icon-180.png","./icons/fit80-icon-192.png","./icons/fit80-icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"no-cache"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
